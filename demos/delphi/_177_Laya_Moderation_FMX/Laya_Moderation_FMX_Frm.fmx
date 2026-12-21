@@ -1,0 +1,176 @@
+﻿object LayaModerationForm: TLayaModerationForm
+  Left = 0
+  Top = 0
+  Caption = '内容审核台 · laya 决策引擎（FMX）'
+  ClientHeight = 680
+  ClientWidth = 1024
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnClose = FormClose
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object layHeader: TLayout
+    Align = Top
+    Height = 72.000000000000000000
+    object lblTitle: TLabel
+      Position.X = 16.000000000000000000
+      Position.Y = 6.000000000000000000
+      Width = 620.000000000000000000
+      Height = 30.000000000000000000
+      Text = '内容审核  ·  laya 决策引擎'
+      TextSettings.Font.Family = 'Microsoft YaHei UI'
+      TextSettings.Font.Size = 19.000000000000000000
+      TextSettings.Font.Style = [fsBold]
+    end
+    object lblService: TLabel
+      Position.X = 16.000000000000000000
+      Position.Y = 40.000000000000000000
+      Width = 960.000000000000000000
+      Height = 24.000000000000000000
+      Text = '服务：未连接 —— 请先启动 laya（在 laya 目录运行 laya.cmd 或 python laya.py），本程序不会自动启动'
+      TextSettings.Font.Family = 'Microsoft YaHei UI'
+      TextSettings.Font.Size = 13.000000000000000000
+    end
+  end
+  object layFooter: TLayout
+    Align = Bottom
+    Height = 156.000000000000000000
+    object mmoLog: TMemo
+      Align = Client
+      Margins.Left = 8.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 8.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.Font.Family = 'Consolas'
+      WordWrap = False
+    end
+  end
+  object layBody: TLayout
+    Align = Client
+    object layInput: TLayout
+      Align = Left
+      Width = 460.000000000000000000
+      object lblInputHint: TLabel
+        Position.X = 12.000000000000000000
+        Position.Y = 8.000000000000000000
+        Width = 200.000000000000000000
+        Height = 24.000000000000000000
+        Text = '帖子内容'
+        TextSettings.Font.Family = 'Microsoft YaHei UI'
+        TextSettings.Font.Size = 15.000000000000000000
+        TextSettings.Font.Style = [fsBold]
+      end
+      object layButtons: TLayout
+        Align = Bottom
+        Height = 48.000000000000000000
+        object btnRun: TButton
+          Align = Left
+          Width = 190.000000000000000000
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Text = '开始判定'
+          TextSettings.Font.Family = 'Microsoft YaHei UI'
+          TextSettings.Font.Size = 14.000000000000000000
+          OnClick = btnRunClick
+        end
+        object btnConnect: TButton
+          Align = Left
+          Width = 160.000000000000000000
+          Margins.Left = 0.000000000000000000
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Text = '连接服务'
+          TextSettings.Font.Family = 'Microsoft YaHei UI'
+          TextSettings.Font.Size = 14.000000000000000000
+          OnClick = btnConnectClick
+        end
+      end
+      object mmoPost: TMemo
+        Align = Client
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 34.000000000000000000
+        Margins.Right = 12.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        TextSettings.Font.Size = 14.000000000000000000
+        WordWrap = True
+      end
+    end
+    object layResult: TLayout
+      Align = Client
+      object lblBarsCaption: TLabel
+        Position.X = 12.000000000000000000
+        Position.Y = 8.000000000000000000
+        Width = 520.000000000000000000
+        Height = 24.000000000000000000
+        Text = '判定结果（运行后显示）'
+        TextSettings.Font.Family = 'Microsoft YaHei UI'
+        TextSettings.Font.Size = 15.000000000000000000
+        TextSettings.Font.Style = [fsBold]
+      end
+      object lblToxic: TLabel
+        Position.X = 12.000000000000000000
+        Position.Y = 40.000000000000000000
+        Width = 520.000000000000000000
+        Height = 24.000000000000000000
+        Text = '有毒内容'
+        TextSettings.Font.Family = 'Microsoft YaHei UI'
+        TextSettings.Font.Size = 13.000000000000000000
+      end
+      object imgToxic: TImage
+        Position.X = 12.000000000000000000
+        Position.Y = 66.000000000000000000
+        Width = 520.000000000000000000
+        Height = 26.000000000000000000
+      end
+      object lblHarass: TLabel
+        Position.X = 12.000000000000000000
+        Position.Y = 100.000000000000000000
+        Width = 520.000000000000000000
+        Height = 24.000000000000000000
+        Text = '骚扰 / 威胁 / 垃圾信息'
+        TextSettings.Font.Family = 'Microsoft YaHei UI'
+        TextSettings.Font.Size = 13.000000000000000000
+      end
+      object imgHarass: TImage
+        Position.X = 12.000000000000000000
+        Position.Y = 126.000000000000000000
+        Width = 520.000000000000000000
+        Height = 26.000000000000000000
+      end
+      object lblSeverity: TLabel
+        Position.X = 12.000000000000000000
+        Position.Y = 160.000000000000000000
+        Width = 520.000000000000000000
+        Height = 24.000000000000000000
+        Text = '严重程度'
+        TextSettings.Font.Family = 'Microsoft YaHei UI'
+        TextSettings.Font.Size = 13.000000000000000000
+      end
+      object imgSeverity: TImage
+        Position.X = 12.000000000000000000
+        Position.Y = 186.000000000000000000
+        Width = 520.000000000000000000
+        Height = 26.000000000000000000
+      end
+      object lblSummary: TLabel
+        Position.X = 12.000000000000000000
+        Position.Y = 222.000000000000000000
+        Width = 520.000000000000000000
+        Height = 76.000000000000000000
+        Text = '尚未调用 laya。'
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.Font.Family = 'Consolas'
+        TextSettings.WordWrap = True
+        VertTextAlign = Leading
+        AutoSize = False
+      end
+    end
+  end
+end

@@ -1,0 +1,131 @@
+# Delphi VCL/FMX/LCL 套件（125 台）
+
+本目录保留原始 Delphi 演示集的 125 个工程（编号 176–300）：123 个 VCL 工程、1 个 FMX 工程（`_177_Laya_Moderation_FMX`）以及 1 个 Lazarus LCL 工程（`_179_Laya_Health_LCL`，原交付即如此）。每个目录包含 `.dpr` 或 `.lpr`、`.dproj` 或 `.lpi`、窗体单元与窗体资源；公共单元在 `Common/`。全部工程由 [`../pmmake.pms`](../pmmake.pms) 统一生成，Delphi 侧用 `msbuild`、LCL 那台用 `lazbuild` 验证。
+
+逐台截图与说明见根目录 [`README.md`](../../README.md) 文末图库；本页只列工程导航。
+
+- [_176_Laya_Triage_VCL](_176_Laya_Triage_VCL/) — Delphi VCL；单张工单分诊：归口部门 + 紧急度 + 情绪
+- [_177_Laya_Moderation_FMX](_177_Laya_Moderation_FMX/) — Delphi FMX；内容审核：违规类别 + 严重度 + 处置
+- [_178_Laya_Batch_VCL](_178_Laya_Batch_VCL/) — Delphi VCL；批量工单：读 csv、整批判定、写 csv
+- [_179_Laya_Health_LCL](_179_Laya_Health_LCL/) — Lazarus LCL（随 Delphi 套件交付）；服务控制台：健康、模型目录、路由一次请求
+- [_180_Laya_Gov_Dispatch](_180_Laya_Gov_Dispatch/) — Delphi VCL；12345 热线派单：7 候选部门 + 自动/建议/转人工
+- [_181_Laya_Industry_Suite](_181_Laya_Industry_Suite/) — Delphi VCL；多行业判定台：同一引擎四套行业口径
+- [_182_Laya_Email_VCL](_182_Laya_Email_VCL/) — Delphi VCL；邮件分诊：类型 + 优先级 + 是否可自动回复
+- [_183_Laya_Sentiment_VCL](_183_Laya_Sentiment_VCL/) — Delphi VCL；情感与升级：情绪分级 + 转人工/流失信号
+- [_184_Laya_Calibration_VCL](_184_Laya_Calibration_VCL/) — Delphi VCL；置信度校准：可靠性图、ECE/Brier/LogLoss
+- [_185_Laya_Confusion_VCL](_185_Laya_Confusion_VCL/) — Delphi VCL；混淆矩阵：逐类 P/R/F1、macro-F1
+- [_186_Laya_Threshold_VCL](_186_Laya_Threshold_VCL/) — Delphi VCL；阈值扫描：PR 曲线、F1-阈值曲线、TP/FP/FN
+- [_187_Laya_Ordinal_VCL](_187_Laya_Ordinal_VCL/) — Delphi VCL；序数分级：三级分布 + 期望误差 + Spearman
+- [_188_Laya_PersonaKappa_VCL](_188_Laya_PersonaKappa_VCL/) — Delphi VCL；多视角一致性：同一工单三种提示，Fleiss κ
+- [_189_Laya_PharmaBE](_189_Laya_PharmaBE/) — Delphi VCL；生物等效性：2×2 交叉、90% 置信区间
+- [_190_Laya_SpcCapability](_190_Laya_SpcCapability/) — Delphi VCL；过程能力：Xbar-R 控制图 + Western Electric 判异
+- [_191_Laya_Survival](_191_Laya_Survival/) — Delphi VCL；生存分析：Kaplan-Meier + 分层 log-rank
+- [_192_Laya_CreditPD](_192_Laya_CreditPD/) — Delphi VCL；评分卡监控：AUC/KS/PSI + 阈值利润
+- [_193_Laya_ReliabilityWeibull](_193_Laya_ReliabilityWeibull/) — Delphi VCL；可靠性：Weibull 极大似然 + 保修预测
+- [_194_Laya_AqlSampling](_194_Laya_AqlSampling/) — Delphi VCL；来料检验：抽样方案与 OC 曲线
+- [_195_Laya_ErlangC](_195_Laya_ErlangC/) — Delphi VCL；坐席容量：Erlang C 排队决策
+- [_196_Laya_DoseResponse](_196_Laya_DoseResponse/) — Delphi VCL；剂量反应：4PL 曲线拟合
+- [_197_Laya_MonteCarloPert](_197_Laya_MonteCarloPert/) — Delphi VCL；计划承诺：蒙特卡洛 PERT 网络
+- [_198_Laya_ClaimTriage](_198_Laya_ClaimTriage/) — Delphi VCL；理赔单证分诊：逐张判、判完看账
+- [_199_Laya_StreamSpc](_199_Laya_StreamSpc/) — Delphi VCL；在线流控看板：数据流式进来，判异跟着走
+- [_200_Laya_MethodAgree](_200_Laya_MethodAgree/) — Delphi VCL；方法学比对：Bland-Altman + 分级 kappa
+- [_201_Laya_StatConsole](_201_Laya_StatConsole/) — Delphi VCL；统计台：命令行 + 自然语言指令
+- [_202_Laya_CreditScorecard](_202_Laya_CreditScorecard/) — Delphi VCL；信贷审批台：拖阈值滑杆看坏账与收益
+- [_203_Laya_ColdChainWall](_203_Laya_ColdChainWall/) — Delphi VCL；冷链温度墙：24 探头 × 96 小时，点行看曲线
+- [_204_Laya_PickRoute](_204_Laya_PickRoute/) — Delphi VCL；仓库拣货路线：三种走法同一张单，小车跑全程
+- [_205_Laya_ClinicQueue](_205_Laya_ClinicQueue/) — Delphi VCL；门诊候诊沙盘：改医生数重排一天
+- [_206_Laya_SupplierRisk](_206_Laya_SupplierRisk/) — Delphi VCL；供应商风险矩阵：40 家气泡，点一家出一处置口径
+- [_207_Laya_MarginBridge](_207_Laya_MarginBridge/) — Delphi VCL；毛利率桥 + 归因树：点节点，桥只亮这一支
+- [_208_Laya_CutNest](_208_Laya_CutNest/) — Delphi VCL；裁床套裁：一卷布两种排法，按料价算谁省
+- [_209_Laya_RouteReplay](_209_Laya_RouteReplay/) — Delphi VCL；末端配送回放：拖滑杆看每一遍 2-opt 改短了哪两条边
+- [_210_Laya_FlowBottleneck](_210_Laya_FlowBottleneck/) — Delphi VCL；工序流转卡点：线宽=流量、圆=PageRank，点一道亮上下游
+- [_211_Laya_FabricInsp](_211_Laya_FabricInsp/) — Delphi VCL；验布机挑疵：9 处机器预标，划掉不该记分的，四分制定等
+- [_212_Laya_UTScan](_212_Laya_UTScan/) — Delphi VCL；超声检测：拖探头，A 扫波形 + B 扫剖面同时出，按 DAC 判级
+- [_213_Laya_PrintRegister](_213_Laya_PrintRegister/) — Delphi VCL；印刷套色：四块版半色调真叠印，方向键微调，放大镜看错位
+- [_214_Laya_InjMold](_214_Laya_InjMold/) — Delphi VCL；注塑调机：废品率响应面，Nelder-Mead 对 BOBYQA 比试模模数（NLOPT）
+- [_215_Laya_StoneBook](_215_Laya_StoneBook/) — Delphi VCL；岩板对花：拖右板对中缝，量错位、缝差与吻合度，自动对花
+- [_216_Laya_GrainSize](_216_Laya_GrainSize/) — Delphi VCL；金相晶粒度：在晶粒照片上划测线，数晶界算 G 级，比 6 级线
+- [_217_Laya_RelayCoord](_217_Laya_RelayCoord/) — Delphi VCL；继电保护定值：三条反时限曲线，拖故障电流看级差与最坏点
+- [_218_Laya_BlendFormula](_218_Laya_BlendFormula/) — Delphi VCL；复配配方：三元图拖动配方，COBYLA 在预算约束下找最高分
+- [_219_Laya_ColdDock](_219_Laya_ColdDock/) — Delphi VCL；冷库月台 · 八车次怎么泊
+- [_220_Laya_Sterilizer](_220_Laya_Sterilizer/) — Delphi VCL；消毒供应中心 · 灭菌锅怎么装
+- [_221_Laya_PumpMix](_221_Laya_PumpMix/) — Delphi VCL；泵房 · 开哪几台泵最省电
+- [_222_Laya_RotorBalance](_222_Laya_RotorBalance/) — Delphi VCL；转子动平衡 · 极坐标盘上拖配重
+- [_223_Laya_MoldSeq](_223_Laya_MoldSeq/) — Delphi VCL；注塑换模排序 · 拖着排产单重排
+- [_224_Laya_BearingEnv](_224_Laya_BearingEnv/) — Delphi VCL；轴承早期点蚀 · 包络谱诊断
+- [_225_Laya_Fouling](_225_Laya_Fouling/) — Delphi VCL；换热器结垢 · 从四个温度反算清洗日
+- [_226_Laya_WebTension](_226_Laya_WebTension/) — Delphi VCL；张力环与套准 · 拖 Kp/Ki 手柄
+- [_227_Laya_PipeRoute](_227_Laya_PipeRoute/) — Delphi VCL；管线避让 · 拖机房布置看路由
+- [_228_Laya_PvMismatch](_228_Laya_PvMismatch/) — Delphi VCL；光伏组串失配 · 点阴影看曲线塌台阶
+- [_229_Laya_GridFault](_229_Laya_GridFault/) — Delphi VCL；Delphi 示例 Laya GridFault
+- [_230_Laya_WaferDispatch](_230_Laya_WaferDispatch/) — Delphi VCL；Delphi 示例 Laya WaferDispatch
+- [_231_Laya_LeakLocate](_231_Laya_LeakLocate/) — Delphi VCL；Delphi 示例 Laya LeakLocate
+- [_232_Laya_CouponDesign](_232_Laya_CouponDesign/) — Delphi VCL；Delphi 示例 Laya CouponDesign
+- [_233_Laya_BessArb](_233_Laya_BessArb/) — Delphi VCL；Delphi 示例 Laya BessArb
+- [_234_Laya_ElevGroup](_234_Laya_ElevGroup/) — Delphi VCL；Delphi 示例 Laya ElevGroup
+- [_235_Laya_FreshOrder](_235_Laya_FreshOrder/) — Delphi VCL；Delphi 示例 Laya FreshOrder
+- [_236_Laya_WindBid](_236_Laya_WindBid/) — Delphi VCL；Delphi 示例 Laya WindBid
+- [_237_Laya_CellPack](_237_Laya_CellPack/) — Delphi VCL；Delphi 示例 Laya CellPack
+- [_238_Laya_WaterHammer](_238_Laya_WaterHammer/) — Delphi VCL；Delphi 示例 Laya WaterHammer
+- [_239_Laya_ColdChain](_239_Laya_ColdChain/) — Delphi VCL；Delphi 示例 Laya ColdChain
+- [_240_Laya_VentBalance](_240_Laya_VentBalance/) — Delphi VCL；Delphi 示例 Laya VentBalance
+- [_241_Laya_AgvDeadlock](_241_Laya_AgvDeadlock/) — Delphi VCL；Delphi 示例 Laya AgvDeadlock
+- [_242_Laya_ShiftHandover](_242_Laya_ShiftHandover/) — Delphi VCL；Delphi 示例 Laya ShiftHandover
+- [_243_Laya_OrderMatch](_243_Laya_OrderMatch/) — Delphi VCL；Delphi 示例 Laya OrderMatch
+- [_244_Laya_ColorMatch](_244_Laya_ColorMatch/) — Delphi VCL；Delphi 示例 Laya ColorMatch
+- [_245_Laya_Illuminance](_245_Laya_Illuminance/) — Delphi VCL；Delphi 示例 Laya Illuminance
+- [_246_Laya_Tolstack](_246_Laya_Tolstack/) — Delphi VCL；Delphi 示例 Laya Tolstack
+- [_247_Laya_SpcDrift](_247_Laya_SpcDrift/) — Delphi VCL；Delphi 示例 Laya SpcDrift
+- [_248_Laya_Rigging](_248_Laya_Rigging/) — Delphi VCL；Delphi 示例 Laya Rigging
+- [_249_Laya_Roster](_249_Laya_Roster/) — Delphi VCL；. — 排班：这周谁上夜班
+- [_250_Laya_Parking](_250_Laya_Parking/) — Delphi VCL；Delphi 示例 Laya Parking
+- [_251_Laya_Lift](_251_Laya_Lift/) — Delphi VCL；. 第 251 台：加装电梯 · 六层十二户怎么摊
+- [_252_Laya_Bus](_252_Laya_Bus/) — Delphi VCL；. 第 252 台：公交运行图 · 一条线几辆车才不吊门
+- [_253_Laya_PublicFund](_253_Laya_PublicFund/) — Delphi VCL；. 第 253 台：小区公共收益 · 69 万广告费哪去了
+- [_254_Laya_Canteen](_254_Laya_Canteen/) — Delphi VCL；. —— 食堂错峰：2400 人 20 个窗口怎么排
+- [_255_Laya_Parcel](_255_Laya_Parcel/) — Delphi VCL；. —— 快递驿站爆仓：260 个格口怎么装 468 件
+- [_256_Laya_RiceBowl](_256_Laya_RiceBowl/) — Delphi VCL；· 一份 28 元的盖饭（，TLayaRiceBowlForm）
+- [_257_Laya_Scale](_257_Laya_Scale/) — Delphi VCL；· 十家供货商谁在缺斤（，TLayaScaleForm）
+- [_258_Laya_Shelf](_258_Laya_Shelf/) — Delphi VCL；· 120 平米超市货架该给谁（，TLayaShelfForm）
+- [_259_Laya_Charger](_259_Laya_Charger/) — Delphi VCL；Delphi 示例 Laya Charger
+- [_260_Laya_Hiring](_260_Laya_Hiring/) — Delphi VCL；Delphi 示例 Laya Hiring
+- [_261_Laya_Bun](_261_Laya_Bun/) — Delphi VCL；Delphi 示例 Laya Bun
+- [_262_Laya_ColdStore](_262_Laya_ColdStore/) — Delphi VCL；Delphi 示例 Laya ColdStore
+- [_263_Laya_Parcel](_263_Laya_Parcel/) — Delphi VCL；Delphi 示例 Laya Parcel
+- [_264_Laya_Aging](_264_Laya_Aging/) — Delphi VCL；Delphi 示例 Laya Aging
+- [_265_Laya_Villa](_265_Laya_Villa/) — Delphi VCL；Delphi 示例 Laya Villa
+- [_266_Laya_Return](_266_Laya_Return/) — Delphi VCL；Delphi 示例 Laya Return
+- [_267_Laya_Sku](_267_Laya_Sku/) — Delphi VCL；Delphi 示例 Laya Sku
+- [_268_Laya_Machinery](_268_Laya_Machinery/) — Delphi VCL；Delphi 示例 Laya Machinery
+- [_269_Laya_Oven](_269_Laya_Oven/) — Delphi VCL；Delphi 示例 Laya Oven
+- [_270_Laya_Transfer](_270_Laya_Transfer/) — Delphi VCL；Delphi 示例 Laya Transfer
+- [_271_Laya_Radar](_271_Laya_Radar/) — Delphi VCL；Delphi 示例 Laya Radar
+- [_272_Laya_UsedCar](_272_Laya_UsedCar/) — Delphi VCL；Delphi 示例 Laya UsedCar
+- [_273_Laya_CashFan](_273_Laya_CashFan/) — Delphi VCL；Delphi 示例 Laya CashFan
+- [_274_Laya_Fulfill](_274_Laya_Fulfill/) — Delphi VCL；Delphi 示例 Laya Fulfill
+- [_275_Laya_SupplyNet](_275_Laya_SupplyNet/) — Delphi VCL；Delphi 示例 Laya SupplyNet
+- [_276_Laya_StoreSlope](_276_Laya_StoreSlope/) — Delphi VCL；Delphi 示例 Laya StoreSlope
+- [_277_Laya_TernaryMix](_277_Laya_TernaryMix/) — Delphi VCL；Delphi 示例 Laya TernaryMix
+- [_278_Laya_Fishbone](_278_Laya_Fishbone/) — Delphi VCL；Delphi 示例 Laya Fishbone
+- [_279_Laya_EarnedValue](_279_Laya_EarnedValue/) — Delphi VCL；Delphi 示例 Laya EarnedValue
+- [_280_Laya_Pareto](_280_Laya_Pareto/) — Delphi VCL；售后什么故障都备货，钱全压在死库存上
+- [_281_Laya_Capability](_281_Laya_Capability/) — Delphi VCL；水泥包装每袋多装 280 克，一年白送 426 万
+- [_282_Laya_RocCurve](_282_Laya_RocCurve/) — Delphi VCL；反欺诈模型 AUC 0.86，阈值定错白赔 175 万
+- [_283_Laya_Bullet](_283_Laya_Bullet/) — Delphi VCL；12 家门店人效不达标，其实是工时记错了
+- [_284_Laya_Dumbbell](_284_Laya_Dumbbell/) — Delphi VCL；8 条产线能耗有升有降，节能奖该发给谁
+- [_285_Laya_Cusum](_285_Laya_Cusum/) — Delphi VCL；镀槽浓度慢慢漂，单点图看不见，CUSUM 早 34 小时报警
+- [_286_Laya_Beeswarm](_286_Laya_Beeswarm/) — Delphi VCL；Delphi 示例 Laya Beeswarm
+- [_287_Laya_QQPlot](_287_Laya_QQPlot/) — Delphi VCL；Delphi 示例 Laya QQPlot
+- [_288_Laya_ValueStream](_288_Laya_ValueStream/) — Delphi VCL；Delphi 示例 Laya ValueStream
+- [_289_Laya_Sankey](_289_Laya_Sankey/) — Delphi VCL；Delphi 示例 Laya Sankey
+- [_290_Laya_DefectNet](_290_Laya_DefectNet/) — Delphi VCL；Delphi 示例 Laya DefectNet
+- [_291_Laya_ClusterMap](_291_Laya_ClusterMap/) — Delphi VCL；Delphi 示例 Laya ClusterMap
+- [_292_Laya_Violin](_292_Laya_Violin/) — Delphi VCL；Delphi 示例 Laya Violin
+- [_293_Laya_Euler](_293_Laya_Euler/) — Delphi VCL；Delphi 示例 Laya Euler
+- [_294_Laya_FanChart](_294_Laya_FanChart/) — Delphi VCL；Delphi 示例 Laya FanChart
+- [_295_Laya_ParCoord](_295_Laya_ParCoord/) — Delphi VCL；Delphi 示例 Laya ParCoord
+- [_296_Laya_TreeMap](_296_Laya_TreeMap/) — Delphi VCL；Delphi 示例 Laya TreeMap
+- [_297_Laya_AcfDiag](_297_Laya_AcfDiag/) — Delphi VCL；Delphi 示例 Laya AcfDiag
+- [_298_Laya_Waterfall](_298_Laya_Waterfall/) — Delphi VCL；Delphi 示例 Laya Waterfall
+- [_299_Laya_Calendar](_299_Laya_Calendar/) — Delphi VCL；Delphi 示例 Laya Calendar
+- [_300_Laya_Survival](_300_Laya_Survival/) — Delphi VCL；Delphi 示例 Laya Survival
