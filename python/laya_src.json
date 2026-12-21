@@ -1,0 +1,8 @@
+{
+  "_comment": "All paths are relative to this library root, so the whole laya folder can be copied to another drive or machine unchanged. laya_src points at the engine checkout, lingofuse_src at the bundled LF python package (vendor\\lingofuse, the revision that has expose(with_input=...) and _lf_native.TP2P_UID), models_root at the checkpoints, log_path at the service log. Set LF_SRC / LAYA_MODELS to override at run time.",
+  "laya_src": "laya",
+  "lingofuse_src": "vendor",
+  "models_root": "models",
+  "auto_fetch": true,
+  "log_path": "logs/laya_service.log"
+}
