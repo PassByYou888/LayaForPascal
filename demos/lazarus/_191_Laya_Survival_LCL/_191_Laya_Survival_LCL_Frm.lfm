@@ -1,0 +1,251 @@
+object LayaSurvForm: TLayaSurvForm
+  Left = 120
+  Height = 900
+  Top = 60
+  Width = 1200
+  Caption = '生存分析 · Kaplan-Meier 与分层 log-rank（LCL）'
+  ClientHeight = 900
+  ClientWidth = 1200
+  Constraints.MinHeight = 900
+  Constraints.MinWidth = 1100
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 104
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 104
+    ClientWidth = 1200
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 10
+      Width = 400
+      Caption = '生存分析  (KM · log-rank · HR)'
+      Font.Color = clWindowText
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 21
+      Top = 48
+      Width = 1168
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '用途：两条 KM 曲线、Greenwood 标准误、中位生存与 95%CI、log-rank 与风险比；再按 ECOG 分层看 HR。laya 读护理记录判读 ECOG，与人工录入对照。'
+      Transparent = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 21
+      Top = 74
+      Width = 1168
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 启动 laya 服务 → ② 点【连接服务】 → ③ 点【运行生存分析】 → ④ 看 KM 曲线、分层 HR 森林图与统计表'
+      Transparent = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 874
+    Width = 1200
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+    SimpleText = '就绪'
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 208
+    Top = 666
+    Width = 1200
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 208
+    ClientWidth = 1200
+    TabOrder = 1
+    object lblTableCaption: TLabel
+      Left = 8
+      Height = 21
+      Top = 4
+      Width = 399
+      Caption = '中位生存、log-rank、风险比与事件数（可直接复制）'
+    end
+    object lblLogCaption: TLabel
+      Left = 792
+      Height = 21
+      Top = 4
+      Width = 90
+      Anchors = [akTop, akLeft]
+      Caption = '运行日志'
+    end
+    object mmoTable: TMemo
+      Left = 8
+      Height = 172
+      Top = 30
+      Width = 770
+      Anchors = [akTop, akLeft, akBottom]
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      Lines.Strings = (
+        '等待运行…')
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object mmoLog: TMemo
+      Left = 792
+      Height = 172
+      Top = 30
+      Width = 400
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 562
+    Top = 104
+    Width = 380
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 562
+    ClientWidth = 380
+    TabOrder = 2
+    object lblDataCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 10
+      Width = 465
+      Caption = '随访记录 _data.csv（编号|组别|月数|事件1/0|ECOG|病程记录）'
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 64
+      Top = 344
+      Width = 356
+      AutoSize = False
+      Caption = '服务：尚未检查'
+      WordWrap = True
+    end
+    object mmoData: TMemo
+      Left = 12
+      Height = 300
+      Top = 36
+      Width = 356
+      Anchors = [akTop, akLeft, akRight]
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object btnConnect: TButton
+      Left = 12
+      Height = 40
+      Top = 416
+      Width = 356
+      Caption = '连接服务'
+      TabOrder = 1
+      OnClick = btnConnectClick
+    end
+    object btnRun: TButton
+      Left = 12
+      Height = 48
+      Top = 464
+      Width = 356
+      Caption = '运行生存分析（KM + log-rank）'
+      TabOrder = 2
+      OnClick = btnRunClick
+    end
+  end
+  object pnlRight: TPanel
+    Left = 380
+    Height = 562
+    Top = 104
+    Width = 820
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 562
+    ClientWidth = 820
+    TabOrder = 3
+    object lblMainCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 8
+      Width = 796
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = 'Kaplan-Meier：阶梯线是生存曲线，横线是 50% 中位生存参考'
+    end
+    object lblMainNote: TLabel
+      Left = 12
+      Height = 44
+      Top = 318
+      Width = 796
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '尚未运行：连接服务后点【运行生存分析】。'
+      WordWrap = True
+    end
+    object lblSecondCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 366
+      Width = 796
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '风险比森林图：1=全体，2/3=ECOG0-1 与 ECOG2（人工），4/5=按 laya 判读重算；横线跨过 1 即不显著'
+    end
+    object lblSecondNote: TLabel
+      Left = 12
+      Height = 26
+      Top = 521
+      Width = 796
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      WordWrap = True
+    end
+    object imgMain: TImage
+      Left = 12
+      Height = 280
+      Top = 32
+      Width = 796
+      Anchors = [akTop, akLeft, akRight]
+      Stretch = True
+    end
+    object imgSecond: TImage
+      Left = 12
+      Height = 130
+      Top = 387
+      Width = 796
+      Anchors = [akTop, akLeft, akRight]
+      Stretch = True
+    end
+  end
+end

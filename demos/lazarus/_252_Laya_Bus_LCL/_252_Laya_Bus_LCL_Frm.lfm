@@ -1,0 +1,303 @@
+object LayaBusForm: TLayaBusForm
+  Left = 600
+  Top = 120
+  Caption = '公交运行图 · 一条线几辆车才不吊门（LCL）'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16382457
+  Font.Charset = GB2312_CHARSET
+  Font.Color = 2829099
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.8.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 100
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 8
+      Width = 361
+      Height = 25
+      Caption = '公交运行图 · 一条线几辆车才不吊门'
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 32
+      Width = 700
+      Height = 38
+      AutoSize = False
+      Caption = 
+        '用途：一条 16 站的市区干线，早高峰两小时。车队只有 8 辆，一趟跑完 42 分钟、来回加折返一圈 90 分钟，摊下来 11 分钟一班 ——' +
+        ' 站台排到人行道，车上后门吊着人。加一辆车一年 30 万，开大站快车便宜但有人要走 500 米。运行图上一条斜线是一辆车，先看清车在哪' +
+        '、哪一段最挤，再算三种配车法各自的最大候车和峰值满载。'
+      Font.Color = 5263440
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 74
+      Width = 700
+      Height = 18
+      AutoSize = False
+      Caption = 
+        '操作：① 【换方案】在三种配车法间切 → ② 【客流 ×1.0】按 1.0/1.2/1.4 循环 → ③ 【连接服务】后【让 laya 判】'
+      Font.Color = 7105644
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblService: TLabel
+      Left = 736
+      Top = 34
+      Width = 300
+      Height = 15
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Align = alBottom
+    Height = 146
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    TabOrder = 2
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1036
+      Height = 130
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      BorderStyle = bsNone
+      Color = 16448250
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 100
+    Width = 716
+    Height = 614
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    object lblStageCap: TLabel
+      Left = 10
+      Top = 3
+      Width = 360
+      Height = 15
+      Caption = '运行图（时间 × 站） / 三种配车法 / 结论'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 100
+    Width = 314
+    Height = 616
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 8
+      Width = 60
+      Height = 15
+      Caption = '最大候车'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 26
+      Width = 100
+      Height = 38
+      Caption = '—'
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 160
+      Top = 8
+      Width = 60
+      Height = 15
+      Caption = '峰值满载'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 160
+      Top = 30
+      Width = 90
+      Height = 30
+      Caption = '—'
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 74
+      Width = 60
+      Height = 15
+      Caption = '配车'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 92
+      Width = 90
+      Height = 24
+      Caption = '—'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 160
+      Top = 74
+      Width = 60
+      Height = 15
+      Caption = '年增成本'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 160
+      Top = 92
+      Width = 90
+      Height = 24
+      Caption = '—'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object btnPlan: TButton
+      Left = 16
+      Top = 128
+      Width = 130
+      Height = 28
+      Caption = '换方案'
+      OnClick = btnPlanClick
+      TabOrder = 0
+    end
+    object btnPeak: TButton
+      Left = 160
+      Top = 128
+      Width = 130
+      Height = 28
+      Caption = '客流 ×1.0'
+      OnClick = btnPeakClick
+      TabOrder = 1
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 164
+      Width = 274
+      Height = 28
+      Caption = '连接服务'
+      OnClick = btnConnectClick
+      TabOrder = 2
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Top = 200
+      Width = 274
+      Height = 28
+      Caption = '让 laya 判：该报哪一案'
+      OnClick = btnAdviceClick
+      TabOrder = 3
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 236
+      Width = 280
+      Height = 90
+      AutoSize = False
+      Caption = '（还没让 laya 判）'
+      Font.Color = 3158064
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 326
+      Width = 280
+      Height = 286
+      AutoSize = False
+      Caption = 
+        '三种配车法'#13#10'① 现状 8 辆：11.3 分一班，省钱但不达标。'#13#10'② 加 3 辆到 11 辆：8.2 分一班，每站都停，年增 90 万。'#13#10 +
+        '③ 大站快车 9 辆：跳 6 站，单程缩到 32 分，7.8 分一班，年增 30 万。'#13#10#13#10'判据'#13#10 +
+        '· 最大候车 ≤10 分：站台能接受的上限。'#13#10'· 峰值满载 ≤100%：额定 80 人，再多人就吊在后门上。'#13#10 +
+        '· 两条都过才算达标，达标里面挑配车最少的。'#13#10#13#10'运行图怎么看'#13#10'· 每条斜线是一辆车，从左上到右下是上行，反向是下行。'#13#10 +
+        '· 相邻两条斜线的横向距离就是发车间隔。'#13#10'· 站名右边的横条是那一站每小时上车人数，红色是峰值断面。'#13#10 +
+        '· 淡黄底纹是早高峰 7:00-9:00。'
+      Font.Color = 7368816
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

@@ -1,0 +1,282 @@
+object LayaConfusionForm: TLayaConfusionForm
+  Left = 120
+  Height = 900
+  Top = 60
+  Width = 1200
+  Caption = '混淆矩阵 · laya 分类错误的分布（LCL）'
+  ClientHeight = 900
+  ClientWidth = 1200
+  Constraints.MinHeight = 900
+  Constraints.MinWidth = 1100
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 112
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 112
+    ClientWidth = 1200
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 10
+      Width = 396
+      Caption = '混淆矩阵  (laya 分类错误的分布)'
+      Font.Color = clWindowText
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 21
+      Top = 50
+      Width = 1168
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '用途：不看总分，看错在哪 —— 每类精确率/召回率/F1、macro-F1，以及模型反复搞混的那一对类别。'
+      Transparent = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 21
+      Top = 80
+      Width = 1168
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 先启动 laya 服务  →  ② 点【连接服务】  →  ③ 点【运行评估】  →  ④ 看右侧矩阵热图与 F1 柱状图'
+      Transparent = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 24
+    Top = 876
+    Width = 1200
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+    SimpleText = '就绪'
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 210
+    Top = 666
+    Width = 1200
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 210
+    ClientWidth = 1200
+    TabOrder = 1
+    object lblTableCaption: TLabel
+      Left = 8
+      Height = 21
+      Top = 4
+      Width = 400
+      Caption = '逐类指标（support = 真实条数）'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblLogCaption: TLabel
+      Left = 792
+      Height = 21
+      Top = 4
+      Width = 90
+      Caption = '运行日志'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object mmoTable: TMemo
+      Left = 8
+      Height = 172
+      Top = 30
+      Width = 770
+      Anchors = [akTop, akLeft, akBottom]
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object mmoLog: TMemo
+      Left = 792
+      Height = 172
+      Top = 30
+      Width = 400
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 554
+    Top = 112
+    Width = 380
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 554
+    ClientWidth = 380
+    TabOrder = 2
+    object lblDataCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 10
+      Width = 356
+      Caption = '评测集 _data.csv（标签|原文）'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 64
+      Top = 344
+      Width = 356
+      AutoSize = False
+      Caption = '服务：尚未检查'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoData: TMemo
+      Left = 12
+      Height = 300
+      Top = 36
+      Width = 356
+      Anchors = [akTop, akLeft, akRight]
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object btnConnect: TButton
+      Left = 12
+      Height = 40
+      Top = 416
+      Width = 356
+      Caption = '连接服务'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnConnectClick
+    end
+    object btnRun: TButton
+      Left = 12
+      Height = 48
+      Top = 464
+      Width = 356
+      Caption = '运行评估（整批评测集）'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnRunClick
+    end
+  end
+  object pnlRight: TPanel
+    Left = 380
+    Height = 554
+    Top = 112
+    Width = 820
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 554
+    ClientWidth = 820
+    TabOrder = 3
+    object lblMatrixCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 6
+      Width = 620
+      Caption = '混淆矩阵热图：行 = 真实，列 = 预测，对角线亮 = 判对'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object imgMatrix: TImage
+      Left = 12
+      Height = 292
+      Top = 28
+      Width = 790
+      Anchors = [akTop, akLeft, akRight]
+      OnResize = ChartResize
+    end
+    object lblMatrixNote: TLabel
+      Left = 12
+      Height = 42
+      Top = 322
+      Width = 790
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '尚未运行：连接服务后点【运行评估】。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblF1Caption: TLabel
+      Left = 12
+      Height = 21
+      Top = 366
+      Width = 620
+      Caption = '每类 F1（0 = 该类完全失效，柱高已按最大值归一）'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object imgF1: TImage
+      Left = 12
+      Height = 116
+      Top = 388
+      Width = 790
+      Anchors = [akTop, akLeft, akRight]
+      OnResize = ChartResize
+    end
+    object lblF1Note: TLabel
+      Left = 12
+      Height = 46
+      Top = 508
+      Width = 790
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

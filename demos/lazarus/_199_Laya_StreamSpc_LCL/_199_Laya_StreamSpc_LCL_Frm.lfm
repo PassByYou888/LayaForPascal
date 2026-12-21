@@ -1,0 +1,333 @@
+object LayaStreamForm: TLayaStreamForm
+  Left = 120
+  Height = 900
+  Top = 60
+  Width = 1200
+  Caption = '在线流控看板 · X / EWMA / CUSUM（LCL）'
+  ClientHeight = 900
+  ClientWidth = 1200
+  Constraints.MinHeight = 900
+  Constraints.MinWidth = 1100
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 104
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 104
+    ClientWidth = 1200
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 10
+      Width = 560
+      Caption = '在线流控看板  (X · EWMA · CUSUM)'
+      Font.Color = clWindowText
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 48
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：每 150 ms 推一片厚度数据，X 图 / EWMA / 双侧 CUSUM 三条监控同时跑；限由前 20 片钉死，谁先越界谁报警，报警后可按【调机】记录一次干预。'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 74
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 连接服务 → ② 点【开始推流】 → ③ 看左侧报警灯与两张图 → ④ 需要时点【暂停并读维护记录】或【调机】'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 874
+    Width = 1200
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 210
+    Top = 664
+    Width = 1200
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 210
+    ClientWidth = 1200
+    TabOrder = 1
+    object lblTableCaption: TLabel
+      Left = 8
+      Height = 21
+      Top = 4
+      Width = 520
+      Caption = '停线/调机记录与维护记录'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lblLogCaption: TLabel
+      Left = 792
+      Height = 21
+      Top = 4
+      Width = 100
+      Caption = '运行日志'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoTable: TMemo
+      Left = 8
+      Height = 172
+      Top = 30
+      Width = 770
+      Anchors = [akLeft, akTop, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object mmoLog: TMemo
+      Left = 792
+      Height = 172
+      Top = 30
+      Width = 400
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 560
+    Top = 104
+    Width = 380
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 560
+    ClientWidth = 380
+    TabOrder = 2
+    object lblParamCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 8
+      Width = 356
+      Caption = '推流节奏'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lblSpeed: TLabel
+      Left = 12
+      Height = 21
+      Top = 40
+      Width = 170
+      Caption = '每片间隔 ms（≥40）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object edSpeed: TEdit
+      Left = 200
+      Height = 28
+      Top = 34
+      Width = 140
+      TabOrder = 0
+      Text = '150'
+    end
+    object lblAlarm: TLabel
+      Left = 12
+      Height = 56
+      Top = 72
+      Width = 356
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '待推流'
+      Font.Color = clNavy
+      Font.Height = -19
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblStat: TLabel
+      Left = 12
+      Height = 110
+      Top = 132
+      Width = 356
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '已推 0 片'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object btnStart: TButton
+      Left = 12
+      Height = 40
+      Top = 248
+      Width = 356
+      Caption = '开始推流'
+      TabOrder = 1
+      OnClick = btnStartClick
+    end
+    object btnPause: TButton
+      Left = 12
+      Height = 40
+      Top = 294
+      Width = 356
+      Caption = '暂停并读维护记录'
+      TabOrder = 2
+      OnClick = btnPauseClick
+    end
+    object btnAdjust: TButton
+      Left = 12
+      Height = 40
+      Top = 340
+      Width = 356
+      Caption = '调机（抵消当前偏移）'
+      TabOrder = 3
+      OnClick = btnAdjustClick
+    end
+    object btnConnect: TButton
+      Left = 12
+      Height = 36
+      Top = 386
+      Width = 356
+      Caption = '连接服务'
+      TabOrder = 4
+      OnClick = btnConnectClick
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 100
+      Top = 430
+      Width = 356
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未检查'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object pnlRight: TPanel
+    Left = 380
+    Height = 560
+    Top = 104
+    Width = 820
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 560
+    ClientWidth = 820
+    TabOrder = 3
+    object lblMainCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 6
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'X 图 + EWMA：散点是单片厚度，蓝线是平滑后的位置'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object imgMain: TImage
+      Left = 12
+      Height = 240
+      Top = 30
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblMainNote: TLabel
+      Left = 12
+      Height = 44
+      Top = 274
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '尚未开始：点【开始推流】。'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblSecondCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 322
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '双侧 CUSUM：累积偏差，专抓 1–1.5σ 的慢漂'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object imgSecond: TImage
+      Left = 12
+      Height = 160
+      Top = 346
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblSecondNote: TLabel
+      Left = 12
+      Height = 44
+      Top = 512
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = ''
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+end

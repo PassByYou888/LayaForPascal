@@ -1,0 +1,286 @@
+object LayaParetoForm: TLayaParetoForm
+  Left = 720
+  Top = 170
+  Caption = '售后什么故障都备货，钱全压在死库存上（LCL）'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16382457
+  Font.Charset = GB2312_CHARSET
+  Font.Color = 2829099
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.8.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 112
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 8
+      Width = 460
+      Height = 25
+      Caption = '售后什么故障都备货，钱全压在死库存上'
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 31
+      Width = 706
+      Height = 52
+      AutoSize = False
+      Caption = 
+        '用途：售后仓管每年被问「备件库存 420 万，为什么客户还要等三天」。答案在工单里：八类故障里前四类占 78%，后四类加起来不到四分之一，但仓库是「一视同仁」备的 —— 最后四类的备件一年不动，钱就压在那。帕累托图把柱子按降序排、累计线一画，哪几类值得备、哪几类该现调，一眼看清，不用再凭感觉拍库存。'
+      Font.Color = 5263440
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 90
+      Width = 706
+      Height = 18
+      AutoSize = False
+      Caption = 
+        '操作：①【连接服务】 ②【让 laya 判】该备哪几类 ③【换方案】在三档备货间切换对比'
+      Font.Color = 7105644
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblService: TLabel
+      Left = 736
+      Top = 34
+      Width = 300
+      Height = 15
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Align = alBottom
+    Height = 146
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    TabOrder = 2
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1036
+      Height = 130
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      BorderStyle = bsNone
+      Color = 16448250
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 112
+    Width = 716
+    Height = 602
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    object lblStageCap: TLabel
+      Left = 10
+      Top = 3
+      Width = 600
+      Height = 15
+      Caption = '帕累托图（降序柱 + 累计线 + 80% 线）/ 关键少数区 / 三档备货对比'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 112
+    Width = 312
+    Height = 604
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 8
+      Width = 80
+      Height = 15
+      Caption = '一次修复率'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 28
+      Width = 130
+      Height = 38
+      Caption = '—'
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 176
+      Top = 8
+      Width = 60
+      Height = 15
+      Caption = '库存占用'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 176
+      Top = 30
+      Width = 110
+      Height = 30
+      Caption = '—'
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 76
+      Width = 80
+      Height = 15
+      Caption = '年周转'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 94
+      Width = 90
+      Height = 24
+      Caption = '—'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 176
+      Top = 76
+      Width = 80
+      Height = 15
+      Caption = '前 4 类覆盖'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 176
+      Top = 94
+      Width = 90
+      Height = 24
+      Caption = '—'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object btnPlan: TButton
+      Left = 16
+      Top = 130
+      Width = 274
+      Height = 28
+      Caption = '换方案'
+      OnClick = btnPlanClick
+      TabOrder = 0
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 166
+      Width = 274
+      Height = 28
+      Caption = '连接服务'
+      OnClick = btnConnectClick
+      TabOrder = 1
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Top = 202
+      Width = 274
+      Height = 28
+      Caption = '让 laya 判：备哪几类'
+      OnClick = btnAdviceClick
+      TabOrder = 2
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 238
+      Width = 280
+      Height = 92
+      AutoSize = False
+      Caption = '（还没让 laya 判）'
+      Font.Color = 3158064
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 338
+      Width = 280
+      Height = 260
+      AutoSize = False
+      Caption = '（换方案后这里更新）'
+      Font.Color = 7368816
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

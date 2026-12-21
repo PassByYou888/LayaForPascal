@@ -1,0 +1,454 @@
+object LayaRouteForm: TLayaRouteForm
+  Left = 120
+  Height = 880
+  Top = 30
+  Width = 1240
+  Caption = '末端配送 · 一条路线是怎么被改短的（LCL）'
+  ClientHeight = 880
+  ClientWidth = 1240
+  Constraints.MinHeight = 880
+  Constraints.MinWidth = 1100
+  Color = $00F6F7F9
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 92
+    Top = 0
+    Width = 1240
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 92
+    ClientWidth = 1240
+    Color = $00F1F3F6
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 4
+      Width = 620
+      Caption = '末端配送 · 一条路线是怎么被改短的'
+      Font.Color = $002B2B2B
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 38
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：26 个自提点 + 一个起点仓，调度员手上那张“看着还行”的单子，实际比最优要多跑十几公里——按 18 km/h 折成时间和油电钱。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 62
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 拖底部滑杆或点【播放回放】→ 看每一遍 2-opt 换掉了哪两条边（红线）→ ② 点地图上任一个站点 → 右边出它在当前帧的到达序号 → ③ 点【让 laya 判断还能不能再压】'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 854
+    Width = 1240
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 196
+    Top = 658
+    Width = 1240
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 196
+    ClientWidth = 1240
+    TabOrder = 1
+    object lblTbCap: TLabel
+      Left = 14
+      Height = 22
+      Top = 6
+      Width = 620
+      Caption = '回放：按接单顺序开跑 → 每一帧是一遍 2-opt'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object tb: TTrackBar
+      Left = 8
+      Height = 32
+      Top = 26
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      Max = 10
+      Min = 0
+      PageSize = 1
+      Position = 0
+      TabOrder = 0
+      TickStyle = tsNone
+      OnChange = TrackChange
+    end
+    object lblLogCaption: TLabel
+      Left = 12
+      Height = 18
+      Top = 60
+      Width = 90
+      Caption = '运行日志'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoLog: TMemo
+      Left = 12
+      Height = 78
+      Top = 78
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 22
+      Top = 164
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object pnlRight: TPanel
+    Left = 908
+    Height = 566
+    Top = 92
+    Width = 332
+    Align = alRight
+    BevelOuter = bvNone
+    ClientHeight = 566
+    ClientWidth = 332
+    Color = $00F6F7F9
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblKpiCap1: TLabel
+      Left = 16
+      Height = 22
+      Top = 8
+      Width = 140
+      Caption = '当前帧里程'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblKpi1: TLabel
+      Left = 16
+      Height = 34
+      Top = 26
+      Width = 150
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $002B2B2B
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblKpiCap2: TLabel
+      Left = 168
+      Height = 22
+      Top = 8
+      Width = 150
+      Caption = '比接单顺序省'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblKpi2: TLabel
+      Left = 168
+      Height = 34
+      Top = 26
+      Width = 150
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00407A3C
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblKpiCap3: TLabel
+      Left = 16
+      Height = 22
+      Top = 62
+      Width = 300
+      Caption = '折成骑手的时间'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblKpi3: TLabel
+      Left = 16
+      Height = 28
+      Top = 80
+      Width = 300
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00C07020
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblFrameCap: TLabel
+      Left = 16
+      Height = 22
+      Top = 118
+      Width = 140
+      Caption = '当前帧'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblFrame: TLabel
+      Left = 16
+      Height = 26
+      Top = 136
+      Width = 300
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $002B2B2B
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblSwapCap: TLabel
+      Left = 16
+      Height = 22
+      Top = 166
+      Width = 140
+      Caption = '这一遍换掉的边'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblSwap: TLabel
+      Left = 16
+      Height = 24
+      Top = 186
+      Width = 300
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $002020D0
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblStopCap: TLabel
+      Left = 16
+      Height = 22
+      Top = 214
+      Width = 300
+      Caption = '选中的站点（点地图上的点）'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblStop: TLabel
+      Left = 16
+      Height = 44
+      Top = 234
+      Width = 300
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '（点地图上的点）'
+      Font.Color = $002B2B2B
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object btnPlay: TButton
+      Left = 16
+      Height = 32
+      Top = 284
+      Width = 142
+      Caption = '▶ 播放回放'
+      TabOrder = 0
+      OnClick = btnPlayClick
+    end
+    object btnPrev: TButton
+      Left = 166
+      Height = 32
+      Top = 284
+      Width = 70
+      Caption = '上一帧'
+      TabOrder = 1
+      OnClick = btnPrevClick
+    end
+    object btnNext: TButton
+      Left = 242
+      Height = 32
+      Top = 284
+      Width = 70
+      Caption = '下一帧'
+      TabOrder = 2
+      OnClick = btnNextClick
+    end
+    object btnReset: TButton
+      Left = 16
+      Height = 30
+      Top = 320
+      Width = 142
+      Caption = '回到初版'
+      TabOrder = 3
+      OnClick = btnResetClick
+    end
+    object btnConnect: TButton
+      Left = 166
+      Height = 30
+      Top = 320
+      Width = 146
+      Caption = '连接服务'
+      TabOrder = 4
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Height = 32
+      Top = 356
+      Width = 296
+      Caption = '让 laya 判断还能不能再压'
+      TabOrder = 5
+      OnClick = btnAdviceClick
+    end
+    object lblRule: TLabel
+      Left = 16
+      Height = 52
+      Top = 394
+      Width = 300
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '本机口径（只认里程）：最后一遍改善不足 1.5% 就收工。'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Height = 104
+      Top = 450
+      Width = 300
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      AutoSize = False
+      Caption = '（点【让 laya 判断还能不能再压】：模型看里程曲线，选继续压还是收工；本机按改善幅度定。）'
+      Font.Color = $00C07020
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object pnlStage: TPanel
+    Left = 0
+    Height = 566
+    Top = 92
+    Width = 908
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 566
+    ClientWidth = 908
+    Color = $00F6F7F9
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 3
+    object lblMapCap: TLabel
+      Left = 12
+      Height = 22
+      Top = 8
+      Width = 700
+      Caption = '片区地图（灰线是街区路网，蓝线是当前这一帧的巡回）'
+      Font.Color = $002B2B2B
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object imgMap: TImage
+      Left = 10
+      Height = 520
+      Top = 34
+      Width = 888
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      OnMouseDown = MapMouseDown
+    end
+  end
+end

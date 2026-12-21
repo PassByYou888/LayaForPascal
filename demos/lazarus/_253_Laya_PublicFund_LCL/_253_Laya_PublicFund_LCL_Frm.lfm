@@ -1,0 +1,303 @@
+object LayaPublicFundForm: TLayaPublicFundForm
+  Left = 600
+  Top = 120
+  Caption = '小区公共收益 · 69 万广告费哪去了（LCL）'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16382457
+  Font.Charset = GB2312_CHARSET
+  Font.Color = 2829099
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.8.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 100
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 8
+      Width = 320
+      Height = 25
+      Caption = '小区公共收益 · 69 万广告费哪去了'
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 32
+      Width = 700
+      Height = 38
+      AutoSize = False
+      Caption = 
+        '用途：电梯里的广告、门口的快递柜、小区里的场地租赁、地面停车费、楼顶的基站 —— 一年 69 万，按民法典 282 条是业主共有的。物业' +
+        '贴的那张纸上写着管理费 30%，可合同是 20%；维修 12 万里有 5 万既没发票也没业主表决。这张桑基图的带宽就是金额，哪一条被悄悄加宽' +
+        '、哪一条是空的，一眼就看出来；右边直接算到每户该得多少。'
+      Font.Color = 5263440
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 74
+      Width = 700
+      Height = 18
+      AutoSize = False
+      Caption = 
+        '操作：① 【合同 20%】按 20/30/15 循环 → ② 【票据还差 5 万】切换补没补 → ③ 【连接服务】后【让 laya 判】'
+      Font.Color = 7105644
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblService: TLabel
+      Left = 736
+      Top = 34
+      Width = 300
+      Height = 15
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Align = alBottom
+    Height = 146
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    TabOrder = 2
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1036
+      Height = 130
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      BorderStyle = bsNone
+      Color = 16448250
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 100
+    Width = 716
+    Height = 614
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    object lblStageCap: TLabel
+      Left = 10
+      Top = 3
+      Width = 420
+      Height = 15
+      Caption = '桑基图（左=钱从哪来 / 右=钱到哪去）/ 每户该得多少 / 结论'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 100
+    Width = 314
+    Height = 616
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 8
+      Width = 72
+      Height = 15
+      Caption = '应返还业主'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 26
+      Width = 100
+      Height = 38
+      Caption = '—'
+      Font.Color = 7907496
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 160
+      Top = 8
+      Width = 60
+      Height = 15
+      Caption = '账面实报'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 160
+      Top = 30
+      Width = 90
+      Height = 30
+      Caption = '—'
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 74
+      Width = 48
+      Height = 15
+      Caption = '被截留'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 92
+      Width = 90
+      Height = 24
+      Caption = '—'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 160
+      Top = 74
+      Width = 60
+      Height = 15
+      Caption = '每户少拿'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 160
+      Top = 92
+      Width = 90
+      Height = 24
+      Caption = '—'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object btnRate: TButton
+      Left = 16
+      Top = 128
+      Width = 130
+      Height = 28
+      Caption = '合同 20%'
+      OnClick = btnRateClick
+      TabOrder = 0
+    end
+    object btnReceipt: TButton
+      Left = 160
+      Top = 128
+      Width = 130
+      Height = 28
+      Caption = '票据还差 5 万'
+      OnClick = btnReceiptClick
+      TabOrder = 1
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 164
+      Width = 274
+      Height = 28
+      Caption = '连接服务'
+      OnClick = btnConnectClick
+      TabOrder = 2
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Top = 200
+      Width = 274
+      Height = 28
+      Caption = '让 laya 判：追不追这笔账'
+      OnClick = btnAdviceClick
+      TabOrder = 3
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 236
+      Width = 280
+      Height = 90
+      AutoSize = False
+      Caption = '（还没让 laya 判）'
+      Font.Color = 3158064
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 326
+      Width = 280
+      Height = 286
+      AutoSize = False
+      Caption = 
+        '这一年怎么来的'#13#10'· 电梯广告 18.0：36 部 × 2 面 × 2500。'#13#10'· 快递柜 12.0：8 组柜 + 自助售卖。'#13#10 +
+        '· 场地租赁 9.0：临时摊位、婚庆、装修进场。'#13#10'· 公共停车 24.0：地面 120 位 × 2000。'#13#10 +
+        '· 通信基站 6.0：楼顶 2 家 + 宽带入场。'#13#10#13#10'怎么算的'#13#10'· 应返 = 总收入 - 合同比例 - 合规支出。'#13#10 +
+        '· 无票、无业主表决的维修，审计不认。'#13#10'· 288 户 = 6 栋 × 4 单元 × 6 层 × 2 户。'#13#10 +
+        '· 户均 95 ㎡，按面积摊才公平。'#13#10#13#10'红线'#13#10'· 缺口 ≥5 万：审计 + 律师函。'#13#10'· 不到 5 万：发函补正，别撕破脸。'
+      Font.Color = 7368816
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

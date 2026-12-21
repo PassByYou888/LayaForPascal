@@ -1,0 +1,338 @@
+object LayaAgreeForm: TLayaAgreeForm
+  Left = 120
+  Height = 900
+  Top = 60
+  Width = 1200
+  Caption = '方法学一致性评审台 · Bland-Altman / 加权 kappa（LCL）'
+  ClientHeight = 900
+  ClientWidth = 1200
+  Constraints.MinHeight = 900
+  Constraints.MinWidth = 1100
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 104
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 104
+    ClientWidth = 1200
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 10
+      Width = 700
+      Caption = '方法学一致性评审台  (Bland-Altman · 加权 kappa)'
+      Font.Color = clWindowText
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 48
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：40 对分样用两法各测一次，同时回答"差多远"（偏倚 + 一致性限 + 回归 CI）和"报告会不会改"（分级迁移矩阵 + 加权 kappa）；验收规则三条硬指标，任一不过就不能替换。'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 74
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 连接服务 → ② 点【重新计算】 → ③ 用左侧两个模式键切换 数值 / 分级 视图 → ④ 看左下结论行确认模型与本机规则是否一致'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 874
+    Width = 1200
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 210
+    Top = 664
+    Width = 1200
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 210
+    ClientWidth = 1200
+    TabOrder = 1
+    object lblTableCaption: TLabel
+      Left = 8
+      Height = 21
+      Top = 4
+      Width = 400
+      Caption = '逐对明细（按差值绝对值排序）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lblLogCaption: TLabel
+      Left = 792
+      Height = 21
+      Top = 4
+      Width = 100
+      Caption = '运行日志'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoTable: TMemo
+      Left = 8
+      Height = 172
+      Top = 30
+      Width = 770
+      Anchors = [akLeft, akTop, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object mmoLog: TMemo
+      Left = 792
+      Height = 172
+      Top = 30
+      Width = 400
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 560
+    Top = 104
+    Width = 380
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 560
+    ClientWidth = 380
+    TabOrder = 2
+    object lblModeCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 6
+      Width = 356
+      Caption = '视图模式'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object btnNumeric: TButton
+      Left = 12
+      Height = 34
+      Top = 30
+      Width = 170
+      Caption = '数值一致性'
+      TabOrder = 0
+      OnClick = btnNumericClick
+    end
+    object btnGrade: TButton
+      Left = 198
+      Height = 34
+      Top = 30
+      Width = 170
+      Caption = '分级一致性'
+      TabOrder = 1
+      OnClick = btnGradeClick
+    end
+    object lblStat: TLabel
+      Left = 12
+      Height = 182
+      Top = 72
+      Width = 356
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '（等待计算）'
+      Font.Height = -15
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblVerdict: TLabel
+      Left = 12
+      Height = 64
+      Top = 262
+      Width = 356
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '结论：（等待模型）'
+      Font.Color = clNavy
+      Font.Height = -16
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object btnRun: TButton
+      Left = 12
+      Height = 38
+      Top = 332
+      Width = 356
+      Caption = '重新计算'
+      TabOrder = 2
+      OnClick = btnRunClick
+    end
+    object btnConnect: TButton
+      Left = 12
+      Height = 36
+      Top = 374
+      Width = 356
+      Caption = '连接服务'
+      TabOrder = 3
+      OnClick = btnConnectClick
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 44
+      Top = 416
+      Width = 356
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblDataCaption: TLabel
+      Left = 12
+      Height = 20
+      Top = 464
+      Width = 356
+      Caption = '统计摘要（交给模型的状态文本）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoNotes: TMemo
+      Left = 12
+      Height = 66
+      Top = 488
+      Width = 356
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 4
+    end
+  end
+  object pnlRight: TPanel
+    Left = 380
+    Height = 560
+    Top = 104
+    Width = 820
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 560
+    ClientWidth = 820
+    TabOrder = 3
+    object lblMainCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 6
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'Bland-Altman'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object imgMain: TImage
+      Left = 12
+      Height = 250
+      Top = 30
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblMainNote: TLabel
+      Left = 12
+      Height = 44
+      Top = 286
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '（等待计算）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblSecondCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 336
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '散点与恒等线'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object imgSecond: TImage
+      Left = 12
+      Height = 150
+      Top = 360
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblSecondNote: TLabel
+      Left = 12
+      Height = 44
+      Top = 516
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = ''
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+end

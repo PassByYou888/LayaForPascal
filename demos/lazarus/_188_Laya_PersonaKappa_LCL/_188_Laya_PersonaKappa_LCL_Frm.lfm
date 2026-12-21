@@ -1,0 +1,264 @@
+object LayaKappaForm: TLayaKappaForm
+  Left = 120
+  Height = 900
+  Top = 60
+  Width = 1200
+  Caption = '多视角一致性 · 换提示换不换答案（Fleiss κ，LCL）'
+  ClientHeight = 900
+  ClientWidth = 1200
+  Constraints.MinHeight = 900
+  Constraints.MinWidth = 1100
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 112
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 112
+    ClientWidth = 1200
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 10
+      Width = 620
+      Caption = '多视角一致性  (换提示换不换答案，Fleiss κ)'
+      Font.Color = clWindowText
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 21
+      Top = 50
+      Width = 1168
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '用途：同一批工单、同一个三选一问题，只换提示视角（客服 / 工程 / 质量）。三次判定当作三个评审人，用 Fleiss κ 扣掉碰巧一致。'
+      Transparent = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 21
+      Top = 80
+      Width = 1168
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 先启动 laya 服务  →  ② 点【连接服务】  →  ③ 点【运行评估】（三次批量询问）  →  ④ 看 κ 与左下柱图'
+      Transparent = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 874
+    Width = 1200
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+    SimpleText = '就绪'
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 210
+    Top = 664
+    Width = 1200
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 210
+    ClientWidth = 1200
+    TabOrder = 1
+    object lblTableCaption: TLabel
+      Left = 8
+      Height = 21
+      Top = 4
+      Width = 600
+      Caption = '逐条明细（三种视角各自的判定与人手标注，一致度只对三方都有答案的工单计数）'
+    end
+    object lblLogCaption: TLabel
+      Left = 792
+      Height = 21
+      Top = 4
+      Width = 90
+      Caption = '运行日志'
+    end
+    object mmoTable: TMemo
+      Left = 8
+      Height = 172
+      Top = 30
+      Width = 770
+      Anchors = [akTop, akLeft, akBottom]
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      Lines.Strings = (
+        '等待评估…')
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object mmoLog: TMemo
+      Left = 792
+      Height = 172
+      Top = 30
+      Width = 400
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 552
+    Top = 112
+    Width = 360
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 552
+    ClientWidth = 360
+    TabOrder = 2
+    object lblDataCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 4
+      Width = 361
+      Caption = '评测集 _data.csv（kind|text，标签只算准确率）'
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 56
+      Top = 236
+      Width = 336
+      AutoSize = False
+      Caption = '服务：尚未检查'
+      WordWrap = True
+    end
+    object lblKpi: TLabel
+      Left = 12
+      Height = 172
+      Top = 376
+      Width = 336
+      AutoSize = False
+      Font.Color = clWindowText
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoData: TMemo
+      Left = 12
+      Height = 200
+      Top = 32
+      Width = 336
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object btnConnect: TButton
+      Left = 12
+      Height = 34
+      Top = 296
+      Width = 336
+      Caption = '连接服务'
+      TabOrder = 1
+      OnClick = btnConnectClick
+    end
+    object btnRun: TButton
+      Left = 12
+      Height = 36
+      Top = 334
+      Width = 336
+      Caption = '运行评估（三个视角 × 整批工单）'
+      TabOrder = 2
+      OnClick = btnRunClick
+    end
+  end
+  object pnlRight: TPanel
+    Left = 360
+    Height = 552
+    Top = 112
+    Width = 840
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 552
+    ClientWidth = 840
+    TabOrder = 3
+    object lblGridCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 4
+      Width = 812
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '每张工单 × 三种提示视角'
+    end
+    object lblBarsCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 258
+      Width = 812
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '每个视角把工单判成三类的次数'
+    end
+    object lblNote: TLabel
+      Left = 12
+      Height = 100
+      Top = 366
+      Width = 812
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Font.Color = clWindowText
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRead: TLabel
+      Left = 12
+      Height = 80
+      Top = 470
+      Width = 812
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      WordWrap = True
+    end
+    object imgGrid: TImage
+      Left = 12
+      Height = 224
+      Top = 26
+      Width = 812
+      Anchors = [akTop, akLeft, akRight]
+    end
+    object imgBars: TImage
+      Left = 12
+      Height = 80
+      Top = 280
+      Width = 812
+      Anchors = [akTop, akLeft, akRight]
+    end
+  end
+end

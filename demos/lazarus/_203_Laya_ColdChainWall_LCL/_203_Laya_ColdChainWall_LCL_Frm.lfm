@@ -1,0 +1,356 @@
+object LayaColdForm: TLayaColdForm
+  Left = 90
+  Height = 880
+  Top = 30
+  Width = 1240
+  Caption = '冷链温度巡监墙 · 24 探头 × 96 小时（LCL）'
+  ClientHeight = 880
+  ClientWidth = 1240
+  Constraints.MinHeight = 880
+  Constraints.MinWidth = 1100
+  Color = $00F7F7F7
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 96
+    Top = 0
+    Width = 1240
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 96
+    ClientWidth = 1240
+    Color = $00F2F4F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 6
+      Width = 660
+      Caption = '冷链温度巡监墙（24 探头 × 96 小时）'
+      Font.Color = $00303030
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 42
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：疫苗、血袋、生鲜只要离开 2–8°C 一段就会报废。这面墙把 24 个探头 96 小时的温度摊开，红格就是该打电话的地方。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 66
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 看墙上的红/橙色块 → ② 点那一行展开曲线 → ③ 点【扫描报警并出建议】，模型给优先级候选，本机按峰值与连续时长定论'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 854
+    Width = 1240
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 168
+    Top = 686
+    Width = 1240
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 168
+    ClientWidth = 1240
+    TabOrder = 1
+    object lblLogCaption: TLabel
+      Left = 12
+      Height = 18
+      Top = 2
+      Width = 90
+      Caption = '运行日志'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoLog: TMemo
+      Left = 12
+      Height = 104
+      Top = 20
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 22
+      Top = 130
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 590
+    Top = 96
+    Width = 800
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 590
+    ClientWidth = 800
+    Color = $00F7F7F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblWallCap: TLabel
+      Left = 14
+      Height = 20
+      Top = 26
+      Width = 640
+      Caption = '24 探头 × 96 小时（绿=2–8°C 合规，橙=偏高，红=超限，蓝=偏低近冻）'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object btnStep: TButton
+      Left = 676
+      Height = 30
+      Top = 20
+      Width = 112
+      Caption = '前进 1 小时'
+      TabOrder = 0
+      OnClick = btnStepClick
+    end
+    object imgWall: TImage
+      Left = 12
+      Height = 300
+      Top = 50
+      Width = 776
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+      OnMouseDown = WallMouseDown
+    end
+    object lblCurveCap: TLabel
+      Left = 14
+      Height = 20
+      Top = 358
+      Width = 776
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '选中探头曲线'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object imgCurve: TImage
+      Left = 12
+      Height = 206
+      Top = 380
+      Width = 776
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+  end
+  object pnlRight: TPanel
+    Left = 800
+    Height = 590
+    Top = 96
+    Width = 440
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 590
+    ClientWidth = 440
+    Color = $00F7F7F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 3
+    object lblCompCap: TLabel
+      Left = 18
+      Height = 20
+      Top = 20
+      Width = 200
+      Caption = '窗口内温度合规率'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblComp: TLabel
+      Left = 18
+      Height = 46
+      Top = 40
+      Width = 300
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00407A3C
+      Font.Height = -37
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblAlarmCap: TLabel
+      Left = 18
+      Height = 20
+      Top = 92
+      Width = 240
+      Caption = '报警探头 / 超限小时'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblAlarmCnt: TLabel
+      Left = 18
+      Height = 34
+      Top = 112
+      Width = 320
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $002020D0
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblMktCap: TLabel
+      Left = 18
+      Height = 20
+      Top = 150
+      Width = 200
+      Caption = '最差探头 MKT'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblMkt: TLabel
+      Left = 18
+      Height = 39
+      Top = 170
+      Width = 320
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00303030
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblOutCap: TLabel
+      Left = 18
+      Height = 20
+      Top = 202
+      Width = 380
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '（MKT 按 Arrhenius 折算，比最高温度更接近货损）'
+      Font.Color = $00807070
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object btnConnect: TButton
+      Left = 18
+      Height = 34
+      Top = 228
+      Width = 150
+      Caption = '连接服务'
+      TabOrder = 0
+      OnClick = btnConnectClick
+    end
+    object btnScan: TButton
+      Left = 180
+      Height = 34
+      Top = 228
+      Width = 200
+      Anchors = [akLeft, akTop, akRight]
+      Caption = '扫描报警并出建议'
+      TabOrder = 1
+      OnClick = btnScanClick
+    end
+    object lblAdvice: TLabel
+      Left = 18
+      Height = 108
+      Top = 272
+      Width = 400
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '（点上面按钮：模型读报警摘要给优先级候选，本机按峰值和连续时长定论）'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lstAlarm: TListBox
+      Left = 18
+      Height = 190
+      Top = 390
+      Width = 404
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ItemHeight = 20
+      ParentFont = False
+      IntegralHeight = False
+      TabOrder = 2
+    end
+  end
+end

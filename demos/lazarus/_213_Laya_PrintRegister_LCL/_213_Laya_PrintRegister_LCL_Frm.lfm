@@ -1,0 +1,445 @@
+object LayaPrintForm: TLayaPrintForm
+  Left = 130
+  Height = 880
+  Top = 30
+  Width = 1240
+  Caption = '印刷套色 · 四块版差多少（LCL）'
+  ClientHeight = 880
+  ClientWidth = 1240
+  Color = $00F6F7F9
+  Constraints.MinHeight = 880
+  Constraints.MinWidth = 1100
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  KeyPreview = True
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnResize = FormResize
+  Position = poScreenCenter
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 92
+    Top = 0
+    Width = 1240
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 92
+    ClientWidth = 1240
+    Color = $00F1F3F6
+    ParentBackground = False
+    ParentColor = False
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 6
+      Width = 560
+      Caption = '印刷套色 · 四块版差多少'
+      Font.Color = $002B2B2B
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 40
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：四色胶印，四块版只要有一块偏 0.1 mm，字边就发虚、颜色发脏。这里把四块版画成真的四层网点，改一个偏移，网点当场错开。'
+      Font.Color = $00808080
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 62
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 点 C/M/Y/K 选一块版 → ② 按方向键每下 0.02 mm（Shift+方向 = 0.10 mm），看印张与右下放大镜 → ③ 点【自动对版】归零 → ④ 点【让 laya 判这批活】'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 168
+    Top = 712
+    Width = 1240
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 168
+    ClientWidth = 1240
+    ParentBackground = False
+    ParentColor = False
+    object mmoLog: TMemo
+      Left = 12
+      Height = 118
+      Top = 8
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 22
+      Top = 134
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlRight: TPanel
+    Left = 904
+    Height = 620
+    Top = 92
+    Width = 336
+    Align = alRight
+    BevelOuter = bvNone
+    ClientHeight = 620
+    ClientWidth = 336
+    Color = $00F6F7F9
+    ParentBackground = False
+    ParentColor = False
+    object lblKpiCap1: TLabel
+      Left = 16
+      Height = 18
+      Top = 10
+      Width = 150
+      Caption = '最大套印偏差'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblKpi1: TLabel
+      Left = 16
+      Height = 28
+      Top = 26
+      Width = 160
+      Caption = '--'
+      Font.Color = $002020D0
+      Font.Height = -23
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblKpiCap2: TLabel
+      Left = 168
+      Height = 18
+      Top = 10
+      Width = 150
+      Caption = '验收线'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblKpi2: TLabel
+      Left = 168
+      Height = 28
+      Top = 26
+      Width = 152
+      Caption = '0.10 mm'
+      Font.Color = $002B2B2B
+      Font.Height = -23
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblKpiCap3: TLabel
+      Left = 16
+      Height = 18
+      Top = 62
+      Width = 300
+      Caption = '本机判定'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblKpi3: TLabel
+      Left = 16
+      Height = 24
+      Top = 78
+      Width = 300
+      Caption = '--'
+      Font.Color = $002020D0
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnPlate0: TButton
+      Left = 16
+      Height = 30
+      Top = 110
+      Width = 76
+      Caption = '选 C 青'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = PlateClick
+      TabOrder = 0
+      Tag = 0
+    end
+    object btnPlate1: TButton
+      Left = 16
+      Height = 30
+      Top = 136
+      Width = 76
+      Caption = '选 M 品红'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = PlateClick
+      TabOrder = 1
+      Tag = 1
+    end
+    object btnPlate2: TButton
+      Left = 16
+      Height = 30
+      Top = 162
+      Width = 76
+      Caption = '选 Y 黄'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = PlateClick
+      TabOrder = 2
+      Tag = 2
+    end
+    object btnPlate3: TButton
+      Left = 16
+      Height = 30
+      Top = 188
+      Width = 76
+      Caption = '选 K 黑'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = PlateClick
+      TabOrder = 3
+      Tag = 3
+    end
+    object lblPlate0: TLabel
+      Left = 100
+      Height = 20
+      Top = 112
+      Width = 64
+      Caption = 'C 青'
+      Font.Color = $002B2B2B
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPlate1: TLabel
+      Left = 100
+      Height = 20
+      Top = 138
+      Width = 64
+      Caption = 'M 品红'
+      Font.Color = $002B2B2B
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPlate2: TLabel
+      Left = 100
+      Height = 20
+      Top = 164
+      Width = 64
+      Caption = 'Y 黄'
+      Font.Color = $002B2B2B
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPlate3: TLabel
+      Left = 100
+      Height = 20
+      Top = 190
+      Width = 64
+      Caption = 'K 黑'
+      Font.Color = $002B2B2B
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPlateVal0: TLabel
+      Left = 166
+      Height = 20
+      Top = 112
+      Width = 168
+      Caption = '--'
+      Font.Color = $00808080
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblPlateVal1: TLabel
+      Left = 166
+      Height = 20
+      Top = 138
+      Width = 168
+      Caption = '--'
+      Font.Color = $00808080
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblPlateVal2: TLabel
+      Left = 166
+      Height = 20
+      Top = 164
+      Width = 168
+      Caption = '--'
+      Font.Color = $00808080
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblPlateVal3: TLabel
+      Left = 166
+      Height = 20
+      Top = 190
+      Width = 168
+      Caption = '--'
+      Font.Color = $00808080
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object btnAuto: TButton
+      Left = 16
+      Height = 30
+      Top = 224
+      Width = 146
+      Caption = '自动对版'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = btnAutoClick
+      TabOrder = 4
+    end
+    object btnDrift: TButton
+      Left = 172
+      Height = 30
+      Top = 224
+      Width = 146
+      Caption = '模拟版漂'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = btnDriftClick
+      TabOrder = 5
+    end
+    object btnConnect: TButton
+      Left = 16
+      Height = 30
+      Top = 262
+      Width = 146
+      Caption = '连接服务'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = btnConnectClick
+      TabOrder = 6
+    end
+    object btnAdvice: TButton
+      Left = 172
+      Height = 30
+      Top = 262
+      Width = 146
+      Caption = '让 laya 判这批活'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = btnAdviceClick
+      TabOrder = 7
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Height = 110
+      Top = 304
+      Width = 302
+      AutoSize = False
+      Caption = '（点【让 laya 判这批活】后，模型给可放行 / 重新对版 / 加抽检）'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Height = 140
+      Top = 422
+      Width = 302
+      AutoSize = False
+      Caption = '口径：套印误差取各色版相对 K 版的偏移量，≤0.10 mm 判合格；0.10–0.20 mm 加严抽检；超过 0.20 mm 停机对版。方向键每下 0.02 mm，Shift+方向 0.10 mm，空格把当前版归零。放大镜看的是网点错位：青、品红、黄的点子没落在黑版同一个格里，就是偏了。'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+  object pnlStage: TPanel
+    Left = 0
+    Height = 620
+    Top = 92
+    Width = 904
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 620
+    ClientWidth = 904
+    Color = $00F6F7F9
+    ParentBackground = False
+    ParentColor = False
+    object lblStageCap: TLabel
+      Left = 12
+      Height = 20
+      Top = 10
+      Width = 700
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '印张（100 × 54 mm，四层网点叠印；右下为 6 倍放大镜）'
+      Font.Color = $002B2B2B
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object imgPrint: TImage
+      Left = 10
+      Height = 548
+      Top = 34
+      Width = 884
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Stretch = True
+    end
+  end
+end

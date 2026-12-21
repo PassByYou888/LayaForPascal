@@ -1,0 +1,292 @@
+object LayaSentimentForm: TLayaSentimentForm
+  Left = 200
+  Height = 714
+  Top = 120
+  Width = 1020
+  Caption = '情感与升级判定 · laya 决策引擎（LCL）'
+  ClientHeight = 714
+  ClientWidth = 1020
+  Constraints.MinHeight = 714
+  Constraints.MinWidth = 980
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 122
+    Top = 0
+    Width = 1020
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 122
+    ClientWidth = 1020
+    Color = 3211264
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 27
+      Top = 8
+      Width = 520
+      Caption = '情感与升级  ·  laya 决策引擎'
+      Font.Color = clWhite
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 40
+      Width = 988
+      AutoSize = False
+      Caption = '用途：判客户情绪值与是否要升级人工，给话术建议和升级理由。'
+      Font.Color = clWhite
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 66
+      Width = 988
+      AutoSize = False
+      Caption = '操作：① 连接服务 → ② 选一条消息 → ③ 点【开始判定】→ ④ 读情绪与升级结论'
+      Font.Color = clWhite
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+    end
+    object lblService: TLabel
+      Left = 16
+      Height = 21
+      Top = 94
+      Width = 960
+      AutoSize = False
+      Caption = '服务：未连接 —— 请先启动 laya（在 laya 目录运行 laya.cmd 或 python laya.py），本程序不会自动启动服务'
+      Font.Color = 15921906
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 634
+    Width = 1020
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+    SimpleText = '就绪'
+  end
+  object pnlFooter: TPanel
+    Left = 0
+    Height = 150
+    Top = 484
+    Width = 1020
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 150
+    ClientWidth = 1020
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 0
+      Height = 150
+      Top = 0
+      Width = 1020
+      Align = alClient
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object pnlMessage: TPanel
+    Left = 0
+    Height = 416
+    Top = 68
+    Width = 440
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 416
+    ClientWidth = 440
+    TabOrder = 2
+    object lblMessageHint: TLabel
+      Left = 12
+      Height = 21
+      Top = 8
+      Width = 96
+      Caption = '消息内容'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblRunHint: TLabel
+      Left = 12
+      Height = 42
+      Top = 374
+      Width = 412
+      Caption = '请先自行启动 laya 服务，再点【连接服务】；调用明细见下方日志。'
+      Font.Color = 6447714
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoMessage: TMemo
+      Left = 12
+      Height = 296
+      Top = 32
+      Width = 412
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = True
+    end
+    object btnRun: TButton
+      Left = 12
+      Height = 38
+      Top = 338
+      Width = 150
+      Anchors = [akLeft, akTop]
+      Caption = '开始判定'
+      Default = True
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnRunClick
+    end
+    object btnConnect: TButton
+      Left = 172
+      Height = 38
+      Top = 338
+      Width = 140
+      Anchors = [akLeft, akTop]
+      Caption = '连接服务'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnConnectClick
+    end
+  end
+  object pnlResult: TPanel
+    Left = 440
+    Height = 416
+    Top = 68
+    Width = 580
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 416
+    ClientWidth = 580
+    TabOrder = 3
+    object lblSentimentCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 8
+      Width = 556
+      Anchors = [akTop, akLeft, akRight]
+      Caption = '情绪倾向（运行后显示）'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object imgSentiment: TImage
+      Left = 12
+      Height = 56
+      Top = 32
+      Width = 556
+      Anchors = [akTop, akLeft, akRight]
+      OnResize = PictureResize
+    end
+    object lblMetersCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 100
+      Width = 300
+      Caption = '升级信号'
+      Font.Color = 6447714
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblHuman: TLabel
+      Left = 12
+      Height = 21
+      Top = 122
+      Width = 556
+      Anchors = [akTop, akLeft, akRight]
+      Caption = '要求转人工'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object imgHuman: TImage
+      Left = 12
+      Height = 22
+      Top = 144
+      Width = 556
+      Anchors = [akTop, akLeft, akRight]
+      OnResize = PictureResize
+    end
+    object lblChurn: TLabel
+      Left = 12
+      Height = 21
+      Top = 168
+      Width = 556
+      Anchors = [akTop, akLeft, akRight]
+      Caption = '流失风险'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object imgChurn: TImage
+      Left = 12
+      Height = 22
+      Top = 190
+      Width = 556
+      Anchors = [akTop, akLeft, akRight]
+      OnResize = PictureResize
+    end
+    object lblSummary: TLabel
+      Left = 12
+      Height = 66
+      Top = 224
+      Width = 556
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      AutoSize = False
+      Caption = '尚未调用 laya。'
+      Font.Color = 6447714
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

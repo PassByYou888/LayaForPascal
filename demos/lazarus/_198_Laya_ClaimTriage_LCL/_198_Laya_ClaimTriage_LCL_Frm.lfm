@@ -1,0 +1,344 @@
+object LayaTriageForm: TLayaTriageForm
+  Left = 120
+  Height = 900
+  Top = 60
+  Width = 1200
+  Caption = '理赔单证分诊台（LCL）'
+  ClientHeight = 900
+  ClientWidth = 1200
+  Constraints.MinHeight = 900
+  Constraints.MinWidth = 1100
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 104
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 104
+    ClientWidth = 1200
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 10
+      Width = 520
+      Caption = '理赔单证分诊台  (逐条判 · 三本账)'
+      Font.Color = clWindowText
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 48
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：30 张待处理案件逐条判【查勘 / 直赔 / 转专家】，每判一次就记错放金额、白跑趟数与查勘工时；右下两条曲线对比"按综合分排序"与"纯按金额排序"的漏放。'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 74
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 连接服务 → ② 点【读备注给建议】 → ③ 左侧队列点案件 → ④ 点【查勘】【直赔】【转专家】 → ⑤ 看左下三本账与右侧两张图'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 874
+    Width = 1200
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 210
+    Top = 664
+    Width = 1200
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 210
+    ClientWidth = 1200
+    TabOrder = 1
+    object lblTableCaption: TLabel
+      Left = 8
+      Height = 21
+      Top = 4
+      Width = 520
+      Caption = '逐案判读（行尾 * = 规则与审计不一致）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lblLogCaption: TLabel
+      Left = 792
+      Height = 21
+      Top = 4
+      Width = 100
+      Caption = '运行日志'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoTable: TMemo
+      Left = 8
+      Height = 172
+      Top = 30
+      Width = 770
+      Anchors = [akLeft, akTop, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object mmoLog: TMemo
+      Left = 792
+      Height = 172
+      Top = 30
+      Width = 400
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 560
+    Top = 104
+    Width = 420
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 560
+    ClientWidth = 420
+    TabOrder = 2
+    object lblQueueCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 6
+      Width = 396
+      Caption = '案件队列（点一条看详情，再点下方按钮判定）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lstQueue: TListBox
+      Left = 12
+      Height = 196
+      Top = 30
+      Width = 396
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -16
+      ItemHeight = 24
+      ParentFont = False
+      TabOrder = 0
+      OnClick = QueueClick
+    end
+    object lblCaseCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 232
+      Width = 396
+      Caption = '当前案件'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoCase: TMemo
+      Left = 12
+      Height = 120
+      Top = 256
+      Width = 396
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+    end
+    object btnAccept: TButton
+      Left = 12
+      Height = 44
+      Top = 384
+      Width = 128
+      Caption = '查勘 (1)'
+      TabOrder = 2
+      OnClick = btnAcceptClick
+    end
+    object btnReject: TButton
+      Left = 148
+      Height = 44
+      Top = 384
+      Width = 128
+      Caption = '直赔 (2)'
+      TabOrder = 3
+      OnClick = btnRejectClick
+    end
+    object btnEscalate: TButton
+      Left = 284
+      Height = 44
+      Top = 384
+      Width = 124
+      Caption = '转专家 (3)'
+      TabOrder = 4
+      OnClick = btnEscalateClick
+    end
+    object btnConnect: TButton
+      Left = 12
+      Height = 36
+      Top = 436
+      Width = 188
+      Caption = '连接服务'
+      TabOrder = 5
+      OnClick = btnConnectClick
+    end
+    object btnRun: TButton
+      Left = 208
+      Height = 36
+      Top = 436
+      Width = 200
+      Caption = '读备注给建议'
+      TabOrder = 6
+      OnClick = btnRunClick
+    end
+    object lblStat: TLabel
+      Left = 12
+      Height = 78
+      Top = 478
+      Width = 396
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '进度 0 / 0'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 40
+      Top = 556
+      Width = 396
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未检查'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object pnlRight: TPanel
+    Left = 420
+    Height = 560
+    Top = 104
+    Width = 780
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 560
+    ClientWidth = 780
+    TabOrder = 3
+    object lblMainCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 6
+      Width = 740
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '规则 × 审计：混淆矩阵（漏判才是成本）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object imgMain: TImage
+      Left = 12
+      Height = 230
+      Top = 30
+      Width = 740
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblMainNote: TLabel
+      Left = 12
+      Height = 44
+      Top = 264
+      Width = 740
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '尚未判读：先点【连接服务】，laya 会读 30 条备注。'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblSecondCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 314
+      Width = 740
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '策略曲线：横轴送去查勘的比例，纵轴漏放的真查勘案件'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object imgSecond: TImage
+      Left = 12
+      Height = 160
+      Top = 338
+      Width = 740
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblSecondNote: TLabel
+      Left = 12
+      Height = 40
+      Top = 504
+      Width = 740
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = ''
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+end

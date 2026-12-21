@@ -1,0 +1,312 @@
+object LayaRotorForm: TLayaRotorForm
+  Left = 280
+  Top = 120
+  Caption = 'Rotor balancing - weights on a polar disc (LCL)'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16183289
+  Constraints.MinHeight = 780
+  Constraints.MinWidth = 1040
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15856374
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 537
+      Height = 39
+      Caption = 'Rotor balancing - weights on a polar disc'
+      Font.Height = -25
+      Font.Style = [fsBold]
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 40
+      Width = 1020
+      Height = 20
+      AutoSize = False
+      Caption = 
+        'Purpose: a fan or motor vibrates after a bearing change. The old w' +
+        'ay is trial weights plus a hand on the bearing housing, three or fo' +
+        'ur strip-downs. Here you click a weight onto the disc and drag it: ' +
+        'the residual vector shortens on the spot.'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 62
+      Width = 1020
+      Height = 20
+      AutoSize = False
+      Caption = 
+        'Path: (1) click the disc to drop a weight (angle = click direction' +
+        ', mass = distance from centre) -> (2) drag it to change angle and ma' +
+        'ss (0.1 g steps) -> (3) watch the green residual shrink inside the G' +
+        '6.3 ring -> (4) press [Auto balance] to compare -> (5) ask laya'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 710
+    Width = 1060
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1030
+      Height = 100
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Top = 116
+      Width = 1020
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'service: not connected'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 96
+    Width = 680
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object lblStageCap: TLabel
+      Left = 12
+      Top = 2
+      Width = 650
+      Height = 18
+      AutoSize = False
+      Caption = 
+        'Correction plane (polar): grey dotted = initial unbalance, thick co' +
+        'loured = current residual, square = correction weight'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object imgDisk: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 540
+      Cursor = crHandPoint
+      OnMouseDown = DiskMouseDown
+      OnMouseMove = DiskMouseMove
+      OnMouseUp = DiskMouseUp
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 96
+    Width = 310
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 12
+      Width = 160
+      Height = 18
+      Caption = 'residual eccentricity e'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 30
+      Width = 240
+      Height = 24
+      Caption = '--'
+      Font.Height = -19
+      Font.Style = [fsBold]
+    end
+    object lblCap2: TLabel
+      Left = 16
+      Top = 62
+      Width = 240
+      Height = 18
+      Caption = 'vibration severity (3000 rpm)'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV2: TLabel
+      Left = 16
+      Top = 80
+      Width = 240
+      Height = 24
+      Caption = '--'
+      Font.Height = -19
+      Font.Style = [fsBold]
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 112
+      Width = 240
+      Height = 18
+      Caption = 'residual unbalance / phase'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 130
+      Width = 280
+      Height = 20
+      Caption = '--'
+      Font.Height = -16
+    end
+    object lblCap4: TLabel
+      Left = 16
+      Top = 162
+      Width = 200
+      Height = 18
+      Caption = 'ISO 1940 grade'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV4: TLabel
+      Left = 16
+      Top = 180
+      Width = 280
+      Height = 20
+      Caption = '--'
+      Font.Height = -16
+    end
+    object lblCap5: TLabel
+      Left = 16
+      Top = 216
+      Width = 160
+      Height = 18
+      Caption = 'local verdict'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV5: TLabel
+      Left = 16
+      Top = 234
+      Width = 282
+      Height = 52
+      AutoSize = False
+      Caption = '--'
+      Font.Color = 10543152
+      Font.Height = -15
+      Font.Style = [fsBold]
+      WordWrap = True
+    end
+    object btnTrial: TButton
+      Left = 16
+      Top = 296
+      Width = 130
+      Height = 30
+      Caption = 'trial weight 5 g'
+      Font.Height = -12
+      TabOrder = 0
+      OnClick = btnTrialClick
+    end
+    object btnAuto: TButton
+      Left = 154
+      Top = 296
+      Width = 130
+      Height = 30
+      Caption = 'auto balance'
+      Font.Height = -12
+      TabOrder = 1
+      OnClick = btnAutoClick
+    end
+    object btnClear: TButton
+      Left = 16
+      Top = 332
+      Width = 130
+      Height = 30
+      Caption = 'strip and retry'
+      Font.Height = -12
+      TabOrder = 2
+      OnClick = btnClearClick
+    end
+    object btnConnect: TButton
+      Left = 154
+      Top = 332
+      Width = 130
+      Height = 30
+      Caption = 'connect service'
+      Font.Height = -12
+      TabOrder = 3
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Top = 368
+      Width = 268
+      Height = 30
+      Caption = 'ask laya: balanced or not?'
+      Font.Height = -12
+      TabOrder = 4
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 406
+      Width = 282
+      Height = 74
+      AutoSize = False
+      Caption = '(laya only proposes a candidate; the call comes from eccentricity vs the ISO limits)'
+      Font.Color = 8421504
+      Font.Height = -12
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 484
+      Width = 282
+      Height = 112
+      AutoSize = False
+      Caption = 
+        'Rule: single-plane influence-coefficient model, 12 kg rotor, R 120 m' +
+        'm, 3000 rpm. A weight contributes m*120 to the unbalance vector; res' +
+        'idual magnitude / rotor mass = eccentricity e (um). v = omega*e. ISO ' +
+        '1940 limit e = G*1000/omega: G2.5 -> 8 um, G6.3 -> 20 um, G16 -> 50.' +
+        '9 um. (Field work needs an influence-coefficient calibration; this r' +
+        'igid-rotor shortcut only explains how much mass at which angle.)'
+      Font.Color = 8421504
+      Font.Height = -11
+      WordWrap = True
+    end
+  end
+end

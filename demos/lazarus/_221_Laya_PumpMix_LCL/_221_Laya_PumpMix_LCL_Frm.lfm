@@ -1,0 +1,298 @@
+object LayaPumpForm: TLayaPumpForm
+  Left = 270
+  Top = 150
+  Caption = 'Pump station - which pumps cost the least power (LCL)'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16183289
+  Constraints.MinHeight = 780
+  Constraints.MinWidth = 1040
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15856374
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 643
+      Height = 39
+      Caption = 'Pump station - which pumps cost the least power'
+      Font.Height = -25
+      Font.Style = [fsBold]
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 40
+      Width = 1020
+      Height = 20
+      AutoSize = False
+      Caption = 
+        'Purpose: six pumps in parallel must deliver 230 m3/h, with the head' +
+        ' set by the pipeline. Running one extra pump "just in case" keeps t' +
+        'he pumps in their low-efficiency zone and the power bill outgrows th' +
+        'e water bill.'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 62
+      Width = 1020
+      Height = 20
+      AutoSize = False
+      Caption = 
+        'Path: (1) click a pump card at the bottom to start/stop it (curves ' +
+        'and duty point move live) -> (2) check the duty point against the b' +
+        'lue requirement crosshair -> (3) press [Auto pick] to enumerate all ' +
+        '63 combinations for the cheapest -> (4) ask laya how many pumps'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 710
+    Width = 1060
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1030
+      Height = 100
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Top = 116
+      Width = 1020
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'service: not connected'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 96
+    Width = 680
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object lblStageCap: TLabel
+      Left = 12
+      Top = 2
+      Width = 650
+      Height = 18
+      AutoSize = False
+      Caption = 'Six H-Q curves / combined curve / pipeline characteristic / duty point'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object imgChart: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 470
+      Cursor = crHandPoint
+      OnMouseDown = ChartMouseDown
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 96
+    Width = 310
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 12
+      Width = 160
+      Height = 18
+      Caption = 'outlet flow'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 30
+      Width = 240
+      Height = 24
+      Caption = '--'
+      Font.Height = -19
+      Font.Style = [fsBold]
+    end
+    object lblCap2: TLabel
+      Left = 16
+      Top = 62
+      Width = 160
+      Height = 18
+      Caption = 'outlet head'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV2: TLabel
+      Left = 16
+      Top = 80
+      Width = 240
+      Height = 24
+      Caption = '--'
+      Font.Height = -19
+      Font.Style = [fsBold]
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 112
+      Width = 200
+      Height = 18
+      Caption = 'total shaft power'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 130
+      Width = 240
+      Height = 20
+      Caption = '--'
+      Font.Height = -16
+    end
+    object lblCap4: TLabel
+      Left = 16
+      Top = 162
+      Width = 240
+      Height = 18
+      Caption = 'system eta / best single pump eta'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV4: TLabel
+      Left = 16
+      Top = 180
+      Width = 280
+      Height = 20
+      Caption = '--'
+      Font.Height = -16
+    end
+    object lblCap5: TLabel
+      Left = 16
+      Top = 216
+      Width = 160
+      Height = 18
+      Caption = 'local verdict'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV5: TLabel
+      Left = 16
+      Top = 234
+      Width = 282
+      Height = 48
+      AutoSize = False
+      Caption = '--'
+      Font.Color = 10543152
+      Font.Height = -15
+      Font.Style = [fsBold]
+      WordWrap = True
+    end
+    object btnAuto: TButton
+      Left = 16
+      Top = 292
+      Width = 130
+      Height = 30
+      Caption = 'auto pick'
+      Font.Height = -12
+      TabOrder = 0
+      OnClick = btnAutoClick
+    end
+    object btnOff: TButton
+      Left = 154
+      Top = 292
+      Width = 130
+      Height = 30
+      Caption = 'all off'
+      Font.Height = -12
+      TabOrder = 1
+      OnClick = btnOffClick
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 328
+      Width = 268
+      Height = 30
+      Caption = 'connect service'
+      Font.Height = -12
+      TabOrder = 2
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Top = 364
+      Width = 268
+      Height = 30
+      Caption = 'ask laya: how many pumps?'
+      Font.Height = -12
+      TabOrder = 3
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 402
+      Width = 282
+      Height = 76
+      AutoSize = False
+      Caption = '(laya only proposes a candidate; the count comes from the curve intersection and power)'
+      Font.Color = 8421504
+      Font.Height = -12
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 486
+      Width = 282
+      Height = 110
+      AutoSize = False
+      Caption = 
+        'Rule: one pump H = H0 - A*Q^2; in parallel, flows add at equal head' +
+        '; pipeline H = 15 + 0.00037*Q^2. Duty point = intersection of the c' +
+        'ombined curve and the pipeline. Shaft power = 0.002725*Q*H/eta (Q m' +
+        '3/h, H m, eta fraction). eta = etamax*(1 - ((Q-Qopt)/(0.75*Qopt))^2' +
+        '). System eta = 0.002725*Q*H / sum(P). Under 230 m3/h is short; sys' +
+        'tem eta under 55 % means enough but wasteful.'
+      Font.Color = 8421504
+      Font.Height = -11
+      WordWrap = True
+    end
+  end
+end

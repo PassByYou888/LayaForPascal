@@ -1,0 +1,331 @@
+object LayaVentForm: TLayaVentForm
+  Left = 300
+  Top = 60
+  ClientHeight = 860
+  ClientWidth = 1060
+  Caption = '通风 · 一道风窗的代价（LCL）'
+  Color = 16381942
+  Font.CharSet = GB2312_CHARSET
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  ExplicitWidth = 1076
+  ExplicitHeight = 899
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15856630
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 380
+      Height = 30
+      Caption = '通风 · 一道风窗的代价'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 18
+      Top = 36
+      Width = 1030
+      Height = 20
+      AutoSize = False
+      Caption = '用途：两个采区规程要求 58 : 42 分风，自然分风总是往阻力小的那路跑。想让富余侧少吹，只能加风窗；加了阻力，总风量又掉。这台把风网、风机曲线、分风比、电功率连起来算'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 18
+      Top = 62
+      Width = 1006
+      Height = 20
+      AutoSize = False
+      Caption = '操作：① 在底部"风窗倍率 → 一分区占比"曲线上左右拖 → 风网管径、分风柱、风机工况点一起变 → ②【不调风窗】看自然分风、【按需配平】看达标档 → ③ 连服务后【让 laya 判】'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 710
+    Width = 1060
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1020
+      Height = 100
+      Anchors = [akLeft, akTop, akRight]
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Top = 116
+      Width = 1010
+      Height = 22
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -11
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 96
+    Width = 724
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object lblStageCap: TLabel
+      Left = 6
+      Top = 2
+      Width = 440
+      Height = 18
+      AutoSize = False
+      Caption = '风网示意 / 风机工况 / 分风比 / 倍率曲线'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+      Cursor = crHandPoint
+      OnMouseDown = BoardMouseDown
+      OnMouseMove = BoardMouseMove
+      OnMouseUp = BoardMouseUp
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 96
+    Width = 310
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 8
+      Width = 100
+      Height = 18
+      Caption = '总风量 m³/s'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 26
+      Width = 120
+      Height = 38
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 148
+      Top = 8
+      Width = 90
+      Height = 18
+      Caption = '一分区占比'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 148
+      Top = 26
+      Width = 130
+      Height = 38
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 74
+      Width = 70
+      Height = 18
+      Caption = '风机功率'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 92
+      Width = 120
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 148
+      Top = 74
+      Width = 100
+      Height = 18
+      Caption = '达标所需倍率'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 148
+      Top = 92
+      Width = 130
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnFree: TButton
+      Left = 16
+      Top = 140
+      Width = 132
+      Height = 28
+      Caption = '不调风窗'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnFreeClick
+    end
+    object btnBalance: TButton
+      Left = 154
+      Top = 140
+      Width = 132
+      Height = 28
+      Caption = '按需配平'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnBalanceClick
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 174
+      Width = 132
+      Height = 28
+      Caption = '连接服务'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 154
+      Top = 174
+      Width = 132
+      Height = 28
+      Caption = '让 laya 判'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 212
+      Width = 282
+      Height = 100
+      AutoSize = False
+      Caption = '（laya 只判"维持 / 加风窗 / 换风机"；分风比由本机重解风网）'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 320
+      Width = 282
+      Height = 288
+      AutoSize = False
+      Caption = '口径：主进风 R=0.12；一采区 1.40 + 回风 0.35；二采区 1.20（可乘风窗倍率）+ 回风 0.45；R 单位 Pa/(m³/s)²。风机 H = 2600 − 0.35·Q² Pa，效率 0.75；功率 = Q·H/η。解法：q = sign(ΔH)·sqrt(|ΔH|/R)，节点流量守恒，内层迭代分风点压力、外层迭代风机工况点。为什么加风窗会掉总风量：多出来的阻力让系统总阻变大，风机工况点沿曲线左移，风压升高但风量减少 —— 分风达标，总风量可能就不够了。实际矿井还要看风窗噪声、漏风、瓦斯涌出，这里只演阻力这一层。'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -11
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

@@ -1,0 +1,365 @@
+object LayaGovDispatchForm: TLayaGovDispatchForm
+  Left = 180
+  Height = 834
+  Top = 90
+  Width = 1120
+  Caption = '12345 政务热线 · laya 智能派单（LCL）'
+  ClientHeight = 834
+  ClientWidth = 1120
+  Constraints.MinHeight = 834
+  Constraints.MinWidth = 1000
+  Color = 16316664
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 130
+    Top = 0
+    Width = 1120
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 130
+    ClientWidth = 1120
+    Color = 3211264
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 18
+      Height = 30
+      Top = 10
+      Width = 620
+      Caption = '12345 政务热线 · 工单智能派单'
+      Font.Color = clWhite
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 46
+      Width = 906
+      AutoSize = False
+      Caption = '用途：12345 政务热线工单派单，按内容判承办部门与紧急度，支持批量。'
+      Font.Color = clWhite
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 72
+      Width = 906
+      AutoSize = False
+      Caption = '操作：① 连接服务 → ② 选工单或点【批量派单】→ ③ 点【开始派单】→ ④ 读承办建议'
+      Font.Color = clWhite
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+    end
+    object lblSub: TLabel
+      Left = 20
+      Height = 21
+      Top = 100
+      Width = 880
+      AutoSize = False
+      Caption = '服务：未连接 —— 先运行 laya    ·    模型：laya-multilingual    ·    结果需人工确认'
+      Font.Color = 15921906
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object btnConnect: TButton
+      Left = 930
+      Height = 40
+      Top = 18
+      Width = 170
+      Anchors = [akTop, akRight]
+      Caption = '连接服务'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnConnectClick
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 754
+    Width = 1120
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+    SimpleText = '就绪'
+  end
+  object pnlFooter: TPanel
+    Left = 0
+    Height = 112
+    Top = 642
+    Width = 1120
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 112
+    ClientWidth = 1120
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 0
+      Height = 112
+      Top = 0
+      Width = 1120
+      Align = alClient
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object pnlBatch: TPanel
+    Left = 0
+    Height = 214
+    Top = 428
+    Width = 1120
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 214
+    ClientWidth = 1120
+    TabOrder = 2
+    object lblBatchCap: TLabel
+      Left = 14
+      Height = 21
+      Top = 4
+      Width = 700
+      Caption = '批量派单结果（点【批量派单】或自测时自动生成）'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnBatch: TButton
+      Left = 916
+      Height = 30
+      Top = 1
+      Width = 190
+      Anchors = [akTop, akRight]
+      Caption = '批量派单（7 条）'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnBatchClick
+    end
+    object grid: TStringGrid
+      Left = 14
+      Height = 180
+      Top = 30
+      Width = 1092
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      AutoFillColumns = True
+      ColCount = 6
+      DefaultColWidth = 120
+      DefaultRowHeight = 22
+      FixedCols = 0
+      FixedRows = 1
+      RowCount = 8
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect]
+      TabOrder = 0
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 352
+    Top = 76
+    Width = 440
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 352
+    ClientWidth = 440
+    TabOrder = 3
+    object lblCaseHint: TLabel
+      Left = 14
+      Height = 21
+      Top = 8
+      Width = 120
+      Caption = '工单内容'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblHint: TLabel
+      Left = 208
+      Height = 44
+      Top = 306
+      Width = 216
+      Caption = '切换示例可看不同诉求，低置信度会自动转人工'
+      Font.Color = 6447714
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object cbCase: TComboBox
+      Left = 14
+      Height = 29
+      Top = 34
+      Width = 410
+      Anchors = [akTop, akLeft, akRight]
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Style = csDropDownList
+      TabOrder = 0
+      OnChange = cbCaseChange
+    end
+    object mmoCase: TMemo
+      Left = 14
+      Height = 226
+      Top = 70
+      Width = 410
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ScrollBars = ssVertical
+      TabOrder = 1
+      WordWrap = True
+    end
+    object btnRun: TButton
+      Left = 14
+      Height = 40
+      Top = 304
+      Width = 180
+      Anchors = [akLeft, akBottom]
+      Caption = '开始派单'
+      Default = True
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnRunClick
+    end
+  end
+  object pnlRight: TPanel
+    Left = 440
+    Height = 352
+    Top = 76
+    Width = 680
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 352
+    ClientWidth = 680
+    TabOrder = 4
+    object lblDeptCap: TLabel
+      Left = 14
+      Height = 21
+      Top = 6
+      Width = 652
+      Anchors = [akTop, akLeft, akRight]
+      Caption = '归口部门（概率分布，共 7 个候选）'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object imgDept: TImage
+      Left = 14
+      Height = 150
+      Top = 30
+      Width = 652
+      Anchors = [akTop, akLeft, akRight]
+      OnResize = BarsResize
+    end
+    object lblGate: TLabel
+      Left = 14
+      Height = 30
+      Top = 186
+      Width = 652
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '处置建议：等待判定'
+      Font.Color = 6447714
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblUrg: TLabel
+      Left = 14
+      Height = 21
+      Top = 222
+      Width = 652
+      Anchors = [akTop, akLeft, akRight]
+      Caption = '紧急度（0 咨询 … 3 人身安全）'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object imgUrg: TImage
+      Left = 14
+      Height = 20
+      Top = 246
+      Width = 652
+      Anchors = [akTop, akLeft, akRight]
+      OnResize = ScaleResize
+    end
+    object lblEmo: TLabel
+      Left = 14
+      Height = 21
+      Top = 268
+      Width = 652
+      Anchors = [akTop, akLeft, akRight]
+      Caption = '情绪激烈度（0 平静 … 3 愤怒）'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object imgEmo: TImage
+      Left = 14
+      Height = 20
+      Top = 292
+      Width = 652
+      Anchors = [akTop, akLeft, akRight]
+      OnResize = ScaleResize
+    end
+    object lblDetail: TLabel
+      Left = 14
+      Height = 32
+      Top = 312
+      Width = 652
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '尚未调用 laya。'
+      Font.Color = 6447714
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

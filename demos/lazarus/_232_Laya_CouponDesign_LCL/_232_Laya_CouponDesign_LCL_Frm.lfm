@@ -1,0 +1,355 @@
+object LayaCouponForm: TLayaCouponForm
+  Left = 320
+  Top = 90
+  ClientHeight = 860
+  ClientWidth = 1060
+  Caption = '券档设计 · 面额与门槛（LCL）'
+  Color = 16182841
+  Font.CharSet = GB2312_CHARSET
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  ExplicitWidth = 1076
+  ExplicitHeight = 899
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15922166
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 380
+      Height = 30
+      Caption = '券档设计 · 两个滑杆看增量毛利'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 40
+      Width = 1010
+      Height = 20
+      AutoSize = False
+      Caption = '用途：运营群里每天争"20 减 5 还是 25 减 8"。面额抬转化也啃毛利，门槛抬客单也挡人，这台把两档参数放进一张热力图里，预算内的最优点直接标出来。'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 62
+      Width = 1032
+      Height = 20
+      AutoSize = False
+      Caption = '操作路径：① 拖面额滑杆看热力图当前格怎么移 → ② 拖门槛滑杆越过 199 看凑单效应 → ③ 看绿框（预算内最优）在哪 → ④ 点【取最优档】对齐 → ⑤ 点【让 laya'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 710
+    Width = 1060
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object lblService: TLabel
+      Left = 12
+      Top = 116
+      Width = 1010
+      Height = 22
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1020
+      Height = 100
+      Anchors = [akLeft, akTop, akRight]
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 96
+    Width = 680
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object lblStageCap: TLabel
+      Left = 12
+      Top = 2
+      Width = 650
+      Height = 18
+      AutoSize = False
+      Caption = '增量毛利热力图与两档滑杆'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+      Cursor = crHandPoint
+      OnMouseDown = BoardMouseDown
+      OnMouseMove = BoardMouseMove
+      OnMouseUp = BoardMouseUp
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 96
+    Width = 310
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 10
+      Width = 60
+      Height = 18
+      Caption = '转化率'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 28
+      Width = 120
+      Height = 28
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 150
+      Top = 10
+      Width = 60
+      Height = 18
+      Caption = '订单数'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 150
+      Top = 28
+      Width = 130
+      Height = 28
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 62
+      Width = 60
+      Height = 18
+      Caption = '券花费'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 80
+      Width = 120
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 150
+      Top = 62
+      Width = 90
+      Height = 18
+      Caption = '增量毛利'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 150
+      Top = 80
+      Width = 130
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblCap5: TLabel
+      Left = 16
+      Top = 110
+      Width = 90
+      Height = 18
+      Caption = '本机最优档'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV5: TLabel
+      Left = 16
+      Top = 128
+      Width = 282
+      Height = 40
+      AutoSize = False
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      WordWrap = True
+    end
+    object btnBest: TButton
+      Left = 16
+      Top = 186
+      Width = 132
+      Height = 28
+      Caption = '取最优档'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnBestClick
+    end
+    object btnReset: TButton
+      Left = 154
+      Top = 186
+      Width = 132
+      Height = 28
+      Caption = '回到 20/199'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnResetClick
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 220
+      Width = 132
+      Height = 28
+      Caption = '连接服务'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 154
+      Top = 220
+      Width = 132
+      Height = 28
+      Caption = '让 laya 判'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 258
+      Width = 282
+      Height = 74
+      AutoSize = False
+      Caption = '（laya 只给档位倾向，增量毛利与最优格由本机搜网格）'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 344
+      Width = 282
+      Height = 224
+      AutoSize = False
+      Caption = '口径：单品 199 元、成本 98 元、月活 10000 人、无券转化 1.2%。转化 p = logistic(z)，z = ln(p0/(1−p0)) + 1.4×ln(1+面额/14) − 1.6×max(0,门槛−199)/199。门槛 > 199 时约一半人肯凑单，客单 = 199 + 0.5×(门槛−199)；否则客单 = 199。单均毛利 = 客单 − 98 − 面额；增量毛利 = 本月毛利 − 无券基线毛利。约束：券花费 ≤ 30000 元/月，单均毛利 > 5 元。最优档 = 网格（12×31）里满足约束且增量毛利最大的那一格。'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -11
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

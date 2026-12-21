@@ -1,0 +1,286 @@
+object LayaCusumForm: TLayaCusumForm
+  Left = 720
+  Top = 170
+  Caption = '镀槽浓度慢慢漂，单点图看不见，CUSUM 早 34 小时报警（LCL）'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16382457
+  Font.Charset = GB2312_CHARSET
+  Font.Color = 2829099
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.8.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 112
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 8
+      Width = 560
+      Height = 25
+      Caption = '镀槽浓度慢慢漂，单点图看不见，CUSUM 早 34 小时报警'
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 31
+      Width = 706
+      Height = 52
+      AutoSize = False
+      Caption = 
+        '用途：电镀线槽液浓度要守在 2.000±0.090 mol/L。每 2 小时抽一次样画在 X-bar 单点图上，所有点都在 ±3σ 内，班组长每天签字「受控」。可三个月里镀层附着力悄悄变差、返工率从 2% 爬到 7%。因为漂移太慢 —— 每 12 小时才挪 0.010，单点永远看不出。CUSUM 把每点与目标的小偏差累加，方向一致就单调爬升，撞破决策边界即报警：同一批数据，早 34 小时发现问题。'
+      Font.Color = 5263440
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 90
+      Width = 706
+      Height = 18
+      AutoSize = False
+      Caption = 
+        '操作：①【连接服务】 ②【让 laya 判】该装哪套监控 ③【换方案】切到单点图，看上半张图怎么「一切正常」'
+      Font.Color = 7105644
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblService: TLabel
+      Left = 736
+      Top = 34
+      Width = 300
+      Height = 15
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Align = alBottom
+    Height = 146
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    TabOrder = 2
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1036
+      Height = 130
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      BorderStyle = bsNone
+      Color = 16448250
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 112
+    Width = 716
+    Height = 602
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    object lblStageCap: TLabel
+      Left = 10
+      Top = 3
+      Width = 620
+      Height = 15
+      Caption = '上下对照：单点图（平静）× CUSUM 累积和（早已越界）/ 三档监控方案'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 112
+    Width = 312
+    Height = 604
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 8
+      Width = 60
+      Height = 15
+      Caption = '报警时刻'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 28
+      Width = 120
+      Height = 34
+      Caption = '—'
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 160
+      Top = 8
+      Width = 60
+      Height = 15
+      Caption = '返工损失'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 160
+      Top = 30
+      Width = 100
+      Height = 23
+      Caption = '—'
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 76
+      Width = 130
+      Height = 15
+      Caption = 'CUSUM 越界（参考）'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 94
+      Width = 90
+      Height = 24
+      Caption = '—'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 176
+      Top = 76
+      Width = 60
+      Height = 15
+      Caption = '当前方案'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 176
+      Top = 94
+      Width = 120
+      Height = 24
+      Caption = '—'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object btnPlan: TButton
+      Left = 16
+      Top = 130
+      Width = 274
+      Height = 28
+      Caption = '换方案'
+      OnClick = btnPlanClick
+      TabOrder = 0
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 166
+      Width = 274
+      Height = 28
+      Caption = '连接服务'
+      OnClick = btnConnectClick
+      TabOrder = 1
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Top = 202
+      Width = 274
+      Height = 28
+      Caption = '让 laya 判：装哪套监控'
+      OnClick = btnAdviceClick
+      TabOrder = 2
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 238
+      Width = 280
+      Height = 92
+      AutoSize = False
+      Caption = '（还没让 laya 判）'
+      Font.Color = 3158064
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 338
+      Width = 280
+      Height = 260
+      AutoSize = False
+      Caption = '（换方案后这里更新）'
+      Font.Color = 7368816
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

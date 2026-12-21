@@ -1,0 +1,337 @@
+object LayaGridFaultForm: TLayaGridFaultForm
+  Left = 710
+  Top = 150
+  Caption = '配电网接地定位 · 三源证据融合（LCL）'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16185337
+  Font.Charset = GB2312_CHARSET
+  Font.Color = 2829099
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.8.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15856502
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 483
+      Height = 39
+      Caption = '配电网接地定位 · 三种证据合成一张后验'
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 40
+      Width = 1010
+      Height = 20
+      AutoSize = False
+      Caption = '用途：一条 10 kV 馈线接地，选线装置只说"这条线"，FTU 只知道电流过了哪几个开关，客户报修还带十几分钟时延——三段证据各自都不够，合起来才能落到段。'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 62
+      Width = 1010
+      Height = 20
+      AutoSize = False
+      Caption = '操作路径：① 点【只用 FTU】看后验糊成一片 → ② 点【只用报修】看报修少的支线被漏掉 → ③ 点【融合证据】看后验收窄 → ④ 点某个区段给出你的判断 → ⑤ 点【揭晓真相】对答案'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Align = alBottom
+    Height = 150
+    BevelOuter = bvNone
+    Color = 16185337
+    ParentBackground = False
+    TabOrder = 2
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1020
+      Height = 100
+      Anchors = [akLeft, akTop, akRight]
+      BorderStyle = bsNone
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      WordWrap = False
+      TabOrder = 0
+    end
+    object lblService: TLabel
+      Left = 12
+      Top = 116
+      Width = 1010
+      Height = 22
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 96
+    Width = 680
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    object lblStageCap: TLabel
+      Left = 12
+      Top = 2
+      Width = 650
+      Height = 18
+      AutoSize = False
+      Caption = '馈线拓扑与后验'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+      Cursor = crHandPoint
+      OnMouseDown = ChartMouseDown
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 96
+    Width = 310
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 10
+      Width = 90
+      Height = 15
+      Caption = '后验最大区段'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 28
+      Width = 110
+      Height = 28
+      Caption = '—'
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 150
+      Top = 10
+      Width = 60
+      Height = 15
+      Caption = '该段后验'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 150
+      Top = 28
+      Width = 80
+      Height = 28
+      Caption = '—'
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 62
+      Width = 120
+      Height = 15
+      Caption = '并列区段（>10%）'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 80
+      Width = 110
+      Height = 18
+      Caption = '—'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 150
+      Top = 62
+      Width = 60
+      Height = 15
+      Caption = '你的判断'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 150
+      Top = 80
+      Width = 80
+      Height = 18
+      Caption = '—'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap5: TLabel
+      Left = 16
+      Top = 110
+      Width = 90
+      Height = 15
+      Caption = '真相（揭晓后）'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV5: TLabel
+      Left = 16
+      Top = 128
+      Width = 282
+      Height = 40
+      AutoSize = False
+      Caption = '未揭晓'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object btnFtu: TButton
+      Left = 16
+      Top = 186
+      Width = 132
+      Height = 28
+      Caption = '只用 FTU'
+      OnClick = btnModeFtuClick
+      TabOrder = 0
+    end
+    object btnCall: TButton
+      Left = 154
+      Top = 186
+      Width = 132
+      Height = 28
+      Caption = '只用报修'
+      OnClick = btnModeCallClick
+      TabOrder = 1
+    end
+    object btnFuse: TButton
+      Left = 16
+      Top = 220
+      Width = 132
+      Height = 28
+      Caption = '融合证据'
+      OnClick = btnModeFuseClick
+      TabOrder = 2
+    end
+    object btnReveal: TButton
+      Left = 154
+      Top = 220
+      Width = 132
+      Height = 28
+      Caption = '揭晓真相'
+      OnClick = btnRevealClick
+      TabOrder = 3
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 254
+      Width = 132
+      Height = 28
+      Caption = '连接服务'
+      OnClick = btnConnectClick
+      TabOrder = 4
+    end
+    object btnAdvice: TButton
+      Left = 154
+      Top = 254
+      Width = 132
+      Height = 28
+      Caption = '让 laya 判'
+      OnClick = btnAdviceClick
+      TabOrder = 5
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 292
+      Width = 282
+      Height = 74
+      AutoSize = False
+      Caption = '（laya 只给候选，后验由本机乘似然算，可复算）'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 378
+      Width = 282
+      Height = 200
+      AutoSize = False
+      Caption = 
+        '口径：12 段串联，S10–S12 的 FTU 通信中断（无开关量）。在线开关 i 报过流 iff i ≤ 故障段（准确率 93%）。报修按泊松：故障段下游第 i 段期望 用户数×0.16+0.28 通，其余 0.25 通底噪。先验 ∝ 用户数+2；后验 ∝ 先验×Π似然，归一化。判据：后验 ≥60% 可直接派单；<60% 且并列 >3 段，按分段试拉处理。这台只做"哪一段"，不做故障类型（单相接地/相间）判别。'
+      Font.Color = 8421504
+      Font.Height = -11
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

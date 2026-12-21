@@ -1,0 +1,193 @@
+object LayaBatchForm: TLayaBatchForm
+  Left = 260
+  Height = 754
+  Top = 120
+  Width = 1060
+  Caption = '工单队列 · laya 批量分诊（LCL）'
+  ClientHeight = 754
+  ClientWidth = 1060
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  LCLVersion = '4.0.0.0'
+  Constraints.MinHeight = 694
+  Constraints.MinWidth = 980
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 130
+    Top = 0
+    Width = 1060
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 130
+    ClientWidth = 1060
+    Color = 8404992
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 30
+      Top = 8
+      Width = 520
+      Caption = '工单队列  ·  laya 批量分诊'
+      Font.Color = clWhite
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 42
+      Width = 596
+      AutoSize = False
+      Caption = '用途：把工单 CSV 整批分诊，一次出类别、优先级和汇总，省得逐条点。'
+      Font.Color = clWhite
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 68
+      Width = 596
+      AutoSize = False
+      Caption = '操作：① 连接服务 → ② 重载 CSV → ③ 点【开始批量】→ ④ 读下方表格与汇总'
+      Font.Color = clWhite
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+    end
+    object lblSubtitle: TLabel
+      Left = 18
+      Height = 21
+      Top = 96
+      Width = 600
+      Caption = '服务未连接 —— 先启动 laya（laya.cmd），再点【连接服务】'
+      Font.Color = 13562879
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object btnConnect: TButton
+      Left = 620
+      Height = 38
+      Top = 18
+      Width = 130
+      Anchors = [akTop, akRight]
+      Caption = '连接服务'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnConnectClick
+    end
+    object btnReload: TButton
+      Left = 760
+      Height = 38
+      Top = 18
+      Width = 130
+      Anchors = [akTop, akRight]
+      Caption = '重载 CSV'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnReloadClick
+    end
+    object btnRun: TButton
+      Left = 900
+      Height = 38
+      Top = 18
+      Width = 140
+      Anchors = [akTop, akRight]
+      Caption = '开始批量'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnRunClick
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 674
+    Width = 1060
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+    SimpleText = '就绪'
+  end
+  object pnlBody: TPanel
+    Left = 0
+    Height = 598
+    Top = 76
+    Width = 1060
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 598
+    ClientWidth = 1060
+    TabOrder = 1
+    object pnlLog: TPanel
+      Left = 0
+      Height = 200
+      Top = 398
+      Width = 1060
+      Align = alBottom
+      BevelOuter = bvNone
+      ClientHeight = 200
+      ClientWidth = 1060
+      TabOrder = 0
+      object mmoLog: TMemo
+        Left = 0
+        Height = 200
+        Top = 0
+        Width = 1060
+        Align = alClient
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 4
+        BorderSpacing.Right = 12
+        BorderSpacing.Bottom = 8
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Consolas'
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 0
+      end
+    end
+    object sgResults: TStringGrid
+      Left = 0
+      Height = 398
+      Top = 0
+      Width = 1060
+      Align = alClient
+      AutoFillColumns = True
+      BorderSpacing.Left = 12
+      BorderSpacing.Top = 12
+      BorderSpacing.Right = 12
+      BorderSpacing.Bottom = 8
+      ColCount = 8
+      DefaultColWidth = 90
+      DefaultRowHeight = 26
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goRowSelect]
+      TabOrder = 1
+    end
+  end
+end

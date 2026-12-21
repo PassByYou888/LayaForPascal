@@ -1,0 +1,343 @@
+object LayaMatchForm: TLayaMatchForm
+  Left = 300
+  Top = 60
+  ClientHeight = 860
+  ClientWidth = 1060
+  Caption = '撮合 · 限价盘怎么配（LCL）'
+  Color = 16381942
+  Font.CharSet = GB2312_CHARSET
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  ExplicitWidth = 1076
+  ExplicitHeight = 899
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 96
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15856630
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 260
+      Height = 30
+      Caption = '撮合 · 限价盘怎么配'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 18
+      Top = 36
+      Width = 1030
+      Height = 20
+      AutoSize = False
+      Caption = '用途：客户天天问"我出价一样为什么没成交"。只按价格优先，同价里大单插到小单前面；按时间优先最公平，但同一家的买卖会自己成交（合规红线）。同一批 16 笔委托'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 18
+      Top = 62
+      Width = 1010
+      Height = 20
+      AutoSize = False
+      Caption = '操作：①【价格优先】【价+时间】【禁自成交】切换规则看委托簿与成交分布 → ② 点任一价位行，看该档所有挂单明细 → ③ 连服务后【让 laya 判】'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 714
+    Width = 1060
+    Height = 146
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1020
+      Height = 96
+      Anchors = [akLeft, akTop, akRight]
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Top = 112
+      Width = 1010
+      Height = 22
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -11
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 100
+    Width = 724
+    Height = 612
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object lblStageCap: TLabel
+      Left = 6
+      Top = 2
+      Width = 360
+      Height = 18
+      AutoSize = False
+      Caption = '委托簿深度 / 逐笔成交 / 成交量分布'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+      Cursor = crHandPoint
+      OnMouseDown = CanvasMouseDown
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 100
+    Width = 312
+    Height = 616
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 8
+      Width = 70
+      Height = 18
+      Caption = '成交量'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 26
+      Width = 120
+      Height = 38
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 150
+      Top = 8
+      Width = 70
+      Height = 18
+      Caption = '成交均价'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 150
+      Top = 26
+      Width = 150
+      Height = 34
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 74
+      Width = 70
+      Height = 18
+      Caption = '自成交'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 92
+      Width = 120
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 150
+      Top = 74
+      Width = 90
+      Height = 18
+      Caption = '未成交挂单'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 150
+      Top = 92
+      Width = 130
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnR0: TButton
+      Left = 16
+      Top = 128
+      Width = 88
+      Height = 28
+      Caption = '价格优先'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnR0Click
+    end
+    object btnR1: TButton
+      Left = 110
+      Top = 128
+      Width = 88
+      Height = 28
+      Caption = '价+时间'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnR1Click
+    end
+    object btnR2: TButton
+      Left = 204
+      Top = 128
+      Width = 92
+      Height = 28
+      Caption = '禁自成交'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnR2Click
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 164
+      Width = 132
+      Height = 28
+      Caption = '连接服务'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 154
+      Top = 164
+      Width = 132
+      Height = 28
+      Caption = '让 laya 判'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 4
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 202
+      Width = 284
+      Height = 92
+      AutoSize = False
+      Caption = '（laya 只判"用哪条规则"；成交量、自成交由本机重配）'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 300
+      Width = 284
+      Height = 308
+      AutoSize = False
+      Caption = '口径：16 笔限价委托（买 8 卖 8），价格 3597–3606，同一批、同一到达时刻，只在三条规则下各配一遍。客户甲/乙/丙各自既有买单也有卖单。三条规则：· 价格优先：先比价，同价里量大者先配（现场最常见，也最容易招"大单压小单"的投诉）。· 价 + 时间：先比价，同价里先来先配，最公平。· 禁自成交：在价+时间基础上，撞上同一客户的单就跳过，找下一家。为什么三条都要跑：禁自成交会少成交一点（同一家的量配不出去），但只要自成交不为 0，交易所就认违规 —— 所以合规是硬约束，成交量才是第二目标。自成交在逐笔区用紫底标出来。'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -11
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

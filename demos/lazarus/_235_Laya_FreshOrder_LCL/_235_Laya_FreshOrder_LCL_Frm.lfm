@@ -1,0 +1,331 @@
+object LayaFreshForm: TLayaFreshForm
+  Left = 300
+  Top = 60
+  ClientHeight = 860
+  ClientWidth = 1060
+  Caption = '生鲜订货 · 两期报童与损耗（LCL）'
+  Color = 16182841
+  Font.CharSet = GB2312_CHARSET
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  ExplicitWidth = 1076
+  ExplicitHeight = 899
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15922166
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 420
+      Height = 30
+      Caption = '生鲜订货 · 两期报童与损耗'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 18
+      Top = 40
+      Width = 1010
+      Height = 20
+      AutoSize = False
+      Caption = '用途：门店每天订叶菜，"多订烂在店里、少订 10 点断货"。这台把单期报童的教科书答案、能隔夜的两期最优、以及损耗率摆在一起，看每天差多少钱。'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 18
+      Top = 62
+      Width = 1010
+      Height = 20
+      AutoSize = False
+      Caption = '操作：① 在利润曲线上左右拖改订货量 → ②【报童最优】教科书解 → ③【两期最优】隔夜解 → ④ 连服务后【让 laya 判】'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 710
+    Width = 1060
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16183802
+    ParentBackground = False
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1020
+      Height = 100
+      Anchors = [akLeft, akTop, akRight]
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Top = 116
+      Width = 1010
+      Height = 22
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 96
+    Width = 724
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object lblStageCap: TLabel
+      Left = 6
+      Top = 2
+      Width = 460
+      Height = 18
+      AutoSize = False
+      Caption = '7 天订货与损耗 / 订货量-利润曲线 / 结论'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+      Cursor = crHandPoint
+      OnMouseDown = BoardMouseDown
+      OnMouseMove = BoardMouseMove
+      OnMouseUp = BoardMouseUp
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 96
+    Width = 310
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 8
+      Width = 60
+      Height = 18
+      Caption = '当日利润'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 26
+      Width = 130
+      Height = 38
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 160
+      Top = 8
+      Width = 60
+      Height = 18
+      Caption = '损耗率'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 160
+      Top = 26
+      Width = 130
+      Height = 38
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 74
+      Width = 60
+      Height = 18
+      Caption = '售罄率'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 92
+      Width = 120
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 160
+      Top = 74
+      Width = 80
+      Height = 18
+      Caption = '当前订货'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 160
+      Top = 92
+      Width = 130
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnNews: TButton
+      Left = 16
+      Top = 140
+      Width = 132
+      Height = 28
+      Caption = '报童最优'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnNewsClick
+    end
+    object btnGrid: TButton
+      Left = 154
+      Top = 140
+      Width = 132
+      Height = 28
+      Caption = '两期最优'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnGridClick
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 174
+      Width = 132
+      Height = 28
+      Caption = '连接服务'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 154
+      Top = 174
+      Width = 132
+      Height = 28
+      Caption = '让 laya 判'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 212
+      Width = 282
+      Height = 70
+      AutoSize = False
+      Caption = '（laya 只给"加订 / 减订 / 维持"的倾向；利润由本机蒙特卡洛算）'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 292
+      Width = 282
+      Height = 316
+      AutoSize = False
+      Caption = '口径：日均需求 120 kg、σ=34 kg（正态）；进货 3.2 元/kg、售价 6.8、隔夜残值 0.3；当天卖剩的 80% 第二天仍按原价卖掉，不额外打折。单期报童：临界分位 (p−c)/(p−v) = 3.6/6.5 = 0.554，正态 z=0.135 → Q≈125 kg。两期：卖剩的还能回一半库存，等于把"报童"变成"两期库存"，最优会往上抬——抬多少就是"能隔夜"这件事值多少钱。蒙特卡洛：200 条 7 天路径，每次换 Q 都用同一个种子（共同随机数），所以曲线平滑、三档之间能直接比，而不是被抽样噪声骗。损耗率 = (订的总量 − 卖掉的总量) / 订的总量；售罄率 = 卖掉 / 订。经验线：叶菜损耗率压到 15% 以内算好，超过 25% 就是订多了。'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -11
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

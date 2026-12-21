@@ -1,0 +1,251 @@
+object LayaCreditForm: TLayaCreditForm
+  Left = 120
+  Height = 900
+  Top = 60
+  Width = 1200
+  Caption = '评分卡监控 · AUC/KS/PSI 与困难 overlay（LCL）'
+  ClientHeight = 900
+  ClientWidth = 1200
+  Constraints.MinHeight = 900
+  Constraints.MinWidth = 1100
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 104
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 104
+    ClientWidth = 1200
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 10
+      Width = 400
+      Caption = '评分卡监控  (AUC · KS · PSI)'
+      Font.Color = clWindowText
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 21
+      Top = 48
+      Width = 1172
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '用途：AUC/Gini/KS、Hosmer-Lemeshow 校准、前后半本账的 PSI、十分位校准表与阈值利润扫描；laya 读客户经理备注判读实质困难，并给出 PD'
+      Transparent = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 21
+      Top = 74
+      Width = 1168
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 启动 laya 服务 → ② 点【连接服务】 → ③ 点【运行监控】 → ④ 看 ROC、十分位校准图与统计表'
+      Transparent = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 874
+    Width = 1200
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+    SimpleText = '就绪'
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 208
+    Top = 666
+    Width = 1200
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 208
+    ClientWidth = 1200
+    TabOrder = 1
+    object lblTableCaption: TLabel
+      Left = 8
+      Height = 21
+      Top = 4
+      Width = 422
+      Caption = '区分度、校准、PSI、十分位表与阈值利润（可直接复制）'
+    end
+    object lblLogCaption: TLabel
+      Left = 792
+      Height = 21
+      Top = 4
+      Width = 90
+      Anchors = [akTop, akLeft]
+      Caption = '运行日志'
+    end
+    object mmoTable: TMemo
+      Left = 8
+      Height = 172
+      Top = 30
+      Width = 770
+      Anchors = [akTop, akLeft, akBottom]
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      Lines.Strings = (
+        '等待运行…')
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object mmoLog: TMemo
+      Left = 792
+      Height = 172
+      Top = 30
+      Width = 400
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 562
+    Top = 104
+    Width = 380
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 562
+    ClientWidth = 380
+    TabOrder = 2
+    object lblDataCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 10
+      Width = 471
+      Caption = '账户 _data.csv（账户|PD|评分|逾期天数|违约1/0|困难1/0|备注）'
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 64
+      Top = 344
+      Width = 356
+      AutoSize = False
+      Caption = '服务：尚未检查'
+      WordWrap = True
+    end
+    object mmoData: TMemo
+      Left = 12
+      Height = 300
+      Top = 36
+      Width = 356
+      Anchors = [akTop, akLeft, akRight]
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object btnConnect: TButton
+      Left = 12
+      Height = 40
+      Top = 416
+      Width = 356
+      Caption = '连接服务'
+      TabOrder = 1
+      OnClick = btnConnectClick
+    end
+    object btnRun: TButton
+      Left = 12
+      Height = 48
+      Top = 464
+      Width = 356
+      Caption = '运行监控（区分度 + 校准 + 稳定性）'
+      TabOrder = 2
+      OnClick = btnRunClick
+    end
+  end
+  object pnlRight: TPanel
+    Left = 380
+    Height = 562
+    Top = 104
+    Width = 820
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 562
+    ClientWidth = 820
+    TabOrder = 3
+    object lblMainCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 8
+      Width = 796
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = 'ROC：蓝线是评分排序，灰线是随机猜测；对角线越远越好'
+    end
+    object lblMainNote: TLabel
+      Left = 12
+      Height = 44
+      Top = 318
+      Width = 796
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '尚未运行：连接服务后点【运行监控】。'
+      WordWrap = True
+    end
+    object lblSecondCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 366
+      Width = 796
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '十分位校准：柱=该十分位平均 PD，点=实际违约率，灰线=预测的单调趋势'
+    end
+    object lblSecondNote: TLabel
+      Left = 12
+      Height = 26
+      Top = 521
+      Width = 796
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      WordWrap = True
+    end
+    object imgMain: TImage
+      Left = 12
+      Height = 280
+      Top = 32
+      Width = 796
+      Anchors = [akTop, akLeft, akRight]
+      Stretch = True
+    end
+    object imgSecond: TImage
+      Left = 12
+      Height = 130
+      Top = 387
+      Width = 796
+      Anchors = [akTop, akLeft, akRight]
+      Stretch = True
+    end
+  end
+end

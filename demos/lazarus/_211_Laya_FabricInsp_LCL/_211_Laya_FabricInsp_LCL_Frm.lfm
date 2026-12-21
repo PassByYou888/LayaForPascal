@@ -1,0 +1,394 @@
+object LayaFabricForm: TLayaFabricForm
+  Left = 130
+  Height = 880
+  Top = 30
+  Width = 1240
+  Caption = '验布机 · 哪一处该记分（LCL）'
+  ClientHeight = 880
+  ClientWidth = 1240
+  Color = $00F6F7F9
+  Constraints.MinHeight = 880
+  Constraints.MinWidth = 1100
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  Position = poScreenCenter
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 92
+    Top = 0
+    Width = 1240
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 92
+    ClientWidth = 1240
+    Color = $00F1F3F6
+    ParentBackground = False
+    ParentColor = False
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 6
+      Width = 560
+      Caption = '验布机 · 哪一处该记分'
+      Font.Color = $002B2B2B
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 40
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：机器预标 9 处，真正该记分的只有 4 处——其余是标准内的轻微起毛、色点和正常结头。擦错一个真疵，这卷布就从二等掉到等外。'
+      Font.Color = $00808080
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 62
+      Width = 1212
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 在布面上按住鼠标划过橙框 → 擦掉误报（默认模式）→ ② 点【切到补标】→ 划过漏掉的真疵可补回来 → ③ 点【让 laya 判等级】→ 看模型给放行/降等/复验'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 168
+    Top = 712
+    Width = 1240
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 168
+    ClientWidth = 1240
+    ParentBackground = False
+    ParentColor = False
+    object mmoLog: TMemo
+      Left = 12
+      Height = 118
+      Top = 8
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 22
+      Top = 134
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlRight: TPanel
+    Left = 904
+    Height = 620
+    Top = 92
+    Width = 336
+    Align = alRight
+    BevelOuter = bvNone
+    ClientHeight = 620
+    ClientWidth = 336
+    Color = $00F6F7F9
+    ParentBackground = False
+    ParentColor = False
+    object lblKpiCap1: TLabel
+      Left = 16
+      Height = 18
+      Top = 10
+      Width = 140
+      Caption = '机器预标'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblKpi1: TLabel
+      Left = 16
+      Height = 28
+      Top = 30
+      Width = 140
+      Caption = '--'
+      Font.Color = $002B2B2B
+      Font.Height = -23
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblKpiCap2: TLabel
+      Left = 168
+      Height = 18
+      Top = 10
+      Width = 150
+      Caption = '确认记分'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblKpi2: TLabel
+      Left = 168
+      Height = 28
+      Top = 30
+      Width = 152
+      Caption = '--'
+      Font.Color = $00407A3C
+      Font.Height = -23
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblKpiCap3: TLabel
+      Left = 16
+      Height = 18
+      Top = 62
+      Width = 300
+      Caption = '四分制评分（每 100 平方码，≤20 为一等）'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblKpi3: TLabel
+      Left = 16
+      Height = 26
+      Top = 82
+      Width = 300
+      Caption = '--'
+      Font.Color = $00C07020
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblKpiCap4: TLabel
+      Left = 16
+      Height = 18
+      Top = 110
+      Width = 300
+      Caption = '本机定等'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblKpi4: TLabel
+      Left = 16
+      Height = 26
+      Top = 130
+      Width = 300
+      Caption = '--'
+      Font.Color = $002B2B2B
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblScoreCap: TLabel
+      Left = 16
+      Height = 18
+      Top = 166
+      Width = 126
+      Caption = '已擦框数'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblScore: TLabel
+      Left = 150
+      Height = 18
+      Top = 166
+      Width = 160
+      Caption = '--'
+      Font.Color = $002B2B2B
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblGradeCap: TLabel
+      Left = 16
+      Height = 18
+      Top = 188
+      Width = 126
+      Caption = '离一等线'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblGrade: TLabel
+      Left = 150
+      Height = 18
+      Top = 188
+      Width = 170
+      Caption = '--'
+      Font.Color = $002B2B2B
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblMissCap: TLabel
+      Left = 16
+      Height = 18
+      Top = 210
+      Width = 126
+      Caption = '漏检'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblMiss: TLabel
+      Left = 150
+      Height = 24
+      Top = 210
+      Width = 170
+      Caption = '--'
+      Font.Color = $002020D0
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnMode: TButton
+      Left = 16
+      Height = 30
+      Top = 244
+      Width = 146
+      Caption = '切到补标'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = btnModeClick
+      TabOrder = 0
+    end
+    object btnReset: TButton
+      Left = 172
+      Height = 30
+      Top = 244
+      Width = 146
+      Caption = '复位重来'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = btnResetClick
+      TabOrder = 1
+    end
+    object btnConnect: TButton
+      Left = 16
+      Height = 30
+      Top = 282
+      Width = 146
+      Caption = '连接服务'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = btnConnectClick
+      TabOrder = 2
+    end
+    object btnAdvice: TButton
+      Left = 172
+      Height = 30
+      Top = 282
+      Width = 146
+      Caption = '让 laya 判等级'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = btnAdviceClick
+      TabOrder = 3
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Height = 112
+      Top = 324
+      Width = 302
+      AutoSize = False
+      Caption = '（点【让 laya 判等级】后，模型给一等放行 / 降等 / 复验）'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Height = 150
+      Top = 442
+      Width = 302
+      AutoSize = False
+      Caption = '口径：断经 25cm 记 1 分，色条 8cm 记 1 分，稀密路 12cm 记 1 分，结头 1 个记 1 分，合计 4 分；抽检面积 10m × 1.5m = 17.94 平方码，折 22.3 分/百平方码 → 二等品。擦掉误报不改分数（它们本来就 0 分），但漏擦会让分数虚高、白白降等；把真疵擦掉会算漏检，比降等更麻烦。'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+  object pnlStage: TPanel
+    Left = 0
+    Height = 620
+    Top = 92
+    Width = 904
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 620
+    ClientWidth = 904
+    Color = $00F6F7F9
+    ParentBackground = False
+    ParentColor = False
+    object lblStageCap: TLabel
+      Left = 12
+      Height = 20
+      Top = 10
+      Width = 700
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '布面（10 m × 150 cm 抽检段；橙虚框=机器预标，绿框=已确认记分）'
+      Font.Color = $002B2B2B
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object imgCloth: TImage
+      Left = 10
+      Height = 548
+      Top = 34
+      Width = 884
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      OnMouseDown = ClothMouseDown
+      OnMouseMove = ClothMouseMove
+      OnMouseUp = ClothMouseUp
+      Stretch = True
+    end
+  end
+end

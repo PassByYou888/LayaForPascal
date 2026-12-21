@@ -1,0 +1,293 @@
+object LayaFoulingForm: TLayaFoulingForm
+  Left = 280
+  Top = 120
+  Caption = 'Heat exchanger fouling - cleaning day from four thermometers (LCL)'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16183289
+  Constraints.MinHeight = 780
+  Constraints.MinWidth = 1040
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15856374
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 744
+      Height = 39
+      Caption = 'Fouling resistance - cleaning day from four thermometers'
+      Font.Height = -25
+      Font.Style = [fsBold]
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 40
+      Width = 1020
+      Height = 20
+      AutoSize = False
+      Caption = 
+        'Purpose: the shop has no fouling meter, only four thermometers and f' +
+        'low meters. K = Q/(A*LMTD) is inverted into a fouling resistance, the' +
+        ' asymptotic curve is fitted, and then the only question that matters ' +
+        'has an answer: which day must we stop and clean.'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 62
+      Width = 1020
+      Height = 20
+      AutoSize = False
+      Caption = 
+        'Path: (1) drag the green "today" cursor on the Rf plot -> (2) Rf_inf' +
+        ', tau and the predicted day refit live -> (3) watch the hot-side temp' +
+        'erature difference narrow in the lower plot -> (4) press [Refit] -> (' +
+        '5) ask laya for the cleaning window'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 710
+    Width = 1060
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1030
+      Height = 100
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Top = 116
+      Width = 1020
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'service: not connected'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 96
+    Width = 680
+    Height = 614
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object lblStageCap: TLabel
+      Left = 12
+      Top = 2
+      Width = 650
+      Height = 18
+      AutoSize = False
+      Caption = 'Rf trend and the four temperatures'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 540
+      Cursor = crSizeWE
+      OnMouseDown = ChartMouseDown
+      OnMouseMove = ChartMouseMove
+      OnMouseUp = ChartMouseUp
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 96
+    Width = 310
+    Height = 614
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 12
+      Width = 200
+      Height = 18
+      Caption = 'current overall coefficient K'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 30
+      Width = 200
+      Height = 24
+      Caption = '--'
+      Font.Height = -19
+      Font.Style = [fsBold]
+    end
+    object lblCap2: TLabel
+      Left = 16
+      Top = 62
+      Width = 200
+      Height = 18
+      Caption = 'current fouling resistance Rf'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV2: TLabel
+      Left = 16
+      Top = 80
+      Width = 200
+      Height = 24
+      Caption = '--'
+      Font.Height = -19
+      Font.Style = [fsBold]
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 112
+      Width = 220
+      Height = 18
+      Caption = 'predicted threshold crossing'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 130
+      Width = 270
+      Height = 20
+      Caption = '--'
+      Font.Color = 10543152
+      Font.Height = -16
+      Font.Style = [fsBold]
+    end
+    object lblCap4: TLabel
+      Left = 16
+      Top = 162
+      Width = 200
+      Height = 18
+      Caption = 'fitted parameters'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV4: TLabel
+      Left = 16
+      Top = 180
+      Width = 270
+      Height = 20
+      Caption = '--'
+      Font.Height = -15
+    end
+    object lblCap5: TLabel
+      Left = 16
+      Top = 214
+      Width = 160
+      Height = 18
+      Caption = 'local verdict'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV5: TLabel
+      Left = 16
+      Top = 232
+      Width = 282
+      Height = 60
+      AutoSize = False
+      Caption = '--'
+      Font.Color = 10543152
+      Font.Height = -15
+      Font.Style = [fsBold]
+      WordWrap = True
+    end
+    object btnFit: TButton
+      Left = 16
+      Top = 302
+      Width = 132
+      Height = 28
+      Caption = 'refit'
+      Font.Height = -12
+      TabOrder = 0
+      OnClick = btnFitClick
+    end
+    object btnConnect: TButton
+      Left = 154
+      Top = 302
+      Width = 132
+      Height = 28
+      Caption = 'connect service'
+      Font.Height = -12
+      TabOrder = 1
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Top = 338
+      Width = 270
+      Height = 28
+      Caption = 'ask laya: when to clean?'
+      Font.Height = -12
+      TabOrder = 2
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 374
+      Width = 282
+      Height = 76
+      AutoSize = False
+      Caption = '(laya only proposes a candidate; the threshold arithmetic is local)'
+      Font.Color = 8421504
+      Font.Height = -12
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 464
+      Width = 282
+      Height = 138
+      AutoSize = False
+      Caption = 
+        'Rule: A = 24 m2, clean K0 = 1200 W/m2K, hot side 12 m3/h at 92 C, co' +
+        'ld side 18 m3/h at 28 C, counter flow. K = Q/(A*LMTD), Rf = 1/K - 1/' +
+        'K0, Rf(t) = Rf_inf*(1-exp(-t/tau)). Fit: sweep tau over 8..260 days ' +
+        'by a factor 1.12, solve Rf_inf by linear least squares at each tau, t' +
+        'hen invert Rf(RFLIM) for the day. Threshold 0.36e-3 m2K/W is about K ' +
+        '= 840. The readings carry +-0.15 C of noise, so the Rf points themsel' +
+        'ves wobble.'
+      Font.Color = 8421504
+      Font.Height = -11
+      WordWrap = True
+    end
+  end
+end

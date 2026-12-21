@@ -1,0 +1,374 @@
+object LayaSupForm: TLayaSupForm
+  Left = 90
+  Height = 880
+  Top = 30
+  Width = 1240
+  Caption = '供应商风险矩阵 · 采购额 × 风险（LCL）'
+  ClientHeight = 880
+  ClientWidth = 1240
+  Constraints.MinHeight = 880
+  Constraints.MinWidth = 1100
+  Color = $00F7F7F7
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 96
+    Top = 0
+    Width = 1240
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 96
+    ClientWidth = 1240
+    Color = $00F2F4F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 6
+      Width = 620
+      Caption = '供应商风险矩阵（年采购额 × 风险分）'
+      Font.Color = $00303030
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 42
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：采购额和风险分从来不在同一张表上。把 40 家供应商放到一个平面上，哪几家“花大钱还出事”一眼就点得出来。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 66
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 点任意气泡 → 右边出这家供应商的档案与本机处置口径 → ② 点【让 laya 出处置建议】，看模型候选与规则是否一致'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 854
+    Width = 1240
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 168
+    Top = 686
+    Width = 1240
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 168
+    ClientWidth = 1240
+    TabOrder = 1
+    object lblLogCaption: TLabel
+      Left = 12
+      Height = 18
+      Top = 2
+      Width = 90
+      Caption = '运行日志'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoLog: TMemo
+      Left = 12
+      Height = 104
+      Top = 20
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 22
+      Top = 130
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 590
+    Top = 96
+    Width = 820
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 590
+    ClientWidth = 820
+    Color = $00F7F7F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblMatCap: TLabel
+      Left = 14
+      Height = 20
+      Top = 22
+      Width = 790
+      Caption = '横轴=年采购额（万元），纵轴=风险分（质量+交付+财务），气泡大小=关键度，蓝边=单一供应源'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object imgMatrix: TImage
+      Left = 12
+      Height = 350
+      Top = 46
+      Width = 792
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+      OnMouseDown = MatrixMouseDown
+    end
+    object lblLegend: TLabel
+      Left = 14
+      Height = 46
+      Top = 404
+      Width = 792
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '四间屋子：左下=常规（钱少、事少）  左上=瓶颈（钱少、事大，最难换）  右下=战略（钱多、稳）  右上=杠杆（钱多、事大，先动它）'
+      Font.Color = $00807070
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblBarCap: TLabel
+      Left = 14
+      Height = 20
+      Top = 458
+      Width = 790
+      Caption = '四个象限的采购额（万元）'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object imgBars: TImage
+      Left = 12
+      Height = 92
+      Top = 480
+      Width = 792
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+  end
+  object pnlRight: TPanel
+    Left = 820
+    Height = 590
+    Top = 96
+    Width = 420
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 590
+    ClientWidth = 420
+    Color = $00F7F7F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 3
+    object lblHighCap: TLabel
+      Left = 18
+      Height = 20
+      Top = 18
+      Width = 200
+      Caption = '高风险支出占比'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblHigh: TLabel
+      Left = 18
+      Height = 40
+      Top = 36
+      Width = 380
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $002020D0
+      Font.Height = -31
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblSingleCap: TLabel
+      Left = 18
+      Height = 20
+      Top = 84
+      Width = 150
+      Caption = '单一供应源'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblSingle: TLabel
+      Left = 18
+      Height = 28
+      Top = 104
+      Width = 150
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00303030
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblCr3Cap: TLabel
+      Left = 190
+      Height = 20
+      Top = 84
+      Width = 150
+      Caption = '前三家集中度'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblCr3: TLabel
+      Left = 190
+      Height = 28
+      Top = 104
+      Width = 150
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00303030
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPendCap: TLabel
+      Left = 18
+      Height = 20
+      Top = 144
+      Width = 300
+      Caption = '需要处置（风险≥60）'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPend: TLabel
+      Left = 18
+      Height = 28
+      Top = 164
+      Width = 300
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $003070E8
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object btnConnect: TButton
+      Left = 18
+      Height = 34
+      Top = 202
+      Width = 150
+      Caption = '连接服务'
+      TabOrder = 0
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 178
+      Height = 34
+      Top = 202
+      Width = 200
+      Anchors = [akLeft, akTop, akRight]
+      Caption = '让 laya 出处置'
+      TabOrder = 1
+      OnClick = btnAdviceClick
+    end
+    object lblCard: TLabel
+      Left = 18
+      Height = 126
+      Top = 246
+      Width = 384
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '（点左边的气泡）'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblAdvice: TLabel
+      Left = 18
+      Height = 172
+      Top = 380
+      Width = 384
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      AutoSize = False
+      Caption = '（点【让 laya 出处置】：模型读这家的指标给候选动作，本机按象限与单源与否定论）'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+end

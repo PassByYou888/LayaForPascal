@@ -1,0 +1,406 @@
+object LayaCreditForm: TLayaCreditForm
+  Left = 80
+  Height = 900
+  Top = 40
+  Width = 1240
+  Caption = '信贷审批台 · 评分卡阈值与坏账的取舍（LCL）'
+  ClientHeight = 900
+  ClientWidth = 1240
+  Constraints.MinHeight = 900
+  Constraints.MinWidth = 1180
+  Color = $00F7F7F7
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 96
+    Top = 0
+    Width = 1240
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 96
+    ClientWidth = 1240
+    Color = $00F2F4F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 8
+      Width = 620
+      Caption = '信贷审批台（评分卡 × 阈值取舍）'
+      Font.Color = $00303030
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 44
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：同一张评分卡，阈值放高就少坏账、多拒好客户；放低就多放款、多吃坏账。这一个窗口把这条取舍曲线摊开给你选。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 68
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 拖动右侧阈值滑杆（300–850）→ 三张图与四个指标即时变化 → ② 点【让 laya 写审批建议】，看模型候选与本机规则是否一致'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 874
+    Width = 1240
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 170
+    Top = 704
+    Width = 1240
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 170
+    ClientWidth = 1240
+    TabOrder = 1
+    object lblLogCaption: TLabel
+      Left = 12
+      Height = 20
+      Top = 4
+      Width = 100
+      Caption = '运行日志'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoLog: TMemo
+      Left = 12
+      Height = 100
+      Top = 26
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 22
+      Top = 132
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 608
+    Top = 96
+    Width = 820
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 608
+    ClientWidth = 820
+    Color = $00F7F7F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblHistCap: TLabel
+      Left = 12
+      Height = 22
+      Top = 8
+      Width = 700
+      Caption = '评分分布（绿=按时还款，红=坏账；竖线是当前阈值）'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object imgHist: TImage
+      Left = 12
+      Height = 300
+      Top = 32
+      Width = 796
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblRocCap: TLabel
+      Left = 12
+      Height = 20
+      Top = 340
+      Width = 480
+      Caption = 'ROC（这条卡把好人和坏人分得有多开）'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object imgRoc: TImage
+      Left = 12
+      Height = 220
+      Top = 362
+      Width = 390
+      Stretch = True
+    end
+    object lblProfitCap: TLabel
+      Left = 414
+      Height = 20
+      Top = 340
+      Width = 394
+      Caption = '每千人收益随阈值的变化（圆点是当前位置）'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object imgProfit: TImage
+      Left = 414
+      Height = 220
+      Top = 362
+      Width = 394
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+  end
+  object pnlRight: TPanel
+    Left = 820
+    Height = 608
+    Top = 96
+    Width = 420
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 608
+    ClientWidth = 420
+    Color = $00F7F7F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 3
+    object lblCutCap: TLabel
+      Left = 16
+      Height = 20
+      Top = 14
+      Width = 380
+      AutoSize = False
+      Caption = '审批阈值（分数 ≥ 阈值才放款）'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblCutValue: TLabel
+      Left = 16
+      Height = 61
+      Top = 34
+      Width = 380
+      AutoSize = False
+      Caption = '600'
+      Font.Color = $00B05A00
+      Font.Height = -43
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object tbCut: TTrackBar
+      Left = 16
+      Height = 40
+      Top = 84
+      Width = 380
+      Anchors = [akLeft, akTop, akRight]
+      Frequency = 25
+      Max = 850
+      Min = 300
+      Position = 600
+      TabOrder = 0
+      TickStyle = tsNone
+      OnChange = tbCutChange
+    end
+    object lblApproveCap: TLabel
+      Left = 16
+      Height = 20
+      Top = 138
+      Width = 126
+      AutoSize = False
+      Caption = '通过率'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblApprove: TLabel
+      Left = 150
+      Height = 34
+      Top = 130
+      Width = 240
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00327D32
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblBadCap: TLabel
+      Left = 16
+      Height = 20
+      Top = 180
+      Width = 126
+      AutoSize = False
+      Caption = '放款里坏账率'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblBad: TLabel
+      Left = 150
+      Height = 34
+      Top = 172
+      Width = 240
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $002828C6
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblProfitCap2: TLabel
+      Left = 16
+      Height = 20
+      Top = 222
+      Width = 126
+      AutoSize = False
+      Caption = '每千人收益'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblProfit: TLabel
+      Left = 150
+      Height = 34
+      Top = 214
+      Width = 240
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00B05A00
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblAucCap: TLabel
+      Left = 16
+      Height = 20
+      Top = 264
+      Width = 180
+      AutoSize = False
+      Caption = '区分度 AUC / KS'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblAuc: TLabel
+      Left = 16
+      Height = 30
+      Top = 288
+      Width = 380
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00303030
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object btnConnect: TButton
+      Left = 16
+      Height = 32
+      Top = 326
+      Width = 170
+      Caption = '连接服务'
+      TabOrder = 1
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 196
+      Height = 32
+      Top = 326
+      Width = 208
+      Anchors = [akLeft, akTop, akRight]
+      Caption = '让 laya 写审批建议'
+      TabOrder = 2
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Height = 230
+      Top = 368
+      Width = 380
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '（点上面的按钮，模型读这组指标，给一个候选政策；本机规则有最终否决权）'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+end

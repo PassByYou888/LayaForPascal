@@ -1,0 +1,428 @@
+object LayaClinicForm: TLayaClinicForm
+  Left = 90
+  Height = 880
+  Top = 30
+  Width = 1240
+  Caption = '门诊候诊沙盘 · 四个医生还是五个（LCL）'
+  ClientHeight = 880
+  ClientWidth = 1240
+  Constraints.MinHeight = 880
+  Constraints.MinWidth = 1100
+  Color = $00F7F7F7
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 96
+    Top = 0
+    Width = 1240
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 96
+    ClientWidth = 1240
+    Color = $00F2F4F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 6
+      Width = 660
+      Caption = '门诊候诊沙盘（一天 100 个号的排班试验）'
+      Font.Color = $00303030
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 42
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：“候诊太久”不是结论，是排队论的输入。这一屏把同一个门诊日放进 4 / 5 / 6 个医生的诊室，看每个号几点被叫进去。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 66
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 点【4/5/6 位医生】重排这一天 → ② 看甘特图和等待分布怎么变 → ③ 点【让 laya 定编制】，模型给候选，本机按“85% 半小时内接诊”定论'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 854
+    Width = 1240
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 168
+    Top = 686
+    Width = 1240
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 168
+    ClientWidth = 1240
+    TabOrder = 1
+    object lblLogCaption: TLabel
+      Left = 12
+      Height = 18
+      Top = 2
+      Width = 90
+      Caption = '运行日志'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoLog: TMemo
+      Left = 12
+      Height = 104
+      Top = 20
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 22
+      Top = 130
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 590
+    Top = 96
+    Width = 790
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 590
+    ClientWidth = 790
+    Color = $00F7F7F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblGanttCap: TLabel
+      Left = 14
+      Height = 20
+      Top = 22
+      Width = 760
+      Caption = '诊室时间轴（08:00–16:00，一行一位医生；红=急、橙=中、绿=轻）'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object imgGantt: TImage
+      Left = 12
+      Height = 276
+      Top = 46
+      Width = 762
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblHistCap: TLabel
+      Left = 14
+      Height = 20
+      Top = 330
+      Width = 760
+      Caption = '候诊时长分布（分钟；红虚线=30 分钟承诺线）'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object imgHist: TImage
+      Left = 12
+      Height = 150
+      Top = 354
+      Width = 762
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblNote: TLabel
+      Left = 14
+      Height = 44
+      Top = 508
+      Width = 762
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '模拟口径：100 个号 08:00–16:00 陆续到达，每位 6–45 分钟，取最早空出来的诊室；不含检查、复诊和午休。数字只用来比较编制，不用来承诺某一天。'
+      Font.Color = $00807070
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object btn4: TButton
+      Left = 12
+      Height = 32
+      Tag = 4
+      Top = 556
+      Width = 120
+      Caption = '4 位医生'
+      TabOrder = 0
+      OnClick = btnDocsClick
+    end
+    object btn5: TButton
+      Left = 140
+      Height = 32
+      Tag = 5
+      Top = 556
+      Width = 120
+      Caption = '5 位医生'
+      TabOrder = 1
+      OnClick = btnDocsClick
+    end
+    object btn6: TButton
+      Left = 268
+      Height = 32
+      Tag = 6
+      Top = 556
+      Width = 120
+      Caption = '6 位医生'
+      TabOrder = 2
+      OnClick = btnDocsClick
+    end
+  end
+  object pnlRight: TPanel
+    Left = 790
+    Height = 590
+    Top = 96
+    Width = 450
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 590
+    ClientWidth = 450
+    Color = $00F7F7F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 3
+    object lblDocCap: TLabel
+      Left = 18
+      Height = 20
+      Top = 18
+      Width = 200
+      Caption = '当前编制'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblDoc: TLabel
+      Left = 18
+      Height = 34
+      Top = 36
+      Width = 300
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00303030
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblWaitCap: TLabel
+      Left = 18
+      Height = 20
+      Top = 78
+      Width = 200
+      Caption = '平均等待'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblWait: TLabel
+      Left = 18
+      Height = 34
+      Top = 96
+      Width = 400
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00B05A00
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPctCap: TLabel
+      Left = 18
+      Height = 20
+      Top = 138
+      Width = 260
+      Caption = '30 分钟内接诊'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPct: TLabel
+      Left = 18
+      Height = 34
+      Top = 156
+      Width = 400
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00407A3C
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblMaxCap: TLabel
+      Left = 18
+      Height = 20
+      Top = 200
+      Width = 150
+      Caption = '最长等待'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblMax: TLabel
+      Left = 18
+      Height = 28
+      Top = 220
+      Width = 150
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00303030
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblUtilCap: TLabel
+      Left = 190
+      Height = 20
+      Top = 200
+      Width = 150
+      Caption = '医生利用率'
+      Font.Color = $00807070
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblUtil: TLabel
+      Left = 190
+      Height = 28
+      Top = 220
+      Width = 150
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00303030
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object btnConnect: TButton
+      Left = 18
+      Height = 34
+      Top = 258
+      Width = 150
+      Caption = '连接服务'
+      TabOrder = 0
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 178
+      Height = 34
+      Top = 258
+      Width = 200
+      Anchors = [akLeft, akTop, akRight]
+      Caption = '让 laya 定编制'
+      TabOrder = 1
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 18
+      Height = 100
+      Top = 302
+      Width = 408
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '（点上面按钮：模型读三个编制的成绩给候选，本机按 85% 目标定论）'
+      Font.Color = $00303030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lstCmp: TListBox
+      Left = 18
+      Height = 152
+      Top = 410
+      Width = 408
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ItemHeight = 22
+      ParentFont = False
+      IntegralHeight = False
+      TabOrder = 2
+    end
+  end
+end

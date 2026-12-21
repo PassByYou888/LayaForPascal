@@ -1,0 +1,343 @@
+object LayaAgvForm: TLayaAgvForm
+  Left = 300
+  Top = 60
+  ClientHeight = 860
+  ClientWidth = 1060
+  Caption = '调度 · AGV 堵死怎么破（LCL）'
+  Color = 16381942
+  Font.CharSet = GB2312_CHARSET
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  ExplicitWidth = 1076
+  ExplicitHeight = 899
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15856630
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 360
+      Height = 30
+      Caption = '调度 · AGV 堵死怎么破'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 18
+      Top = 36
+      Width = 1030
+      Height = 20
+      AutoSize = False
+      Caption = '用途：格口仓里 4 台 AGV 共用巷道，顶头、绕圈、几分钟锁死一片。到底是"谁资历老谁先走"好，还是"先预约下一格"好？这台用同一张地图、同一批任务各跑 600 步'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 18
+      Top = 62
+      Width = 1006
+      Height = 20
+      AutoSize = False
+      Caption = '操作：① 点地图任意格子加/拆货架，三条规则立刻重算 → ②【自由抢行】【优先级】【预约下一格】切换看终局与红框 → ③ 连服务后【让 laya 判】'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 710
+    Width = 1060
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1020
+      Height = 100
+      Anchors = [akLeft, akTop, akRight]
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Top = 116
+      Width = 1010
+      Height = 22
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -11
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 96
+    Width = 724
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object lblStageCap: TLabel
+      Left = 6
+      Top = 2
+      Width = 340
+      Height = 18
+      AutoSize = False
+      Caption = '货位地图 / 堵死环 / 三规则对比'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+      Cursor = crHandPoint
+      OnMouseDown = BoardMouseDown
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 96
+    Width = 310
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 8
+      Width = 70
+      Height = 18
+      Caption = '出货件数'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 26
+      Width = 120
+      Height = 38
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 148
+      Top = 8
+      Width = 70
+      Height = 18
+      Caption = '堵死次数'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 148
+      Top = 26
+      Width = 130
+      Height = 38
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 74
+      Width = 90
+      Height = 18
+      Caption = '累计等待步'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 92
+      Width = 120
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 148
+      Top = 74
+      Width = 90
+      Height = 18
+      Caption = '最长堵死步'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 148
+      Top = 92
+      Width = 130
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnP0: TButton
+      Left = 16
+      Top = 140
+      Width = 84
+      Height = 28
+      Caption = '自由抢行'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnP0Click
+    end
+    object btnP1: TButton
+      Left = 106
+      Top = 140
+      Width = 84
+      Height = 28
+      Caption = '优先级'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnP1Click
+    end
+    object btnP2: TButton
+      Left = 196
+      Top = 140
+      Width = 92
+      Height = 28
+      Caption = '预约下一格'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnP2Click
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 174
+      Width = 132
+      Height = 28
+      Caption = '连接服务'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 154
+      Top = 174
+      Width = 132
+      Height = 28
+      Caption = '让 laya 判'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 4
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 212
+      Width = 282
+      Height = 96
+      AutoSize = False
+      Caption = '（laya 只判"用哪条规则 / 改布局"；出货与堵死由本机重跑仿真）'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 316
+      Width = 282
+      Height = 292
+      AutoSize = False
+      Caption = '口径：12×8 格，三块货区留 2 格宽巷道，4 台 AGV、4 个工位；每步一台走一格，到站换目标，BFS 距离场导航。堵死判定：把"我在等你占的格子"建成等待图，图里出现环就是死锁。三条规则：· 自由抢行：谁算到谁动，顶头互等；堵超过 25 步视作现场人工搬开（代价记 8 步）。· 优先级避让：出环时编号最大的那台绕道 —— 把顶住它那格当墙重算路线，每 3 步试一次；卡满 8 步退一格。· 预约下一格：走过的格锁 3 步，别人再规划时把这种格算贵两格。为什么不能只看堵死次数：能压掉死锁的规则，代价往往是等待和出货，所以对比要给三个数：出货、堵死、等待。'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -11
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

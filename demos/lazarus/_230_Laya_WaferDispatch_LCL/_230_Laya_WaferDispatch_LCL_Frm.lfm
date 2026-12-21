@@ -1,0 +1,330 @@
+object LayaWaferForm: TLayaWaferForm
+  Left = 710
+  Top = 150
+  Caption = '晶圆厂派工 · 拖甘特条改插单（LCL）'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16185337
+  Font.Charset = GB2312_CHARSET
+  Font.Color = 2829099
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.8.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15856502
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 353
+      Height = 39
+      Caption = '光刻机派工 · 拖甘特条改插单'
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 40
+      Width = 1010
+      Height = 20
+      AutoSize = False
+      Caption = '用途：12 批货挤 3 台光刻机，机台节拍还差 15%；计划员每天真正在做的事就是"把哪批插到哪台前面"，这一拖的代价要马上看见。'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 62
+      Width = 1010
+      Height = 20
+      AutoSize = False
+      Caption = '操作路径：① 按住任意一条拖到别的机台或另一批前面 → ② 看四个 KPI 与交期红线怎么变 → ③ 点【FIFO/EDD/CR】换规则 → ④ 点【让 laya 判】看模型选的规则和本机仿真对不对得上'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Align = alBottom
+    Height = 150
+    BevelOuter = bvNone
+    Color = 16185337
+    ParentBackground = False
+    TabOrder = 2
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1020
+      Height = 100
+      Anchors = [akLeft, akTop, akRight]
+      BorderStyle = bsNone
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      WordWrap = False
+      TabOrder = 0
+    end
+    object lblService: TLabel
+      Left = 12
+      Top = 116
+      Width = 1010
+      Height = 22
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 96
+    Width = 680
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    object lblStageCap: TLabel
+      Left = 12
+      Top = 2
+      Width = 650
+      Height = 18
+      AutoSize = False
+      Caption = '甘特图（拖放改派工）'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+      Cursor = crHandPoint
+      OnMouseDown = BoardMouseDown
+      OnMouseMove = BoardMouseMove
+      OnMouseUp = BoardMouseUp
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 96
+    Width = 310
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 10
+      Width = 70
+      Height = 15
+      Caption = 'makespan'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 28
+      Width = 110
+      Height = 28
+      Caption = '—'
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 150
+      Top = 10
+      Width = 60
+      Height = 15
+      Caption = '平均周期'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 150
+      Top = 28
+      Width = 80
+      Height = 28
+      Caption = '—'
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 62
+      Width = 60
+      Height = 15
+      Caption = '拖期批数'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 80
+      Width = 110
+      Height = 18
+      Caption = '—'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 150
+      Top = 62
+      Width = 60
+      Height = 15
+      Caption = '加权拖期'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 150
+      Top = 80
+      Width = 80
+      Height = 18
+      Caption = '—'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap5: TLabel
+      Left = 16
+      Top = 110
+      Width = 140
+      Height = 15
+      Caption = '当前规则 / 本场最优'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV5: TLabel
+      Left = 16
+      Top = 128
+      Width = 282
+      Height = 40
+      AutoSize = False
+      Caption = '—'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object btnFifo: TButton
+      Left = 16
+      Top = 186
+      Width = 86
+      Height = 28
+      Caption = 'FIFO'
+      OnClick = btnFifoClick
+      TabOrder = 0
+    end
+    object btnEdd: TButton
+      Left = 108
+      Top = 186
+      Width = 86
+      Height = 28
+      Caption = 'EDD'
+      OnClick = btnEddClick
+      TabOrder = 1
+    end
+    object btnCr: TButton
+      Left = 200
+      Top = 186
+      Width = 86
+      Height = 28
+      Caption = 'CR'
+      OnClick = btnCrClick
+      TabOrder = 2
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 220
+      Width = 132
+      Height = 28
+      Caption = '连接服务'
+      OnClick = btnConnectClick
+      TabOrder = 3
+    end
+    object btnAdvice: TButton
+      Left = 154
+      Top = 220
+      Width = 132
+      Height = 28
+      Caption = '让 laya 判规则'
+      OnClick = btnAdviceClick
+      TabOrder = 4
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 258
+      Width = 282
+      Height = 74
+      AutoSize = False
+      Caption = '（laya 只给候选规则，排程与 KPI 由本机仿真算）'
+      Font.Color = 8421504
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 344
+      Width = 282
+      Height = 224
+      AutoSize = False
+      Caption = 
+        '口径：12 批单工序并行机；机台效率 1.00 / 0.85 / 1.15，工时 = 标准工时 ÷ 效率。同机台严格串行，派工顺序就是条从左到右的顺序，可拖可插。KPI：makespan = 最后一台机收工时刻；平均周期 = 各批完工时刻均值（0 时刻全部到达）；拖期 = 完工晚于交期；加权拖期 = Σ max(0, 完工−交期)×权重。三种规则由同一批数据重排：FIFO 按批号、EDD 按交期、CR 按 (交期−当前)/工时。最优规则 = 加权拖期最小者，平手看拖期批数。'
+      Font.Color = 8421504
+      Font.Height = -11
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

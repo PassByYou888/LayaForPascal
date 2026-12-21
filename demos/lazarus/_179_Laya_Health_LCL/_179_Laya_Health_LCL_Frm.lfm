@@ -1,0 +1,252 @@
+object LayaHealthForm: TLayaHealthForm
+  Left = 320
+  Height = 754
+  Top = 140
+  Width = 1000
+  Caption = 'laya 服务控制台 · Lazarus / LCL'
+  ClientHeight = 754
+  ClientWidth = 1000
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  LCLVersion = '4.0.0.0'
+  Constraints.MinHeight = 714
+  Constraints.MinWidth = 940
+  object lblTitle: TLabel
+    Left = 16
+    Height = 32
+    Top = 8
+    Width = 360
+    Caption = 'laya 服务控制台'
+    Font.Height = -24
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object lblSubtitle: TLabel
+    Left = 18
+    Height = 46
+    Top = 42
+    Width = 660
+    AutoSize = False
+    Caption = '用途：查 laya 服务/模型是否在线、路由与限流健康参数'
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+  end
+  object lblPath: TLabel
+    Left = 18
+    Height = 22
+    Top = 70
+    Width = 660
+    AutoSize = False
+    Caption = '操作：① 刷新健康 ② 看服务与模型状态 ③ 点路由看路由表'
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+  end
+  object btnRefresh: TButton
+    Left = 690
+    Height = 36
+    Top = 12
+    Width = 140
+    Anchors = [akTop, akRight]
+    Caption = '刷新健康'
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    TabOrder = 0
+    OnClick = btnRefreshClick
+  end
+  object btnConnect: TButton
+    Left = 840
+    Height = 36
+    Top = 12
+    Width = 148
+    Anchors = [akTop, akRight]
+    Caption = '连接服务'
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    TabOrder = 1
+    OnClick = btnConnectClick
+  end
+  object grpService: TGroupBox
+    Left = 12
+    Height = 290
+    Top = 128
+    Width = 470
+    Caption = '服务健康'
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    TabOrder = 2
+    object sgHealth: TStringGrid
+      Left = 6
+      Height = 266
+      Top = 18
+      Width = 458
+      Align = alClient
+      BorderSpacing.InnerBorder = 6
+      ColCount = 2
+      DefaultRowHeight = 22
+      FixedCols = 1
+      RowCount = 11
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goRowSelect]
+      TabOrder = 0
+    end
+  end
+  object grpCatalog: TGroupBox
+    Left = 12
+    Height = 140
+    Top = 428
+    Width = 470
+    Caption = '目录：预设与模型'
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    TabOrder = 3
+    object lstCatalog: TListBox
+      Left = 6
+      Height = 116
+      Top = 18
+      Width = 458
+      Align = alClient
+      BorderSpacing.InnerBorder = 6
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      TabOrder = 0
+    end
+  end
+  object grpRoute: TGroupBox
+    Left = 494
+    Height = 440
+    Top = 128
+    Width = 494
+    Anchors = [akTop, akLeft, akRight]
+    Caption = '路由一次请求（router 预设）'
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    TabOrder = 4
+    object lblPrompt: TLabel
+      Left = 8
+      Height = 21
+      Top = 20
+      Width = 120
+      Caption = '请求文本'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object mmoRequest: TMemo
+      Left = 8
+      Height = 130
+      Top = 42
+      Width = 478
+      Anchors = [akTop, akLeft, akRight]
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ScrollBars = ssAutoVertical
+      TabOrder = 0
+    end
+    object btnRoute: TButton
+      Left = 8
+      Height = 36
+      Top = 180
+      Width = 140
+      Caption = '路由'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnRouteClick
+    end
+    object lblDomain: TLabel
+      Left = 156
+      Height = 22
+      Top = 186
+      Width = 330
+      Caption = '领域：-'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblDifficultyCaption: TLabel
+      Left = 8
+      Height = 21
+      Top = 224
+      Width = 400
+      Caption = '难度'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object pbDifficulty: TProgressBar
+      Left = 8
+      Height = 22
+      Top = 248
+      Width = 380
+      Anchors = [akTop, akLeft, akRight]
+      Max = 100
+      TabOrder = 2
+    end
+    object lblFlags: TLabel
+      Left = 8
+      Height = 80
+      Top = 282
+      Width = 478
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '需要工具：-'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+  object grpLog: TGroupBox
+    Left = 12
+    Height = 150
+    Top = 576
+    Width = 976
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Caption = '运行日志（同时写入 exe 同目录的 _run.log）'
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    TabOrder = 5
+    object mmoLog: TMemo
+      Left = 6
+      Height = 126
+      Top = 22
+      Width = 964
+      Align = alClient
+      BorderSpacing.InnerBorder = 6
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssAutoVertical
+      TabOrder = 0
+    end
+  end
+  object sbar: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 674
+    Width = 1000
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+    SimpleText = '就绪'
+  end
+end

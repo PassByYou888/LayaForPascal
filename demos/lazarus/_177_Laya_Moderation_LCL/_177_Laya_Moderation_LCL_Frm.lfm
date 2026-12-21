@@ -1,0 +1,325 @@
+object LayaModerationForm: TLayaModerationForm
+  Left = 220
+  Height = 734
+  Top = 110
+  Width = 1024
+  Caption = '内容审核台 · laya 决策引擎（LCL）'
+  ClientHeight = 734
+  ClientWidth = 1024
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  Constraints.MinHeight = 734
+  Constraints.MinWidth = 980
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 126
+    Top = 0
+    Width = 1024
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 126
+    ClientWidth = 1024
+    Color = 3211264
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 32
+      Top = 6
+      Width = 620
+      Caption = '内容审核  ·  laya 决策引擎'
+      Font.Color = clWhite
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 40
+      Width = 992
+      AutoSize = False
+      Caption = '用途：判一条评论是否违规、违规类型与严重度，并给处置建议和依据。'
+      Font.Color = clWhite
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 66
+      Width = 992
+      AutoSize = False
+      Caption = '操作：① 连接服务 → ② 选一条评论 → ③ 点【开始判定】→ ④ 读右侧判定与处置'
+      Font.Color = clWhite
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+    end
+    object lblService: TLabel
+      Left = 16
+      Height = 27
+      Top = 94
+      Width = 990
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '服务：等待连接'
+      Font.Color = 15921906
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object pnlFooter: TPanel
+    Left = 0
+    Height = 156
+    Top = 524
+    Width = 1024
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 156
+    ClientWidth = 1024
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 0
+      Height = 156
+      Top = 0
+      Width = 1024
+      Align = alClient
+      BorderSpacing.Left = 8
+      BorderSpacing.Top = 4
+      BorderSpacing.Right = 8
+      BorderSpacing.Bottom = 4
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object pnlBody: TPanel
+    Left = 0
+    Height = 452
+    Top = 72
+    Width = 1024
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 452
+    ClientWidth = 1024
+    TabOrder = 2
+    object pnlInput: TPanel
+      Left = 0
+      Height = 452
+      Top = 0
+      Width = 460
+      Align = alLeft
+      BevelOuter = bvNone
+      ClientHeight = 452
+      ClientWidth = 460
+      TabOrder = 0
+      object lblInputHint: TLabel
+        Left = 12
+        Height = 24
+        Top = 8
+        Width = 200
+        Caption = '帖子内容'
+        Font.Height = -20
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object mmoPost: TMemo
+        Left = 12
+        Height = 366
+        Top = 34
+        Width = 436
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        Font.Color = clWindowText
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        ScrollBars = ssVertical
+        TabOrder = 0
+        WordWrap = True
+      end
+      object pnlButtons: TPanel
+        Left = 0
+        Height = 48
+        Top = 404
+        Width = 460
+        Align = alBottom
+        BevelOuter = bvNone
+        ClientHeight = 48
+        ClientWidth = 460
+        TabOrder = 1
+        object btnRun: TButton
+          Left = 12
+          Height = 36
+          Top = 4
+          Width = 190
+          Caption = '开始判定'
+          Font.Color = clWindowText
+          Font.Height = -19
+          Font.Name = 'Microsoft YaHei UI'
+          ParentFont = False
+          TabOrder = 0
+          OnClick = btnRunClick
+        end
+        object btnConnect: TButton
+          Left = 210
+          Height = 36
+          Top = 4
+          Width = 160
+          Caption = '连接服务'
+          Font.Color = clWindowText
+          Font.Height = -19
+          Font.Name = 'Microsoft YaHei UI'
+          ParentFont = False
+          TabOrder = 1
+          OnClick = btnConnectClick
+        end
+      end
+    end
+    object pnlResult: TPanel
+      Left = 460
+      Height = 452
+      Top = 0
+      Width = 564
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 452
+      ClientWidth = 564
+      TabOrder = 1
+      object lblBarsCaption: TLabel
+        Left = 12
+        Height = 24
+        Top = 8
+        Width = 540
+        Anchors = [akTop, akLeft, akRight]
+        Caption = '判定结果 —— 5 个答案'
+        Font.Height = -20
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object lblToxic: TLabel
+        Left = 12
+        Height = 20
+        Top = 36
+        Width = 200
+        Caption = '有毒内容'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+      end
+      object imgToxic: TImage
+        Left = 12
+        Height = 18
+        Top = 56
+        Width = 540
+        Anchors = [akTop, akLeft, akRight]
+        Stretch = True
+      end
+      object lblHarass: TLabel
+        Left = 12
+        Height = 20
+        Top = 80
+        Width = 200
+        Caption = '骚扰'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+      end
+      object imgHarass: TImage
+        Left = 12
+        Height = 18
+        Top = 100
+        Width = 540
+        Anchors = [akTop, akLeft, akRight]
+        Stretch = True
+      end
+      object lblThreat: TLabel
+        Left = 12
+        Height = 20
+        Top = 124
+        Width = 200
+        Caption = '威胁'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+      end
+      object imgThreat: TImage
+        Left = 12
+        Height = 18
+        Top = 144
+        Width = 540
+        Anchors = [akTop, akLeft, akRight]
+        Stretch = True
+      end
+      object lblSpam: TLabel
+        Left = 12
+        Height = 20
+        Top = 168
+        Width = 200
+        Caption = '垃圾信息'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+      end
+      object imgSpam: TImage
+        Left = 12
+        Height = 18
+        Top = 188
+        Width = 540
+        Anchors = [akTop, akLeft, akRight]
+        Stretch = True
+      end
+      object lblSeverity: TLabel
+        Left = 12
+        Height = 20
+        Top = 212
+        Width = 260
+        Caption = '严重程度'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+      end
+      object imgSeverity: TImage
+        Left = 12
+        Height = 18
+        Top = 232
+        Width = 540
+        Anchors = [akTop, akLeft, akRight]
+        Stretch = True
+      end
+      object lblSummary: TLabel
+        Left = 12
+        Height = 180
+        Top = 258
+        Width = 540
+        Anchors = [akTop, akLeft, akRight]
+        AutoSize = False
+        Caption = '尚未调用 laya。'
+        Font.Height = -16
+        Font.Name = 'Consolas'
+        ParentFont = False
+        WordWrap = True
+      end
+    end
+  end
+end

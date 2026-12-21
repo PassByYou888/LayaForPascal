@@ -1,0 +1,249 @@
+object LayaStatForm: TLayaStatForm
+  Left = 120
+  Height = 900
+  Top = 60
+  Width = 1200
+  Caption = '统计台 · 命令行 + 自然语言（LCL）'
+  ClientHeight = 900
+  ClientWidth = 1200
+  Constraints.MinHeight = 900
+  Constraints.MinWidth = 1100
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 104
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 104
+    ClientWidth = 1200
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 10
+      Width = 640
+      Caption = '统计台  (命令行 + 自然语言)'
+      Font.Color = clWindowText
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 48
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：这个窗口没有运行按钮——工作就是你敲进去的东西。本地算数（描述、相关、回归、直方图），模型只干命令行干不了的那件事：把"温度和收率有没有关系"翻成 corr 命令。'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 74
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 在输入框敲 help 回车 → ② 敲 desc / corr 温度 收率 / reg 温度 收率 / hist 收率 → ③ 说一句人话（如"收率散得厉害吗"）看模型怎么翻 → ④ 右侧图表随命令更新'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 874
+    Width = 1200
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 150
+    Top = 724
+    Width = 1200
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 150
+    ClientWidth = 1200
+    TabOrder = 1
+    object lblLogCaption: TLabel
+      Left = 8
+      Height = 21
+      Top = 4
+      Width = 100
+      Caption = '运行日志'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoLog: TMemo
+      Left = 8
+      Height = 116
+      Top = 28
+      Width = 848
+      Anchors = [akLeft, akTop, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object lblService: TLabel
+      Left = 872
+      Height = 116
+      Top = 28
+      Width = 320
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object pnlConsole: TPanel
+    Left = 0
+    Height = 620
+    Top = 104
+    Width = 700
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 620
+    ClientWidth = 700
+    TabOrder = 2
+    object mmoCon: TMemo
+      Left = 12
+      Height = 452
+      Top = 8
+      Width = 676
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object lblInputHint: TLabel
+      Left = 12
+      Height = 21
+      Top = 464
+      Width = 676
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '输入命令后回车；说人话也行（需要服务已连接）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object edtCmd: TEdit
+      Left = 12
+      Height = 28
+      Top = 486
+      Width = 456
+      Anchors = [akLeft, akTop, akRight]
+      OnKeyDown = edtCmdKeyDown
+      TabOrder = 1
+      Text = ''
+    end
+    object btnSend: TButton
+      Left = 476
+      Height = 32
+      Top = 484
+      Width = 98
+      Anchors = [akTop, akRight]
+      Caption = '执行'
+      TabOrder = 2
+      OnClick = btnSendClick
+    end
+    object btnClear: TButton
+      Left = 582
+      Height = 32
+      Top = 484
+      Width = 106
+      Anchors = [akTop, akRight]
+      Caption = '清屏'
+      TabOrder = 3
+      OnClick = btnClearClick
+    end
+    object btnConnect: TButton
+      Left = 12
+      Height = 36
+      Top = 526
+      Width = 280
+      Caption = '连接服务'
+      TabOrder = 4
+      OnClick = btnConnectClick
+    end
+  end
+  object pnlRight: TPanel
+    Left = 700
+    Height = 620
+    Top = 104
+    Width = 500
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 620
+    ClientWidth = 500
+    TabOrder = 3
+    object lblChartCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 6
+      Width = 476
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '（运行 reg 或 hist 后出图）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object imgMain: TImage
+      Left = 12
+      Height = 430
+      Top = 30
+      Width = 476
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblRightNote: TLabel
+      Left = 12
+      Height = 110
+      Top = 468
+      Width = 476
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = ''
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+end

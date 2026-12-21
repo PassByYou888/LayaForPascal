@@ -1,0 +1,300 @@
+object LayaLiftForm: TLayaLiftForm
+  Left = 600
+  Top = 120
+  Caption = '加装电梯 · 六层十二户怎么摊（LCL）'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16382457
+  Font.Charset = GB2312_CHARSET
+  Font.Color = 2829099
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.8.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 100
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 8
+      Width = 279
+      Height = 25
+      Caption = '加装电梯 · 六层十二户怎么摊'
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 32
+      Width = 700
+      Height = 38
+      AutoSize = False
+      Caption = 
+        '用途：1998 年的六层砖混，一梯两户十二户。加装电梯 78 万，政府补 20 万，自筹 58 万，12 户里 10 户签字才够 2/3。一楼说我' +
+        '不用凭什么出，六楼说我认最多但不能一个人担 12 万 —— 四种常见摊法摆出来，一摊一摊看哪摊签得下来、卡在谁身上、差多少钱。'
+      Font.Color = 6513507
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 74
+      Width = 700
+      Height = 18
+      AutoSize = False
+      Caption = 
+        '操作：① 【换摊法】在四种摊法间切 → ② 【补贴 20 万】按 20/25/30 循环 → ③ 【连接服务】后【让 laya 判】'
+      Font.Color = 7697781
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblService: TLabel
+      Left = 736
+      Top = 34
+      Width = 300
+      Height = 15
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = 8747344
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Align = alBottom
+    Height = 146
+    BevelOuter = bvNone
+    Color = 16316664
+    ParentBackground = False
+    TabOrder = 2
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1036
+      Height = 130
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      BorderStyle = bsNone
+      Color = 16316664
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 100
+    Width = 716
+    Height = 614
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    object lblStageCap: TLabel
+      Left = 10
+      Top = 3
+      Width = 360
+      Height = 15
+      Caption = '楼体剖面（每户出多少）/ 四种摊法 / 结论'
+      Font.Color = 8747344
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 100
+    Width = 314
+    Height = 616
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 8
+      Width = 60
+      Height = 15
+      Caption = '签字户数'
+      Font.Color = 8747344
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 26
+      Width = 90
+      Height = 38
+      Caption = '—'
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 160
+      Top = 8
+      Width = 60
+      Height = 15
+      Caption = '最高一户'
+      Font.Color = 8747344
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 160
+      Top = 30
+      Width = 90
+      Height = 30
+      Caption = '—'
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 74
+      Width = 90
+      Height = 15
+      Caption = '觉得贵的户数'
+      Font.Color = 8747344
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 92
+      Width = 90
+      Height = 24
+      Caption = '—'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 160
+      Top = 74
+      Width = 90
+      Height = 15
+      Caption = '最差那户多出'
+      Font.Color = 8747344
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 160
+      Top = 92
+      Width = 90
+      Height = 24
+      Caption = '—'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object btnPlan: TButton
+      Left = 16
+      Top = 128
+      Width = 130
+      Height = 28
+      Caption = '换摊法'
+      OnClick = btnPlanClick
+      TabOrder = 0
+    end
+    object btnSubsidy: TButton
+      Left = 160
+      Top = 128
+      Width = 130
+      Height = 28
+      Caption = '补贴 20 万'
+      OnClick = btnSubsidyClick
+      TabOrder = 1
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 164
+      Width = 274
+      Height = 28
+      Caption = '连接服务'
+      OnClick = btnConnectClick
+      TabOrder = 2
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Top = 200
+      Width = 274
+      Height = 28
+      Caption = '让 laya 判：用哪种摊法'
+      OnClick = btnAdviceClick
+      TabOrder = 3
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 236
+      Width = 280
+      Height = 90
+      AutoSize = False
+      Caption = '（还没让 laya 判）'
+      Font.Color = 3158064
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 326
+      Width = 280
+      Height = 286
+      AutoSize = False
+      Caption = 
+        '四种摊法'#13#10'① 平均 4.83 万/户：1、2 楼当场翻脸。'#13#10'② 楼层系数 0 / 0.5 / 1 / 1.3 / 1.6 / 2（最常见）：6 楼 9.06 万。'#13#10 +
+        '③ 按爬楼受益：6 楼 9.67、2 楼 1.93 万。'#13#10'④ 阶梯：1、2 楼基本免，6 楼 12 万。'#13#10#13#10'判据'#13#10 +
+        '· 12 户里 10 户（含 1 楼）才够 2/3。'#13#10'· 心理价位：1 楼 0.6、2 楼 2、3 楼 4、4 楼 6、5 楼 8、6 楼 10 万，各户再 ±15%。'#13#10 +
+        '· 出钱超自己价位的，就是不签那户。'#13#10'· 6 楼不点头也装不成，所以先看 6 楼。'#13#10'· 能签的摊法里，挑"6 楼出得最少"的。'
+      Font.Color = 7368816
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

@@ -1,0 +1,131 @@
+# Lazarus LCL 套件（125 台）
+
+本目录保留 125 个 LCL 工程（编号 176–300），每台一个目录，工程入口是 `_NNN_*_LCL.lpi` 与同名 `.lpr`，界面在 `_Frm.lfm` 中设计，公共辅助单元在 `Common/`。全部工程由 [`../pmmake.pms`](../pmmake.pms) 统一生成并通过 `lazbuild` 验证。
+
+逐台截图与说明见根目录 [`README.md`](../../README.md) 文末图库；本页只列工程导航。
+
+- [_176_Laya_Triage_LCL](_176_Laya_Triage_LCL/) — Lazarus LCL；一封工单进来先要判归属、是否紧急、客户情绪与流失风险 —— 一个引擎出四路信号，省掉人工先分类再派单。
+- [_177_Laya_Moderation_LCL](_177_Laya_Moderation_LCL/) — Lazarus LCL；一条帖子要同时判有没有毒、是不是垃圾、严重到什么程度 —— 三个答案加严重度，给出可复核的处置依据。
+- [_178_Laya_Batch_LCL](_178_Laya_Batch_LCL/) — Lazarus LCL；一整队工单要一次分完，逐条留结论与置信度，低置信度的先挑出来人工看 —— 批量不是把单条跑十二遍。
+- [_179_Laya_Health_LCL](_179_Laya_Health_LCL/) — Lazarus LCL；先确认 laya 服务活着、模型与工具路由对不对，再去接业务 —— 健康检查加一次真实路由试调用。
+- [_180_Laya_Gov_Dispatch_LCL](_180_Laya_Gov_Dispatch_LCL/) — Lazarus LCL；12345 热线的工单要落到 7 个归口部门之一，同时判紧急度与情绪激烈度，低置信度自动转人工。
+- [_181_Laya_Industry_Suite_LCL](_181_Laya_Industry_Suite_LCL/) — Lazarus LCL；同一个引擎换四套行业口径，看它在制造、医疗、政务、金融各业务下的结论与置信度是否还站得住。
+- [_182_Laya_Email_LCL](_182_Laya_Email_LCL/) — Lazarus LCL；一封邮件要判归哪个部门、是不是垃圾或钓鱼、有多急、要不要回复 —— 分诊错了就是漏单或误伤。
+- [_183_Laya_Sentiment_LCL](_183_Laya_Sentiment_LCL/) — Lazarus LCL；客服消息要判情绪倾向、是否要求转人工、流失风险 —— 决定这条要不要升级给主管。
+- [_184_Laya_Calibration_LCL](_184_Laya_Calibration_LCL/) — Lazarus LCL；把 laya 给出的愤怒概率与真实命中率逐档对比 —— 它说 80% 的时候，是否真的 80% 准；给出 ECE / Brier / LogLoss。
+- [_185_Laya_Confusion_LCL](_185_Laya_Confusion_LCL/) — Lazarus LCL；不看总分，看错在哪 —— 每类精确率/召回率/F1、macro-F1，以及模型反复搞混的那一对类别。
+- [_186_Laya_Threshold_LCL](_186_Laya_Threshold_LCL/) — Lazarus LCL；0.50 只是一个默认切点。低切点多抓风险、误伤平静；高切点更干净、漏掉正例，这里把代价画出来。
+- [_187_Laya_Ordinal_LCL](_187_Laya_Ordinal_LCL/) — Lazarus LCL；score 题型返回的不是一个数，而是三级分布加一个期望值。这里同时给出分布式、硬决策、期望误差和排序相关。
+- [_188_Laya_PersonaKappa_LCL](_188_Laya_PersonaKappa_LCL/) — Lazarus LCL；同一批工单、同一个三选一问题，只换提示视角（客服 / 工程 / 质量）。三次判定当作三个评审人，用 Fleiss κ 扣掉碰巧一致。
+- [_189_Laya_PharmaBE_LCL](_189_Laya_PharmaBE_LCL/) — Lazarus LCL；对数转换后做方差分析，给 T/R 几何均值比的 90% 置信区间，按 80.00–125.00% 判定；laya 读方案偏离文字建议 PP 剔除，ITT/PP 并列。
+- [_190_Laya_SpcCapability_LCL](_190_Laya_SpcCapability_LCL/) — Lazarus LCL；前 20 组建 Xbar-R 控制限，后 10 组做 Western Electric 判异；同时给 Cp/Cpk、Pp/Ppk 与正态性检验。laya 读操作日志提示特殊原因。
+- [_191_Laya_Survival_LCL](_191_Laya_Survival_LCL/) — Lazarus LCL；两条 KM 曲线、Greenwood 标准误、中位生存与 95%CI、log-rank 与风险比；再按 ECOG 分层看 HR。laya 读护理记录判读 ECOG，与人工录入对照。
+- [_192_Laya_CreditPD_LCL](_192_Laya_CreditPD_LCL/) — Lazarus LCL；AUC/Gini/KS、Hosmer-Lemeshow 校准、前后半本账的 PSI、十分位校准表与阈值利润扫描；laya 读客户经理备注判读实质困难，并给出 PD overlay 的敏感性结果。
+- [_193_Laya_ReliabilityWeibull_LCL](_193_Laya_ReliabilityWeibull_LCL/) — Lazarus LCL；带右删失的 Weibull 极大似然拟合、概率图检验模型是否成立、B1/B10/B50 与每千台累计返修预测；laya 读维修工单判读误用，与人工分类对照。
+- [_194_Laya_AqlSampling_LCL](_194_Laya_AqlSampling_LCL/) — Lazarus LCL；给定批量 N、样本 n、接收数 Ac，算 OC 曲线与 AQL/LTPD 两处风险，并给 AOQL；改参数即时重算。laya 只从检验备注里抽件数。
+- [_195_Laya_ErlangC_LCL](_195_Laya_ErlangC_LCL/) — Lazarus LCL；M/M/c 排队，按 λ、AHT、目标服务水平与达标阈值扫描坐席数，给出最小达标人数、等待时间与每日成本。本例没有模型——Erlang C 是闭式解。
+- [_196_Laya_DoseResponse_LCL](_196_Laya_DoseResponse_LCL/) — Lazarus LCL；对 log 浓度轴做 4 参数逻辑斯蒂（bottom / top / logEC50 / hill）阻尼高斯-牛顿拟合，给出 SE、95% 区间、R² 与残差；再按台面备注关键字剔除可疑点重拟合。
+- [_197_Laya_MonteCarloPert_LCL](_197_Laya_MonteCarloPert_LCL/) — Lazarus LCL；三点估算（乐观/最可能/悲观）建网络，三角分布抽样 2 万次，给出 P50/P80/P90、按期概率与每个活动的"落在关键路径上的比例"。
+- [_198_Laya_ClaimTriage_LCL](_198_Laya_ClaimTriage_LCL/) — Lazarus LCL；30 张待处理案件逐条判【查勘 / 直赔 / 转专家】，每判一次就记错放金额、白跑趟数与查勘工时；右下两条曲线对比"按综合分排序"与"纯按金额排序"的漏放。
+- [_199_Laya_StreamSpc_LCL](_199_Laya_StreamSpc_LCL/) — Lazarus LCL；每 150 ms 推一片厚度数据，X 图 / EWMA / 双侧 CUSUM 三条监控同时跑；限由前 20 片钉死，谁先越界谁报警，报警后可按【调机】记录一次干预。
+- [_200_Laya_MethodAgree_LCL](_200_Laya_MethodAgree_LCL/) — Lazarus LCL；40 对分样用两法各测一次，同时回答"差多远"（偏倚 + 一致性限 + 回归 CI）和"报告会不会改"（分级迁移矩阵 + 加权 kappa）；验收规则三条硬指标，任一不过就不能替换。
+- [_201_Laya_StatConsole_LCL](_201_Laya_StatConsole_LCL/) — Lazarus LCL；这个窗口没有运行按钮——工作就是你敲进去的东西。本地算数（描述、相关、回归、直方图），模型只干命令行干不了的那件事：把"温度和收率有没有关系"翻成 corr 命令。
+- [_202_Laya_CreditScorecard_LCL](_202_Laya_CreditScorecard_LCL/) — Lazarus LCL；同一张评分卡，阈值放高就少坏账、多拒好客户；放低就多放款、多吃坏账。这一个窗口把这条取舍曲线摊开给你选。
+- [_203_Laya_ColdChainWall_LCL](_203_Laya_ColdChainWall_LCL/) — Lazarus LCL；疫苗、血袋、生鲜只要离开 2–8°C 一段就会报废。这面墙把 24 个探头 96 小时的温度摊开，红格就是该打电话的地方。
+- [_204_Laya_PickRoute_LCL](_204_Laya_PickRoute_LCL/) — Lazarus LCL；同一张拣货单，按系统打印的顺序走 320 米，按货位分区走 272 米。这一屏把三条路线画在同一层楼上，谁短一眼就看出来。
+- [_205_Laya_ClinicQueue_LCL](_205_Laya_ClinicQueue_LCL/) — Lazarus LCL；“候诊太久”不是结论，是排队论的输入。这一屏把同一个门诊日放进 4 / 5 / 6 个医生的诊室，看每个号几点被叫进去。
+- [_206_Laya_SupplierRisk_LCL](_206_Laya_SupplierRisk_LCL/) — Lazarus LCL；采购额和风险分从来不在同一张表上。把 40 家供应商放到一个平面上，哪几家“花大钱还出事”一眼就点得出来。
+- [_207_Laya_MarginBridge_LCL](_207_Laya_MarginBridge_LCL/) — Lazarus LCL；月度会上一句“毛利掉了三个点”就够吵一下午。左边树把跌幅拆到明细，右边的桥从 22.4% 走到 19.2%，每一格都是一个人的责任。
+- [_208_Laya_CutNest_LCL](_208_Laya_CutNest_LCL/) — Lazarus LCL；150 cm 门幅的布卷，12 张纸样排下去，先填宽还是先填长，差的是料钱——按 28 元/m²、45 元一次铺布算。
+- [_209_Laya_RouteReplay_LCL](_209_Laya_RouteReplay_LCL/) — Lazarus LCL；26 个自提点 + 一个起点仓，调度员手上那张“看着还行”的单子，实际比最优要多跑十几公里——按 18 km/h 折成时间和油电钱。
+- [_210_Laya_FlowBottleneck_LCL](_210_Laya_FlowBottleneck_LCL/) — Lazarus LCL；18 道工序、30 多个在制点，光看“谁堆得多”会抓错人——这里把结构中心性（PageRank）和在制/等待放在一张图上，先找“所有人都得过、而且正在堵”的那道。
+- [_211_Laya_FabricInsp_LCL](_211_Laya_FabricInsp_LCL/) — Lazarus LCL；机器预标 9 处，真正该记分的只有 4 处——其余是标准内的轻微起毛、色点和正常结头。擦错一个真疵，这卷布就从二等掉到等外。
+- [_212_Laya_UTScan_LCL](_212_Laya_UTScan_LCL/) — Lazarus LCL；24 mm 钢板直探头检测。报告上只有一个“合格”，现场要判断的是——探头在哪、这道回波是缺陷还是几何反射、比 DAC 高多少。
+- [_213_Laya_PrintRegister_LCL](_213_Laya_PrintRegister_LCL/) — Lazarus LCL；四色胶印，四块版只要有一块偏 0.1 mm，字边就发虚、颜色发脏。这里把四块版画成真的四层网点，改一个偏移，网点当场错开。
+- [_214_Laya_InjMold_LCL](_214_Laya_InjMold_LCL/) — Lazarus LCL；模温与保压互相对拉——压力低短射、压力高飞边、温高缩痕、温低熔接痕。图上是真实的废品率响应面，每个点就是一“模”：看清一次调机要废多少模。
+- [_215_Laya_StoneBook_LCL](_215_Laya_StoneBook_LCL/) — Lazarus LCL；岩板/大理石对开拼花，两张镜像切开的板纹理要在中缝接上。差 2 mm 能修边，差 8 mm 只能换板——这里把错位画出来、量出来。
+- [_216_Laya_GrainSize_LCL](_216_Laya_GrainSize_LCL/) — Lazarus LCL；热处理出炉判晶粒度（GB/T 6394 截点法）。显微镜下数晶界最费眼，报告却只写一个 G——这里把照片"长"出来，划一条线就数给你看。
+- [_217_Laya_RelayCoord_LCL](_217_Laya_RelayCoord_LCL/) — Lazarus LCL；10 kV 三级保护整定校核。失配的后果不是"跳一下"，是越级——用户侧没跳、主变先跳，一条线的故障停一段母线。
+- [_218_Laya_BlendFormula_LCL](_218_Laya_BlendFormula_LCL/) — Lazarus LCL；Laya BlendFormula (LCL)
+- [_219_Laya_ColdDock_LCL](_219_Laya_ColdDock_LCL/) — Lazarus LCL；Laya ColdDock (LCL)
+- [_220_Laya_Sterilizer_LCL](_220_Laya_Sterilizer_LCL/) — Lazarus LCL；Laya Sterilizer (LCL)
+- [_221_Laya_PumpMix_LCL](_221_Laya_PumpMix_LCL/) — Lazarus LCL；Laya PumpMix (LCL)
+- [_222_Laya_RotorBalance_LCL](_222_Laya_RotorBalance_LCL/) — Lazarus LCL；Laya RotorBalance (LCL)
+- [_223_Laya_MoldSeq_LCL](_223_Laya_MoldSeq_LCL/) — Lazarus LCL；Laya MoldSeq (LCL)
+- [_224_Laya_BearingEnv_LCL](_224_Laya_BearingEnv_LCL/) — Lazarus LCL；点蚀刚出现时振动总值几乎不变，冲击重复频率被转频和噪声埋着。带通选在对的谐振带上、做包络解调，BPFO/BPFI 谱线才会在噪底上立起来。
+- [_225_Laya_Fouling_LCL](_225_Laya_Fouling_LCL/) — Lazarus LCL；Laya Fouling (LCL)
+- [_226_Laya_WebTension_LCL](_226_Laya_WebTension_LCL/) — Lazarus LCL；Laya WebTension (LCL)
+- [_227_Laya_PipeRoute_LCL](_227_Laya_PipeRoute_LCL/) — Lazarus LCL；机房/管廊里管子贵在弯头和焊口，不在长度。柱子挪 200 mm，一条冷却水管可能从 4 弯变 9 弯——先在图上把这件事看清楚。
+- [_228_Laya_PvMismatch_LCL](_228_Laya_PvMismatch_LCL/) — Lazarus LCL；一片树叶、一根横担的影子落在组串上，旁路二极管一导通，IV 就出台阶；逆变器若只爬山，会卡在低峰——发电损失比阴影面积大得多。
+- [_229_Laya_GridFault_LCL](_229_Laya_GridFault_LCL/) — Lazarus LCL；一条 10 kV 馈线接地，选线装置只说"这条线"，FTU 只知道电流过了哪几个开关，客户报修还带十几分钟时延——三段证据各自都不够，合起来才能落到段。
+- [_230_Laya_WaferDispatch_LCL](_230_Laya_WaferDispatch_LCL/) — Lazarus LCL；12 批货挤 3 台光刻机，机台节拍还差 15%；计划员每天真正在做的事就是"把哪批插到哪台前面"，这一拖的代价要马上看见。
+- [_231_Laya_LeakLocate_LCL](_231_Laya_LeakLocate_LCL/) — Lazarus LCL；DMA 夜间最小流量只能证明"这段有漏"，定不到点；两只压力表的相关时滞能把漏点收到十几米内，抢修队才有得挖。
+- [_232_Laya_CouponDesign_LCL](_232_Laya_CouponDesign_LCL/) — Lazarus LCL；运营群里每天争"20 减 5 还是 25 减 8"。面额抬转化也啃毛利，门槛抬客单也挡人，这台把两档参数放进一张热力图里，预算内的最优点直接标出来。
+- [_233_Laya_BessArb_LCL](_233_Laya_BessArb_LCL/) — Lazarus LCL；厂里装了 500 kWh 储能，值班的靠电价表拍脑袋定时段，谷电没充满、尖峰又放早了，一年白扔几万；基本电费还按最高那小时收。这台把电价、净负荷、充放电、SOC 摆在一张图上，DP 直接排 24 条指令。
+- [_234_Laya_ElevGroup_LCL](_234_Laya_ElevGroup_LCL/) — Lazarus LCL；物业答"3 部梯够不够"、开发商答"P90 候梯多久"。把早高峰客流按秒铺进 18 层，三种派梯规则各跑一小时，候梯分布和每部梯的运行轨迹摆在一张图上。
+- [_235_Laya_FreshOrder_LCL](_235_Laya_FreshOrder_LCL/) — Lazarus LCL；门店每天订叶菜，"多订烂在店里、少订 10 点断货"。这台把单期报童的教科书答案、能隔夜的两期最优、以及损耗率摆在一起，看每天差多少钱。
+- [_236_Laya_WindBid_LCL](_236_Laya_WindBid_LCL/) — Lazarus LCL；风电每天按 15 分钟申报出力。报高了少发罚 150、报低了弃风罚 300，所以该报的不是预测均值，而是偏保守的分位数——偏多少，这台用 7 天 96 点样本把 U 形曲线画出来。
+- [_237_Laya_CellPack_LCL](_237_Laya_CellPack_LCL/) — Lazarus LCL；电池包是 16 串，整包容量由最弱那串决定。来料 240 颗，极差卡太紧剩一堆甩尾料，放太松木桶塌——这台把"极差上限 → 成组数"的台阶画出来，找那个再放宽也换不来一组的拐点。
+- [_238_Laya_WaterHammer_LCL](_238_Laya_WaterHammer_LCL/) — Lazarus LCL；1.2 km 输水管末端关阀，压力波来回跑（2L/a = 2.4 s）。关得快升压 126 m 直接顶穿设计压力，关得慢才削得下来。这台用特征线法把沿管包络和阀口时程算出来，回答"到底要多慢"。
+- [_239_Laya_ColdChain_LCL](_239_Laya_ColdChain_LCL/) — Lazarus LCL；疫苗冷链 8 天、10 分钟一个点，中途冷机停过一次。平均温度才 5 ℃ 出头，MKT 却已经贴到 8 ℃ —— 这台把记录仪曲线、MKT 标尺、货架期消耗摆一起，回答"放行、待检还是拒收"。
+- [_240_Laya_VentBalance_LCL](_240_Laya_VentBalance_LCL/) — Lazarus LCL；两个采区规程要求 58 : 42 分风，自然分风总是往阻力小的那路跑。想让富余侧少吹，只能加风窗；加了阻力，总风量又掉。这台把风网、风机曲线、分风比、电功率连起来算，回答"风窗往哪边加、加多少"。
+- [_241_Laya_AgvDeadlock_LCL](_241_Laya_AgvDeadlock_LCL/) — Lazarus LCL；格口仓里 4 台 AGV 共用巷道，顶头、绕圈、几分钟锁死一片。到底是"谁资历老谁先走"好，还是"先预约下一格"好？这台用同一张地图、同一批任务各跑 600 步，把出货与等待摆在一起比。
+- [_242_Laya_ShiftHandover_LCL](_242_Laya_ShiftHandover_LCL/) — Lazarus LCL；夜班攒下 12 条待处理，交接只有几十分钟。挑错了，第二天白班才发现消防通道还堆着货。这台把"挑哪几条现场复测"算成带走动时间的背包问题：同一份清单、三种挑法，覆盖率差多少一眼看穿。
+- [_243_Laya_OrderMatch_LCL](_243_Laya_OrderMatch_LCL/) — Lazarus LCL；客户天天问"我出价一样为什么没成交"。只按价格优先，同价里大单插到小单前面；按时间优先最公平，但同一家的买卖会自己成交（合规红线）。同一批 16 笔委托，三条规则各配一遍，成交量与自成交摆在一起。
+- [_244_Laya_ColorMatch_LCL](_244_Laya_ColorMatch_LCL/) — Lazarus LCL；来一块客户样布，打样员开三方（红/黄/蓝三只染料）。"配得像"和"配得起"是两件事 —— 蓝染料显色正但湿牢度只准用 0.32，压在上限内色差就上去了。这台把色差与成本画在同一张三角图上，一眼看出该交哪一方。
+- [_245_Laya_Illuminance_LCL](_245_Laya_Illuminance_LCL/) — Lazarus LCL；新车间布灯，靠"看着差不多"装完，验收一测通道亮、工位暗，挪灯改回路都是钱。这台把 24×16 m 场地按 0.5 m 网格算成一张照度场，蓝暗红亮，白圈是 300 lx 达标线。
+- [_246_Laya_Tolstack_LCL](_246_Laya_Tolstack_LCL/) — Lazarus LCL；减速箱端盖压下去，四个零件公差一叠，按"最坏情况"算会顶死，可一万台里真顶死的可能只有几十台。加严公差每件都要涨钱 —— 这台把最坏情况和统计分布画在一起，让这笔账能吵明白。
+- [_247_Laya_SpcDrift_LCL](_247_Laya_SpcDrift_LCL/) — Lazarus LCL；质量部说"点都在控制限里，没超差"，可尺寸已经在慢慢往上爬。单点 3σ 图对 1σ 的缓漂移要四十个点才反应，等它报出来已经出去几百件。这台把同一份数据同时喂给三种监控器，看谁先抓到、代价是稳定段假报多少。
+- [_248_Laya_Rigging_LCL](_248_Laya_Rigging_LCL/) — Lazarus LCL；Laya Rigging (LCL)
+- [_249_Laya_Roster_LCL](_249_Laya_Roster_LCL/) — Lazarus LCL；Laya Roster (LCL)
+- [_250_Laya_Parking_LCL](_250_Laya_Parking_LCL/) — Lazarus LCL；Laya Parking (LCL)
+- [_251_Laya_Lift_LCL](_251_Laya_Lift_LCL/) — Lazarus LCL；Laya Lift (LCL)
+- [_252_Laya_Bus_LCL](_252_Laya_Bus_LCL/) — Lazarus LCL；Laya Bus (LCL)
+- [_253_Laya_PublicFund_LCL](_253_Laya_PublicFund_LCL/) — Lazarus LCL；Laya PublicFund (LCL)
+- [_254_Laya_Canteen_LCL](_254_Laya_Canteen_LCL/) — Lazarus LCL；Laya Canteen (LCL)
+- [_255_Laya_Parcel_LCL](_255_Laya_Parcel_LCL/) — Lazarus LCL；Laya Parcel (LCL)
+- [_256_Laya_RiceBowl_LCL](_256_Laya_RiceBowl_LCL/) — Lazarus LCL；Laya RiceBowl (LCL)
+- [_257_Laya_Scale_LCL](_257_Laya_Scale_LCL/) — Lazarus LCL；Laya Scale (LCL)
+- [_258_Laya_Shelf_LCL](_258_Laya_Shelf_LCL/) — Lazarus LCL；Laya Shelf (LCL)
+- [_259_Laya_Charger_LCL](_259_Laya_Charger_LCL/) — Lazarus LCL；Laya Charger (LCL)
+- [_260_Laya_Hiring_LCL](_260_Laya_Hiring_LCL/) — Lazarus LCL；Laya Hiring (LCL)
+- [_261_Laya_Bun_LCL](_261_Laya_Bun_LCL/) — Lazarus LCL；Laya Bun (LCL)
+- [_262_Laya_ColdStore_LCL](_262_Laya_ColdStore_LCL/) — Lazarus LCL；Laya ColdStore (LCL)
+- [_263_Laya_Parcel_LCL](_263_Laya_Parcel_LCL/) — Lazarus LCL；Laya Parcel (LCL)
+- [_264_Laya_Aging_LCL](_264_Laya_Aging_LCL/) — Lazarus LCL；Laya Aging (LCL)
+- [_265_Laya_Villa_LCL](_265_Laya_Villa_LCL/) — Lazarus LCL；Laya Villa (LCL)
+- [_266_Laya_Return_LCL](_266_Laya_Return_LCL/) — Lazarus LCL；Laya Return (LCL)
+- [_267_Laya_Sku_LCL](_267_Laya_Sku_LCL/) — Lazarus LCL；Laya Sku (LCL)
+- [_268_Laya_Machinery_LCL](_268_Laya_Machinery_LCL/) — Lazarus LCL；Laya Machinery (LCL)
+- [_269_Laya_Oven_LCL](_269_Laya_Oven_LCL/) — Lazarus LCL；Laya Oven (LCL)
+- [_270_Laya_Transfer_LCL](_270_Laya_Transfer_LCL/) — Lazarus LCL；Laya Transfer (LCL)
+- [_271_Laya_Radar_LCL](_271_Laya_Radar_LCL/) — Lazarus LCL；Laya Radar (LCL)
+- [_272_Laya_UsedCar_LCL](_272_Laya_UsedCar_LCL/) — Lazarus LCL；Laya UsedCar (LCL)
+- [_273_Laya_CashFan_LCL](_273_Laya_CashFan_LCL/) — Lazarus LCL；Laya CashFan (LCL)
+- [_274_Laya_Fulfill_LCL](_274_Laya_Fulfill_LCL/) — Lazarus LCL；Laya Fulfill (LCL)
+- [_275_Laya_SupplyNet_LCL](_275_Laya_SupplyNet_LCL/) — Lazarus LCL；Laya SupplyNet (LCL)
+- [_276_Laya_StoreSlope_LCL](_276_Laya_StoreSlope_LCL/) — Lazarus LCL；Laya StoreSlope (LCL)
+- [_277_Laya_TernaryMix_LCL](_277_Laya_TernaryMix_LCL/) — Lazarus LCL；Laya TernaryMix (LCL)
+- [_278_Laya_Fishbone_LCL](_278_Laya_Fishbone_LCL/) — Lazarus LCL；Laya Fishbone (LCL)
+- [_279_Laya_EarnedValue_LCL](_279_Laya_EarnedValue_LCL/) — Lazarus LCL；Laya EarnedValue (LCL)
+- [_280_Laya_Pareto_LCL](_280_Laya_Pareto_LCL/) — Lazarus LCL；Laya Pareto (LCL)
+- [_281_Laya_Capability_LCL](_281_Laya_Capability_LCL/) — Lazarus LCL；Laya Capability (LCL)
+- [_282_Laya_RocCurve_LCL](_282_Laya_RocCurve_LCL/) — Lazarus LCL；Laya RocCurve (LCL)
+- [_283_Laya_Bullet_LCL](_283_Laya_Bullet_LCL/) — Lazarus LCL；Laya Bullet (LCL)
+- [_284_Laya_Dumbbell_LCL](_284_Laya_Dumbbell_LCL/) — Lazarus LCL；Laya Dumbbell (LCL)
+- [_285_Laya_Cusum_LCL](_285_Laya_Cusum_LCL/) — Lazarus LCL；Laya Cusum (LCL)
+- [_286_Laya_Beeswarm_LCL](_286_Laya_Beeswarm_LCL/) — Lazarus LCL；Laya Beeswarm (LCL)
+- [_287_Laya_QQPlot_LCL](_287_Laya_QQPlot_LCL/) — Lazarus LCL；Laya QQPlot (LCL)
+- [_288_Laya_ValueStream_LCL](_288_Laya_ValueStream_LCL/) — Lazarus LCL；Laya ValueStream (LCL)
+- [_289_Laya_Sankey_LCL](_289_Laya_Sankey_LCL/) — Lazarus LCL；Laya Sankey (LCL)
+- [_290_Laya_DefectNet_LCL](_290_Laya_DefectNet_LCL/) — Lazarus LCL；Laya DefectNet (LCL)
+- [_291_Laya_ClusterMap_LCL](_291_Laya_ClusterMap_LCL/) — Lazarus LCL；Laya ClusterMap (LCL)
+- [_292_Laya_Violin_LCL](_292_Laya_Violin_LCL/) — Lazarus LCL；Laya Violin (LCL)
+- [_293_Laya_Euler_LCL](_293_Laya_Euler_LCL/) — Lazarus LCL；Laya Euler (LCL)
+- [_294_Laya_FanChart_LCL](_294_Laya_FanChart_LCL/) — Lazarus LCL；Laya FanChart (LCL)
+- [_295_Laya_ParCoord_LCL](_295_Laya_ParCoord_LCL/) — Lazarus LCL；Laya ParCoord (LCL)
+- [_296_Laya_TreeMap_LCL](_296_Laya_TreeMap_LCL/) — Lazarus LCL；Laya TreeMap (LCL)
+- [_297_Laya_AcfDiag_LCL](_297_Laya_AcfDiag_LCL/) — Lazarus LCL；Laya AcfDiag (LCL)
+- [_298_Laya_Waterfall_LCL](_298_Laya_Waterfall_LCL/) — Lazarus LCL；Laya Waterfall (LCL)
+- [_299_Laya_Calendar_LCL](_299_Laya_Calendar_LCL/) — Lazarus LCL；Laya Calendar (LCL)
+- [_300_Laya_Survival_LCL](_300_Laya_Survival_LCL/) — Lazarus LCL；Laya Survival (LCL)

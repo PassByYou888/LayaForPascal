@@ -1,0 +1,302 @@
+object LayaRosterForm: TLayaRosterForm
+  Left = 600
+  Top = 120
+  Caption = '排班 · 这周谁上夜班（LCL）'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16382457
+  Font.Charset = GB2312_CHARSET
+  Font.Color = 2829099
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.8.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 100
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 8
+      Width = 219
+      Height = 25
+      Caption = '排班 · 这周谁上夜班'
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 32
+      Width = 700
+      Height = 38
+      AutoSize = False
+      Caption = 
+        '用途：社区药店六个人，一周 21 个班位，店长每周日晚上在纸上排。排得出来，但总有人被排了不该上的夜班、有人连上六天、夜班下' +
+        '班第二天又顶早班 —— 等投诉了才发现。这里把规则交给程序，人只管"谁请假了"。'
+      Font.Color = 6513507
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 74
+      Width = 700
+      Height = 18
+      AutoSize = False
+      Caption = 
+        '操作：① 【张伟请假】看少一个人还能不能排出来（遮 UI 后台重排）→ ② 【重排】再搜一遍 → ③ 【连接服务】后【让 laya 判】这表' +
+        '能不能贴'
+      Font.Color = 7697781
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblService: TLabel
+      Left = 736
+      Top = 34
+      Width = 300
+      Height = 15
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = 8747344
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Align = alBottom
+    Height = 146
+    BevelOuter = bvNone
+    Color = 16316664
+    ParentBackground = False
+    TabOrder = 2
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1036
+      Height = 130
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      BorderStyle = bsNone
+      Color = 16316664
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 100
+    Width = 716
+    Height = 614
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    object lblStageCap: TLabel
+      Left = 10
+      Top = 3
+      Width = 260
+      Height = 15
+      Caption = '本周班表 / 每人的班数 / 手排对照'
+      Font.Color = 8747344
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 100
+    Width = 314
+    Height = 616
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 8
+      Width = 60
+      Height = 15
+      Caption = '规则冲突'
+      Font.Color = 8747344
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 26
+      Width = 60
+      Height = 38
+      Caption = '—'
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 160
+      Top = 8
+      Width = 90
+      Height = 15
+      Caption = '排不上的班位'
+      Font.Color = 8747344
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 160
+      Top = 28
+      Width = 60
+      Height = 33
+      Caption = '—'
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 74
+      Width = 60
+      Height = 15
+      Caption = '本周请假'
+      Font.Color = 8747344
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 92
+      Width = 90
+      Height = 24
+      Caption = '—'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 160
+      Top = 74
+      Width = 110
+      Height = 15
+      Caption = '手排（按人头轮）'
+      Font.Color = 8747344
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 160
+      Top = 92
+      Width = 90
+      Height = 24
+      Caption = '—'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object btnLeave: TButton
+      Left = 16
+      Top = 128
+      Width = 130
+      Height = 28
+      Caption = '张伟请假'
+      OnClick = btnLeaveClick
+      TabOrder = 0
+    end
+    object btnReplan: TButton
+      Left = 160
+      Top = 128
+      Width = 130
+      Height = 28
+      Caption = '重排一遍'
+      OnClick = btnReplanClick
+      TabOrder = 1
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 164
+      Width = 130
+      Height = 28
+      Caption = '连接服务'
+      OnClick = btnConnectClick
+      TabOrder = 2
+    end
+    object btnAdvice: TButton
+      Left = 160
+      Top = 164
+      Width = 130
+      Height = 28
+      Caption = '让 laya 判'
+      OnClick = btnAdviceClick
+      TabOrder = 3
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 204
+      Width = 280
+      Height = 92
+      AutoSize = False
+      Caption = '（还没让 laya 判）'
+      Font.Color = 3158064
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 308
+      Width = 280
+      Height = 292
+      AutoSize = False
+      Caption = 
+        '这台在算什么'#13#10'· 7 天 × 3 班 = 21 个班位，6 个人。'#13#10'· 硬规则：每人 ≤5 班；夜班 ≤2 个；夜班'#13#10 +
+        '  下班不接次日早班；一人一天不排两班；'#13#10'  刘洋、陈静不上夜班。'#13#10'· 排法：先排夜班（最稀缺），再早班、中班，'#13#10 +
+        '  谁班少排谁，同样少就随机；跑 300 次'#13#10'  随机重启，留冲突最少的那张。'#13#10'· 计分：缺人 1000、不能上夜 500、请假被'#13#10 +
+        '  排 500、一天两班 90、夜班超额 80、超班'#13#10'  60、夜后接早 40、夜班不均 5×差。'#13#10#13#10 +
+        '· 判据：有缺口 → 借人/招人；有冲突 → 调'#13#10'  班；都没有 → 直接贴出去。'
+      Font.Color = 7368816
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

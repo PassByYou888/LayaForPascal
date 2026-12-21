@@ -1,0 +1,369 @@
+object LayaIlluminanceForm: TLayaIlluminanceForm
+  Left = 300
+  Top = 60
+  ClientHeight = 860
+  ClientWidth = 1060
+  Caption = '照度 · 灯该怎么摆（LCL）'
+  Color = 16381942
+  Font.CharSet = GB2312_CHARSET
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  ExplicitWidth = 1076
+  ExplicitHeight = 899
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 100
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 8
+      Width = 240
+      Height = 26
+      Caption = '照度 · 灯该怎么摆'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 40
+      Width = 1000
+      Height = 20
+      AutoSize = False
+      Caption = '用途：新车间布灯，靠"看着差不多"装完，验收一测通道亮、工位暗，挪灯改回路都是钱。这台把 24×16 m 场地按 0.5 m 网格算成一张照度场，蓝暗红亮，白圈是 300 lx 达标线。'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Color = 5263440
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 64
+      Width = 1011
+      Height = 20
+      AutoSize = False
+      Caption = '操作：① 鼠标按住任一灯（L1…）直接拖到场地上任意位置，松手即重算 → ②【原方案】【撤两盏】【加四盏】切三档 → ③【自动布灯】让它自己重排（会遮 UI 算）→ ④【让 laya 判】'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Color = 7105644
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 714
+    Width = 1060
+    Height = 146
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1020
+      Height = 96
+      Anchors = [akLeft, akTop, akRight]
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Top = 112
+      Width = 1010
+      Height = 22
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -11
+      Font.Color = 8421504
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 100
+    Width = 716
+    Height = 614
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object lblStageCap: TLabel
+      Left = 10
+      Top = 3
+      Width = 400
+      Height = 18
+      AutoSize = False
+      Caption = '照度场（蓝暗红亮） / 灯位 / 300 lx 白色达标线圈'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Color = 8421504
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 560
+      Cursor = crHandPoint
+      OnMouseDown = BoardMouseDown
+      OnMouseMove = BoardMouseMove
+      OnMouseUp = BoardMouseUp
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 100
+    Width = 312
+    Height = 616
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 8
+      Width = 90
+      Height = 18
+      Caption = '平均照度 lx'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Color = 8421504
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 26
+      Width = 130
+      Height = 38
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 160
+      Top = 8
+      Width = 90
+      Height = 18
+      Caption = '最低照度 lx'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Color = 8421504
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 160
+      Top = 26
+      Width = 130
+      Height = 28
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 74
+      Width = 140
+      Height = 18
+      Caption = '均匀度 U0（≥0.45）'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Color = 8421504
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 92
+      Width = 130
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 160
+      Top = 74
+      Width = 90
+      Height = 18
+      Caption = '达标面积'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Color = 8421504
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 160
+      Top = 92
+      Width = 130
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnS0: TButton
+      Left = 16
+      Top = 128
+      Width = 86
+      Height = 28
+      Caption = '原方案'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnS0Click
+    end
+    object btnS1: TButton
+      Left = 110
+      Top = 128
+      Width = 86
+      Height = 28
+      Caption = '撤两盏'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnS1Click
+    end
+    object btnS2: TButton
+      Left = 204
+      Top = 128
+      Width = 86
+      Height = 28
+      Caption = '加四盏'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnS2Click
+    end
+    object btnAuto: TButton
+      Left = 16
+      Top = 164
+      Width = 86
+      Height = 28
+      Caption = '自动布灯'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = btnAutoClick
+    end
+    object btnConnect: TButton
+      Left = 110
+      Top = 164
+      Width = 86
+      Height = 28
+      Caption = '连接服务'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 4
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 204
+      Top = 164
+      Width = 86
+      Height = 28
+      Caption = '让 laya 判'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 5
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 204
+      Width = 280
+      Height = 96
+      AutoSize = False
+      Caption = '（还没让 laya 判）'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Color = 3158064
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 306
+      Width = 280
+      Height = 300
+      AutoSize = False
+      Caption = '这台在算什么' + #13#10#13#10 + '· 高天棚灯按点光源：I0 = Φ/π，E = MF·I0·h / (d²+h²)^1.5，多灯相加。' + #13#10#13#10 + '· 场地按 0.5 m 网格取 49×33 个点，每格四角取均值上色，100/200/300/400/500 lx 各画一条等值线。' + #13#10#13#10 + '· 判据：达标面积 ≥ 90% 且 U0 ≥ 0.45 才算过；平均够但均匀度差 → 挪灯；平均都不够 → 加灯。' + #13#10#13#10 + '·【自动布灯】在当前灯数能整除的 rows×cols 网格里挑"达标面积 + 均匀度"最好的排法，两种边距各试一遍；它跑在 runner 线程里。'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Color = 7368816
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

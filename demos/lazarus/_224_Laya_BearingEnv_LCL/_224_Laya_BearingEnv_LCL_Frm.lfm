@@ -1,0 +1,383 @@
+object LayaBearingForm: TLayaBearingForm
+  Left = 320
+  Top = 90
+  ClientHeight = 860
+  ClientWidth = 1060
+  Caption = '轴承早期点蚀 · 包络谱诊断（LCL）'
+  Color = 16182841
+  Font.CharSet = GB2312_CHARSET
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  ExplicitWidth = 1076
+  ExplicitHeight = 899
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15922166
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 420
+      Height = 30
+      Caption = '轴承早期点蚀 · 包络谱诊断'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 40
+      Width = 1020
+      Height = 20
+      AutoSize = False
+      Caption = '用途：点蚀刚出现时振动总值几乎不变，冲击重复频率被转频和噪声埋着。带通选在对的谐振带上、做包络解调，BPFO/BPFI 谱线才会在噪底上立起来。'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 62
+      Width = 1020
+      Height = 20
+      AutoSize = False
+      Caption = '操作路径：① 拖频谱上两条蓝线选谐振带（或点【自动选带】）→ ② 看包络谱里 BPFO/BPFI 竖线上有没有峰 → ③ 拖红色阈值线 → ④ 切【正常/内圈/外圈】对照 → ⑤ 让 laya 判'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 710
+    Width = 1060
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object lblService: TLabel
+      Left = 12
+      Top = 116
+      Width = 1020
+      Height = 22
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1030
+      Height = 100
+      Anchors = [akLeft, akTop, akRight]
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 96
+    Width = 680
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object lblStageCap: TLabel
+      Left = 12
+      Top = 2
+      Width = 650
+      Height = 18
+      AutoSize = False
+      Caption = '原始谱与包络谱'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 540
+      Cursor = crHandPoint
+      OnMouseDown = ChartMouseDown
+      OnMouseMove = ChartMouseMove
+      OnMouseUp = ChartMouseUp
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 96
+    Width = 310
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 12
+      Width = 120
+      Height = 18
+      Caption = '包络谱峰 / 底噪'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 30
+      Width = 120
+      Height = 28
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 16
+      Top = 62
+      Width = 100
+      Height = 18
+      Caption = '峰所在频率'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 16
+      Top = 80
+      Width = 120
+      Height = 28
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 112
+      Width = 240
+      Height = 18
+      Caption = '特征频率（6208 / 1480 rpm）'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 130
+      Width = 280
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 16
+      Top = 162
+      Width = 100
+      Height = 18
+      Caption = '当前带通'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 16
+      Top = 180
+      Width = 200
+      Height = 24
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblCap5: TLabel
+      Left = 16
+      Top = 216
+      Width = 100
+      Height = 18
+      Caption = '本机定论'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblV5: TLabel
+      Left = 16
+      Top = 234
+      Width = 282
+      Height = 52
+      AutoSize = False
+      Caption = '—'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      WordWrap = True
+    end
+    object btnNormal: TButton
+      Left = 16
+      Top = 294
+      Width = 86
+      Height = 28
+      Caption = '正常'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnNormalClick
+    end
+    object btnInner: TButton
+      Left = 108
+      Top = 294
+      Width = 86
+      Height = 28
+      Caption = '内圈点蚀'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnInnerClick
+    end
+    object btnOuter: TButton
+      Left = 200
+      Top = 294
+      Width = 86
+      Height = 28
+      Caption = '外圈点蚀'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnOuterClick
+    end
+    object btnAutoBand: TButton
+      Left = 16
+      Top = 330
+      Width = 130
+      Height = 28
+      Caption = '自动选带'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = btnAutoBandClick
+    end
+    object btnConnect: TButton
+      Left = 154
+      Top = 330
+      Width = 132
+      Height = 28
+      Caption = '连接服务'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 4
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Top = 366
+      Width = 270
+      Height = 28
+      Caption = '让 laya 判轴承状态'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 5
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 402
+      Width = 282
+      Height = 76
+      AutoSize = False
+      Caption = '（laya 只给候选，判哪条谱线看包络峰落点）'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 492
+      Width = 282
+      Height = 110
+      AutoSize = False
+      Caption = '口径：6208（节圆 40 / 滚珠 7.94 / 9 颗 / 接触角 0）、1480 rpm。BPFO = 4.5·fr·(1−d/D)、BPFI = 4.5·fr·(1+d/D)、BSF、FTF 按标准式。包络链：带通 → 取绝对值 → 移动平均低通 → FFT。判据：包络谱峰高于底噪阈值，且落在哪条特征频率 ±3% 内，就判哪一侧；低于阈值一律按正常放行。'
+      Font.CharSet = GB2312_CHARSET
+      Font.Height = -11
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

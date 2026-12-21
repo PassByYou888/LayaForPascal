@@ -1,0 +1,482 @@
+object LayaMarginForm: TLayaMarginForm
+  Left = 100
+  Height = 880
+  Top = 30
+  Width = 1240
+  Caption = '毛利率桥 · 归因树（LCL）'
+  ClientHeight = 880
+  ClientWidth = 1240
+  Constraints.MinHeight = 880
+  Constraints.MinWidth = 1100
+  Color = $00F7F7F7
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 96
+    Top = 0
+    Width = 1240
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 96
+    ClientWidth = 1240
+    Color = $00F2F4F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 6
+      Width = 700
+      Caption = '毛利率桥 · 谁把三个点拿走了'
+      Font.Color = $00303030
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 42
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：月度会上一句“毛利掉了三个点”就够吵一下午。左边树把跌幅拆到明细，右边的桥从 22.4% 走到 19.2%，每一格都是一个人的责任。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 66
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 点左边任一节点 → 桥图只亮这一支、右边出金额与排名 → ② 点【让 laya 判主因】，看模型点谁、本机按点数点谁'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 854
+    Width = 1240
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 150
+    Top = 704
+    Width = 1240
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 150
+    ClientWidth = 1240
+    TabOrder = 1
+    object lblLogCaption: TLabel
+      Left = 12
+      Height = 18
+      Top = 2
+      Width = 90
+      Caption = '运行日志'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoLog: TMemo
+      Left = 12
+      Height = 96
+      Top = 20
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 22
+      Top = 122
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 608
+    Top = 96
+    Width = 336
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 608
+    ClientWidth = 336
+    Color = $00F7F7F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblTreeCap: TLabel
+      Left = 12
+      Height = 22
+      Top = 8
+      Width = 316
+      Caption = '归因树（跌幅 -3.20 pt）'
+      Font.Color = $00303030
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object tvSplit: TTreeView
+      Left = 8
+      Height = 560
+      Top = 32
+      Width = 320
+      Anchors = [akLeft, akTop, akBottom]
+      BorderStyle = bsSingle
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      HideSelection = False
+      Indent = 19
+      ParentFont = False
+      ReadOnly = True
+      RowSelect = True
+      TabOrder = 0
+      OnChange = TreeChanged
+    end
+  end
+  object pnlRight: TPanel
+    Left = 910
+    Height = 608
+    Top = 96
+    Width = 330
+    Align = alRight
+    BevelOuter = bvNone
+    ClientHeight = 608
+    ClientWidth = 330
+    Color = $00F7F7F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 3
+    object lblKpiCap1: TLabel
+      Left = 16
+      Height = 22
+      Top = 8
+      Width = 140
+      Caption = '本期毛利率'
+      Font.Color = $00807070
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblKpi1: TLabel
+      Left = 16
+      Height = 40
+      Top = 26
+      Width = 140
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00303030
+      Font.Height = -31
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblKpiCap2: TLabel
+      Left = 168
+      Height = 22
+      Top = 8
+      Width = 140
+      Caption = '同比变动'
+      Font.Color = $00807070
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblKpi2: TLabel
+      Left = 168
+      Height = 40
+      Top = 26
+      Width = 150
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $002020D0
+      Font.Height = -31
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblKpiCap3: TLabel
+      Left = 16
+      Height = 22
+      Top = 66
+      Width = 300
+      Caption = '最大拖累'
+      Font.Color = $00807070
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblKpi3: TLabel
+      Left = 16
+      Height = 30
+      Top = 84
+      Width = 300
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $003070E8
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblNodeCap: TLabel
+      Left = 16
+      Height = 22
+      Top = 118
+      Width = 300
+      Caption = '当前选中'
+      Font.Color = $00807070
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblNode: TLabel
+      Left = 16
+      Height = 26
+      Top = 136
+      Width = 300
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '--'
+      Font.Color = $00303030
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblDeltaCap: TLabel
+      Left = 16
+      Height = 22
+      Top = 166
+      Width = 140
+      Caption = '对毛利率影响'
+      Font.Color = $00807070
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblDelta: TLabel
+      Left = 168
+      Height = 26
+      Top = 162
+      Width = 150
+      Caption = '--'
+      Font.Color = $00303030
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblShareCap: TLabel
+      Left = 16
+      Height = 22
+      Top = 196
+      Width = 140
+      Caption = '占总变动'
+      Font.Color = $00807070
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblShare: TLabel
+      Left = 168
+      Height = 26
+      Top = 192
+      Width = 150
+      Caption = '--'
+      Font.Color = $00303030
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblRankCap: TLabel
+      Left = 16
+      Height = 22
+      Top = 222
+      Width = 300
+      Caption = '在同类里的排名'
+      Font.Color = $00807070
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblRank: TLabel
+      Left = 16
+      Height = 38
+      Top = 240
+      Width = 300
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '--'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblRuleCap: TLabel
+      Left = 16
+      Height = 22
+      Top = 268
+      Width = 300
+      Caption = '本机口径（按点数，不按嗓门）'
+      Font.Color = $00807070
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Height = 68
+      Top = 288
+      Width = 300
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '--'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object btnConnect: TButton
+      Left = 16
+      Height = 34
+      Top = 364
+      Width = 136
+      Caption = '连接服务'
+      TabOrder = 0
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 160
+      Height = 34
+      Top = 364
+      Width = 160
+      Caption = '让 laya 判主因'
+      TabOrder = 1
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Height = 200
+      Top = 406
+      Width = 304
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      AutoSize = False
+      Caption = '（点【让 laya 判主因】：模型从五支里点一支，本机按点数定论）'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object pnlMid: TPanel
+    Left = 336
+    Height = 608
+    Top = 96
+    Width = 574
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 608
+    ClientWidth = 574
+    Color = $00F7F7F7
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 4
+    object lblBridgeCap: TLabel
+      Left = 10
+      Height = 22
+      Top = 8
+      Width = 540
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '毛利桥（单位：百分点）'
+      Font.Color = $00303030
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object imgBridge: TImage
+      Left = 8
+      Height = 420
+      Top = 32
+      Width = 552
+      Anchors = [akLeft, akTop, akRight]
+    end
+    object lblFoot: TLabel
+      Left = 10
+      Height = 90
+      Top = 460
+      Width = 548
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '读法：左端 22.4% 是上期毛利率，右端 19.2% 是本期；中间五根是五个方向。绿=加分（提价、配件捆绑），蓝=减分。点节点只亮一支，其余变灰。'
+      Font.Color = $00807070
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+end

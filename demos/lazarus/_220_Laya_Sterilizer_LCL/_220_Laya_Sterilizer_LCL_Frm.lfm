@@ -1,0 +1,300 @@
+object LayaSterilizerForm: TLayaSterilizerForm
+  Left = 260
+  Top = 140
+  Caption = 'Sterile supply - how many packs fit in one cycle (LCL)'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16183289
+  Constraints.MinHeight = 780
+  Constraints.MinWidth = 1040
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15856374
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 615
+      Height = 39
+      Caption = 'Sterile supply - how many packs fit in one cycle'
+      Font.Height = -25
+      Font.Style = [fsBold]
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 40
+      Width = 1020
+      Height = 20
+      AutoSize = False
+      Caption = 
+        'Purpose: a 600 x 420 mm chamber, nine packs of different sizes and' +
+        ' departments, three of them needed for this afternoon. What does no' +
+        't fit means a second cycle and an hour of delay for the whole batch' +
+        '.'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 62
+      Width = 1020
+      Height = 20
+      AutoSize = False
+      Caption = 
+        'Path: (1) drag a pack from the cart into the chamber (it can be re' +
+        '-dragged, 5 mm steps) -> (2) dropping past the rim or on top of ano' +
+        'ther pack sends it back with a reason -> (3) press [Auto load] for ' +
+        'the urgent-first shelf packing -> (4) check the urgent count, then ' +
+        'ask laya'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 710
+    Width = 1060
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1030
+      Height = 100
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Top = 116
+      Width = 1020
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'service: not connected'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 96
+    Width = 680
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object lblStageCap: TLabel
+      Left = 12
+      Top = 2
+      Width = 650
+      Height = 18
+      AutoSize = False
+      Caption = 'Chamber top view (600 x 420 mm) - drag packs in; overlap or overrun is refused'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object imgPot: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 470
+      Cursor = crHandPoint
+      OnMouseDown = PotMouseDown
+      OnMouseMove = PotMouseMove
+      OnMouseUp = PotMouseUp
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 96
+    Width = 310
+    Height = 618
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 12
+      Width = 160
+      Height = 18
+      Caption = 'packs in chamber'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 30
+      Width = 240
+      Height = 24
+      Caption = '--'
+      Font.Height = -19
+      Font.Style = [fsBold]
+    end
+    object lblCap2: TLabel
+      Left = 16
+      Top = 62
+      Width = 160
+      Height = 18
+      Caption = 'area fill'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV2: TLabel
+      Left = 16
+      Top = 80
+      Width = 240
+      Height = 24
+      Caption = '--'
+      Font.Height = -19
+      Font.Style = [fsBold]
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 112
+      Width = 200
+      Height = 18
+      Caption = 'urgent packs inside'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 130
+      Width = 240
+      Height = 20
+      Caption = '--'
+      Font.Height = -16
+    end
+    object lblCap4: TLabel
+      Left = 16
+      Top = 162
+      Width = 200
+      Height = 18
+      Caption = 'left on the cart'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV4: TLabel
+      Left = 16
+      Top = 180
+      Width = 240
+      Height = 20
+      Caption = '--'
+      Font.Height = -16
+    end
+    object lblCap5: TLabel
+      Left = 16
+      Top = 216
+      Width = 160
+      Height = 18
+      Caption = 'local verdict'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV5: TLabel
+      Left = 16
+      Top = 234
+      Width = 282
+      Height = 48
+      AutoSize = False
+      Caption = '--'
+      Font.Color = 10543152
+      Font.Height = -15
+      Font.Style = [fsBold]
+      WordWrap = True
+    end
+    object btnAuto: TButton
+      Left = 16
+      Top = 292
+      Width = 130
+      Height = 30
+      Caption = 'auto load'
+      Font.Height = -12
+      TabOrder = 0
+      OnClick = btnAutoClick
+    end
+    object btnClear: TButton
+      Left = 154
+      Top = 292
+      Width = 130
+      Height = 30
+      Caption = 'clear chamber'
+      Font.Height = -12
+      TabOrder = 1
+      OnClick = btnClearClick
+    end
+    object btnConnect: TButton
+      Left = 16
+      Top = 328
+      Width = 268
+      Height = 30
+      Caption = 'connect service'
+      Font.Height = -12
+      TabOrder = 2
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Top = 364
+      Width = 268
+      Height = 30
+      Caption = 'ask laya: load or split?'
+      Font.Height = -12
+      TabOrder = 3
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 402
+      Width = 282
+      Height = 76
+      AutoSize = False
+      Caption = '(laya only proposes a candidate; the load decision comes from fill and urgent packs)'
+      Font.Color = 8421504
+      Font.Height = -12
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 486
+      Width = 282
+      Height = 110
+      AutoSize = False
+      Caption = 
+        'Rule: chamber 600 x 420 mm; packs must not overlap and must not cro' +
+        'ss the rim; the auto loader keeps a 10 mm steam gap between packs. F' +
+        'ill = pack area / chamber area. Three urgent packs (bone-marrow / d' +
+        'ental tray / suture) must all be in the same cycle. Verdict: urgent ' +
+        'missing, or fill under 45 %, means split into two cycles.'
+      Font.Color = 8421504
+      Font.Height = -11
+      WordWrap = True
+    end
+  end
+end

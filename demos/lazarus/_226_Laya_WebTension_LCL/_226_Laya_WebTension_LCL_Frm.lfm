@@ -1,0 +1,322 @@
+object LayaWebForm: TLayaWebForm
+  Left = 280
+  Top = 120
+  Caption = 'Web tension and register control (LCL)'
+  ClientHeight = 860
+  ClientWidth = 1060
+  Color = 16183289
+  Constraints.MinHeight = 780
+  Constraints.MinWidth = 1040
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15856374
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 6
+      Width = 753
+      Height = 39
+      Caption = 'Tension loop and register - drag the gains, watch the loop'
+      Font.Height = -25
+      Font.Style = [fsBold]
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Top = 40
+      Width = 1020
+      Height = 20
+      AutoSize = False
+      Caption = 
+        'Purpose: the unwind roll shrinks from 800 mm to 150 mm, inertia cha' +
+        'nges four-fold, so one PI setting is right at full roll and rings wh' +
+        'en it is empty; every tension wobble drags the register with it. Her' +
+        'e the loop and the register are simulated together.'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblPath: TLabel
+      Left = 16
+      Top = 62
+      Width = 1020
+      Height = 20
+      AutoSize = False
+      Caption = 
+        'Path: (1) drag the cross pad at the lower right to change Kp/Ki -> (' +
+        '2) check that the tension response enters the +-2% band and the regi' +
+        'ster stays inside +-0.15 mm -> (3) try the three disturbances -> (4) ' +
+        'press [Auto tune] to compare -> (5) ask laya to judge the gains'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 710
+    Width = 1060
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object mmoLog: TMemo
+      Left = 12
+      Top = 8
+      Width = 1030
+      Height = 100
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Top = 116
+      Width = 1020
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'service: not connected'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Top = 96
+    Width = 680
+    Height = 614
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object lblStageCap: TLabel
+      Left = 12
+      Top = 2
+      Width = 650
+      Height = 18
+      AutoSize = False
+      Caption = 'tension / register simulation'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object imgBoard: TImage
+      Left = 10
+      Top = 20
+      Width = 640
+      Height = 540
+      Cursor = crCross
+      OnMouseDown = ChartMouseDown
+      OnMouseMove = ChartMouseMove
+      OnMouseUp = ChartMouseUp
+    end
+  end
+  object pnlRight: TPanel
+    Left = 738
+    Top = 96
+    Width = 310
+    Height = 614
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblCap1: TLabel
+      Left = 16
+      Top = 8
+      Width = 200
+      Height = 18
+      Caption = 'overshoot (limit 18 %)'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV1: TLabel
+      Left = 16
+      Top = 26
+      Width = 200
+      Height = 24
+      Caption = '--'
+      Font.Height = -19
+      Font.Style = [fsBold]
+    end
+    object lblCap2: TLabel
+      Left = 16
+      Top = 56
+      Width = 200
+      Height = 18
+      Caption = 'settling time (+-2 %)'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV2: TLabel
+      Left = 16
+      Top = 74
+      Width = 200
+      Height = 24
+      Caption = '--'
+      Font.Height = -19
+      Font.Style = [fsBold]
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Top = 104
+      Width = 200
+      Height = 18
+      Caption = 'steady state error'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV3: TLabel
+      Left = 16
+      Top = 122
+      Width = 200
+      Height = 20
+      Caption = '--'
+      Font.Height = -16
+    end
+    object lblCap4: TLabel
+      Left = 16
+      Top = 152
+      Width = 240
+      Height = 18
+      Caption = 'register peak (tolerance 0.15 mm)'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV4: TLabel
+      Left = 16
+      Top = 170
+      Width = 200
+      Height = 20
+      Caption = '--'
+      Font.Height = -16
+      Font.Style = [fsBold]
+    end
+    object lblCap5: TLabel
+      Left = 16
+      Top = 202
+      Width = 160
+      Height = 18
+      Caption = 'local verdict'
+      Font.Color = 8421504
+      Font.Height = -12
+    end
+    object lblV5: TLabel
+      Left = 16
+      Top = 220
+      Width = 282
+      Height = 58
+      AutoSize = False
+      Caption = '--'
+      Font.Color = 10543152
+      Font.Height = -15
+      Font.Style = [fsBold]
+      WordWrap = True
+    end
+    object btnStep: TButton
+      Left = 16
+      Top = 282
+      Width = 88
+      Height = 30
+      Caption = 'splice step'
+      Font.Height = -12
+      TabOrder = 0
+      OnClick = btnDistStep
+    end
+    object btnRamp: TButton
+      Left = 108
+      Top = 282
+      Width = 88
+      Height = 30
+      Caption = 'roll taper'
+      Font.Height = -12
+      TabOrder = 1
+      OnClick = btnDistRamp
+    end
+    object btnSine: TButton
+      Left = 200
+      Top = 282
+      Width = 88
+      Height = 30
+      Caption = 'eccentric roll'
+      Font.Height = -12
+      TabOrder = 2
+      OnClick = btnDistSine
+    end
+    object btnAuto: TButton
+      Left = 16
+      Top = 316
+      Width = 132
+      Height = 28
+      Caption = 'auto tune'
+      Font.Height = -12
+      TabOrder = 3
+      OnClick = btnAutoClick
+    end
+    object btnConnect: TButton
+      Left = 154
+      Top = 316
+      Width = 132
+      Height = 28
+      Caption = 'connect service'
+      Font.Height = -12
+      TabOrder = 4
+      OnClick = btnConnectClick
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Top = 350
+      Width = 270
+      Height = 28
+      Caption = 'ask laya: are these gains usable?'
+      Font.Height = -12
+      TabOrder = 5
+      OnClick = btnAdviceClick
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Top = 384
+      Width = 282
+      Height = 70
+      AutoSize = False
+      Caption = '(laya proposes a candidate only; overshoot and settling come from the model)'
+      Font.Color = 8421504
+      Font.Height = -12
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 462
+      Width = 282
+      Height = 140
+      AutoSize = False
+      Caption = 
+        'Rule: setpoint 220 N, actuator 0..1 drives 400u N, inertia 90 ms, d' +
+        'ead time 30 ms; PI u = u0 + Kp*e/220 + I with the integral clamped t' +
+        'o +-0.6. Register = 0.085 mm per newton of tension error through a 6' +
+        '0 ms lag. Limits: overshoot <= 18 %, settling (+-2 %) <= 0.85 s, st' +
+        'eady state error <= 3 N, register peak <= 0.15 mm. Auto tune is a gr' +
+        'id search on IAE plus overshoot and register penalties (Kp 0.5-9 ste' +
+        'p 0.4, Ki 5-150 step 6).'
+      Font.Color = 8421504
+      Font.Height = -11
+      WordWrap = True
+    end
+  end
+end

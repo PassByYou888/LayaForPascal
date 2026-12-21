@@ -1,0 +1,286 @@
+object LayaCalibForm: TLayaCalibForm
+  Left = 120
+  Height = 920
+  Top = 60
+  Width = 1200
+  Caption = '置信度校准 · laya 概率的可靠性检验（LCL）'
+  ClientHeight = 920
+  ClientWidth = 1200
+  Constraints.MinHeight = 920
+  Constraints.MinWidth = 1100
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 132
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 132
+    ClientWidth = 1200
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 8
+      Width = 448
+      Caption = '置信度校准  (laya 概率的可靠性检验)'
+      Font.Color = clWindowText
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 40
+      Top = 46
+      Width = 1168
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '用途：把 laya 给出的愤怒概率与真实命中率逐档对比 —— 它说 80% 的时候，是否真的 80% 准；给出 ECE / Brier / LogLoss。'
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 40
+      Top = 88
+      Width = 1168
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 先启动 laya 服务  →  ② 点【连接服务】  →  ③ 点【运行校准】  →  ④ 看右侧两张图与左下分箱表'
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 24
+    Top = 896
+    Width = 1200
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+    SimpleText = '就绪'
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 210
+    Top = 686
+    Width = 1200
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 210
+    ClientWidth = 1200
+    TabOrder = 1
+    object lblBinsCaption: TLabel
+      Left = 8
+      Height = 21
+      Top = 4
+      Width = 400
+      Caption = '分箱表：置信度 → 实际命中（可直接复制）'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblLogCaption: TLabel
+      Left = 792
+      Height = 21
+      Top = 4
+      Width = 90
+      Caption = '运行日志'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object mmoBins: TMemo
+      Left = 8
+      Height = 172
+      Top = 30
+      Width = 770
+      Anchors = [akTop, akLeft, akBottom]
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object mmoLog: TMemo
+      Left = 792
+      Height = 172
+      Top = 30
+      Width = 400
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 554
+    Top = 132
+    Width = 380
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 554
+    ClientWidth = 380
+    TabOrder = 2
+    object lblDataCaption: TLabel
+      Left = 12
+      Height = 40
+      Top = 8
+      Width = 356
+      AutoSize = False
+      Caption = '评测集 _data.csv（标签|原文）  1=愤怒 0=平静'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 64
+      Top = 344
+      Width = 356
+      AutoSize = False
+      Caption = '服务：尚未检查'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoData: TMemo
+      Left = 12
+      Height = 284
+      Top = 52
+      Width = 356
+      Anchors = [akTop, akLeft, akRight]
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object btnConnect: TButton
+      Left = 12
+      Height = 40
+      Top = 416
+      Width = 356
+      Caption = '连接服务'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnConnectClick
+    end
+    object btnRun: TButton
+      Left = 12
+      Height = 48
+      Top = 464
+      Width = 356
+      Caption = '运行校准（整批评测集）'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnRunClick
+    end
+  end
+  object pnlRight: TPanel
+    Left = 380
+    Height = 554
+    Top = 132
+    Width = 820
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 554
+    ClientWidth = 820
+    TabOrder = 3
+    object lblRelCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 8
+      Width = 600
+      Caption = '可靠性图：横轴 = 模型置信度，纵轴 = 实际命中率（对角线 = 完美校准）'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object imgReliability: TImage
+      Left = 12
+      Height = 270
+      Top = 32
+      Width = 790
+      Anchors = [akTop, akLeft, akRight]
+      OnResize = ChartResize
+    end
+    object lblRelNote: TLabel
+      Left = 12
+      Height = 44
+      Top = 310
+      Width = 790
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = '尚未运行：连接服务后点【运行校准】。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblHistCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 362
+      Width = 600
+      Caption = '置信度分布：样本在各置信档中的占比（置信度 = max(p, 1-p)）'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object imgHistogram: TImage
+      Left = 12
+      Height = 130
+      Top = 383
+      Width = 790
+      Anchors = [akTop, akLeft, akRight]
+      OnResize = ChartResize
+    end
+    object lblHistNote: TLabel
+      Left = 12
+      Height = 26
+      Top = 517
+      Width = 790
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

@@ -1,0 +1,390 @@
+object LayaStoneForm: TLayaStoneForm
+  Left = 130
+  Height = 880
+  Top = 30
+  Width = 1240
+  Caption = '岩板对花 · 缝对不上差几毫米（LCL）'
+  ClientHeight = 880
+  ClientWidth = 1240
+  Color = $00F6F7F9
+  Constraints.MinHeight = 880
+  Constraints.MinWidth = 1100
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  KeyPreview = True
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnResize = FormResize
+  Position = poScreenCenter
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 92
+    Top = 0
+    Width = 1240
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 92
+    ClientWidth = 1240
+    Color = $00F1F3F6
+    ParentBackground = False
+    ParentColor = False
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 6
+      Width = 420
+      Caption = '岩板对花 · 缝对不上差几毫米'
+      Font.Color = $002B2B2B
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 40
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：岩板/大理石对开拼花，两张镜像切开的板纹理要在中缝接上。差 2 mm 能修边，差 8 mm 只能换板——这里把错位画出来、量出来。'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 62
+      Width = 1212
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 按住右半边板拖动 = 挪板（方向键 1 px、Shift+方向 5 px、空格归零）→ ② 看缝上放大镜与下方错位曲线 → ③ 点【自动对花】让它自己找最贴合的位置 → ④'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 168
+    Top = 712
+    Width = 1240
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 168
+    ClientWidth = 1240
+    TabOrder = 0
+    object mmoLog: TMemo
+      Left = 12
+      Height = 118
+      Top = 8
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 22
+      Top = 134
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Height = 600
+    Top = 100
+    Width = 900
+    BevelOuter = bvNone
+    ClientHeight = 600
+    ClientWidth = 900
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblStageCap: TLabel
+      Left = 12
+      Height = 18
+      Top = 8
+      Width = 760
+      AutoSize = False
+      Caption = '拼花预览（1 px = 2 mm）· 左板固定，右板可拖；虚线 = 中缝，圆圈 = 6× 放大镜'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object imgSlab: TImage
+      Left = 10
+      Height = 460
+      Top = 30
+      Width = 760
+      Cursor = crSizeAll
+      OnMouseDown = StageMouseDown
+      OnMouseMove = StageMouseMove
+      OnMouseUp = StageMouseUp
+      Proportional = False
+      Stretch = False
+    end
+    object lblCurveCap: TLabel
+      Left = 12
+      Height = 16
+      Top = 498
+      Width = 760
+      AutoSize = False
+      Caption = '接缝逐行色差（橙线 = 左右板在中缝处的灰度差；越低越接得上，峰值处就是纹理断开的地方）'
+      Font.Color = $00808080
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object imgCurve: TImage
+      Left = 10
+      Height = 84
+      Top = 516
+      Width = 760
+      Proportional = False
+      Stretch = False
+    end
+  end
+  object pnlRight: TPanel
+    Left = 918
+    Height = 600
+    Top = 100
+    Width = 310
+    Anchors = [akTop, akRight]
+    BevelOuter = bvNone
+    ClientHeight = 600
+    ClientWidth = 310
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblCap1: TLabel
+      Left = 16
+      Height = 18
+      Top = 12
+      Width = 72
+      Caption = '接缝错位'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Height = 24
+      Top = 30
+      Width = 228
+      Caption = 'dx +18 mm / dy -12 mm'
+      Font.Color = $002B2B2B
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 16
+      Height = 18
+      Top = 66
+      Width = 156
+      Caption = '竖向错位（纹理滞后）'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 16
+      Height = 22
+      Top = 84
+      Width = 140
+      Caption = '0 px（0 mm）'
+      Font.Color = $002B2B2B
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Height = 18
+      Top = 118
+      Width = 132
+      Caption = '接缝色差（灰度）'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Height = 22
+      Top = 136
+      Width = 140
+      Caption = '0.0 / 255'
+      Font.Color = $002B2B2B
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 16
+      Height = 18
+      Top = 170
+      Width = 56
+      Caption = '吻合度'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 16
+      Height = 26
+      Top = 188
+      Width = 90
+      Caption = '0%'
+      Font.Color = $00A06030
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap5: TLabel
+      Left = 16
+      Height = 18
+      Top = 222
+      Width = 73
+      Caption = '本机定论'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblV5: TLabel
+      Left = 16
+      Height = 24
+      Top = 240
+      Width = 280
+      AutoSize = False
+      Caption = '（待测）'
+      Font.Color = $00A06030
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnAuto: TButton
+      Left = 16
+      Height = 30
+      Top = 274
+      Width = 130
+      Caption = '自动对花'
+      Font.Height = -15
+      ParentFont = False
+      OnClick = btnAutoClick
+      TabOrder = 0
+    end
+    object btnZero: TButton
+      Left = 154
+      Height = 30
+      Top = 274
+      Width = 130
+      Caption = '归零'
+      Font.Height = -15
+      ParentFont = False
+      OnClick = btnZeroClick
+      TabOrder = 1
+    end
+    object btnNew: TButton
+      Left = 16
+      Height = 30
+      Top = 310
+      Width = 130
+      Caption = '换一块板'
+      Font.Height = -15
+      ParentFont = False
+      OnClick = btnNewSlabClick
+      TabOrder = 2
+    end
+    object btnMirror: TButton
+      Left = 154
+      Height = 30
+      Top = 310
+      Width = 130
+      Caption = '切顺花'
+      Font.Height = -15
+      ParentFont = False
+      OnClick = btnMirrorClick
+      TabOrder = 3
+    end
+    object btnConnect: TButton
+      Left = 16
+      Height = 30
+      Top = 346
+      Width = 130
+      Caption = '连接服务'
+      Font.Height = -15
+      ParentFont = False
+      OnClick = btnConnectClick
+      TabOrder = 4
+    end
+    object btnAdvice: TButton
+      Left = 154
+      Height = 30
+      Top = 346
+      Width = 139
+      Caption = '让 laya 判能不能拼'
+      Font.Height = -15
+      ParentFont = False
+      OnClick = btnAdviceClick
+      TabOrder = 5
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Height = 62
+      Top = 386
+      Width = 282
+      AutoSize = False
+      Caption = '（laya 只给候选，"拼不拼"按缝上的毫米数定）'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Height = 108
+      Top = 452
+      Width = 282
+      AutoSize = False
+      Caption = 
+        '口径：吻合度 = 100 × (1 − 接缝平均灰度差/50)，再按对位误差扣分。' +
+        '≥85 直接拼；70–84 修边 1–2 mm 后复对；<70 换板或改排版。' +
+        '放大镜里看的是中缝两侧各 12 px（24 mm）的真实纹理，不是示意图。'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

@@ -1,0 +1,389 @@
+object LayaGrainForm: TLayaGrainForm
+  Left = 130
+  Height = 830
+  Top = 30
+  Width = 1180
+  Caption = '金相晶粒度 · 这块料是几级（LCL）'
+  ClientHeight = 830
+  ClientWidth = 1180
+  Color = $00F6F7F9
+  Constraints.MinHeight = 830
+  Constraints.MinWidth = 1100
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  KeyPreview = True
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  Position = poScreenCenter
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 92
+    Top = 0
+    Width = 1180
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 92
+    ClientWidth = 1180
+    Color = $00F1F3F6
+    ParentBackground = False
+    ParentColor = False
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 6
+      Width = 380
+      Caption = '金相晶粒度 · 这块料是几级'
+      Font.Color = $002B2B2B
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 40
+      Width = 1140
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：热处理出炉判晶粒度（GB/T 6394 截点法）。显微镜下数晶界最费眼，报告却只写一个 G——这里把照片"长"出来，划一条线就数给你看。'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 62
+      Width = 1140
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 在照片上按住鼠标划一条测线（划到哪数到哪）→ ② 看下方 G 标尺上箭头落在哪 → ③ 点【自动测三条】按标准取 2 横 1 斜 → ④ 点【让 laya 判合不合格】'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 150
+    Top = 680
+    Width = 1180
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 150
+    ClientWidth = 1180
+    TabOrder = 0
+    object mmoLog: TMemo
+      Left = 12
+      Height = 100
+      Top = 8
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 22
+      Top = 116
+      Width = 1140
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlStage: TPanel
+    Left = 10
+    Height = 578
+    Top = 100
+    Width = 660
+    BevelOuter = bvNone
+    ClientHeight = 578
+    ClientWidth = 660
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblStageCap: TLabel
+      Left = 12
+      Height = 18
+      Top = 6
+      Width = 630
+      AutoSize = False
+      Caption = '金相照片（200×，1 px = 0.4 µm）· 红线 = 本次测线，橙线 = 已记的测线，绿刺 = 穿过的晶界'
+      Font.Color = $00808080
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object imgStage: TImage
+      Left = 10
+      Height = 460
+      Top = 28
+      Width = 620
+      Cursor = crCross
+      OnMouseDown = StageMouseDown
+      OnMouseMove = StageMouseMove
+      OnMouseUp = StageMouseUp
+      Proportional = False
+      Stretch = False
+    end
+    object lblBarCap: TLabel
+      Left = 12
+      Height = 16
+      Top = 494
+      Width = 630
+      AutoSize = False
+      Caption = 'GB/T 6394 晶粒度标尺（箭头 = 本视场测得的 G；竖线 = 图纸要求的 6 级）'
+      Font.Color = $00808080
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object imgBar: TImage
+      Left = 10
+      Height = 62
+      Top = 512
+      Width = 620
+      Proportional = False
+      Stretch = False
+    end
+  end
+  object pnlRight: TPanel
+    Left = 858
+    Height = 578
+    Top = 100
+    Width = 310
+    Anchors = [akTop, akRight]
+    BevelOuter = bvNone
+    ClientHeight = 578
+    ClientWidth = 310
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblCap1: TLabel
+      Left = 16
+      Height = 18
+      Top = 12
+      Width = 73
+      Caption = '本次测线'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblV1: TLabel
+      Left = 16
+      Height = 24
+      Top = 30
+      Width = 200
+      Caption = '—'
+      Font.Color = $002B2B2B
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap2: TLabel
+      Left = 16
+      Height = 18
+      Top = 66
+      Width = 96
+      Caption = '平均截距 L'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblV2: TLabel
+      Left = 16
+      Height = 24
+      Top = 84
+      Width = 160
+      Caption = '—'
+      Font.Color = $002B2B2B
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblCap3: TLabel
+      Left = 16
+      Height = 18
+      Top = 120
+      Width = 172
+      Caption = '晶粒度 G（GB/T 6394）'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblV3: TLabel
+      Left = 16
+      Height = 34
+      Top = 138
+      Width = 140
+      Caption = '—'
+      Font.Color = $00A06030
+      Font.Height = -28
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCap4: TLabel
+      Left = 16
+      Height = 18
+      Top = 186
+      Width = 72
+      Caption = '已测测线'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblV4: TLabel
+      Left = 16
+      Height = 20
+      Top = 204
+      Width = 100
+      Caption = '0 条'
+      Font.Color = $002B2B2B
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblCap5: TLabel
+      Left = 16
+      Height = 18
+      Top = 238
+      Width = 73
+      Caption = '本机定论'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblV5: TLabel
+      Left = 16
+      Height = 44
+      Top = 256
+      Width = 280
+      AutoSize = False
+      Caption = '先在照片上划一条测线'
+      Font.Color = $00A06030
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      WordWrap = True
+    end
+    object btnAuto: TButton
+      Left = 16
+      Height = 30
+      Top = 310
+      Width = 130
+      Caption = '自动测三条'
+      Font.Height = -15
+      ParentFont = False
+      OnClick = btnAutoClick
+      TabOrder = 0
+    end
+    object btnClear: TButton
+      Left = 154
+      Height = 30
+      Top = 310
+      Width = 130
+      Caption = '清空'
+      Font.Height = -15
+      ParentFont = False
+      OnClick = btnClearClick
+      TabOrder = 1
+    end
+    object btnField: TButton
+      Left = 16
+      Height = 30
+      Top = 346
+      Width = 130
+      Caption = '换一个视场'
+      Font.Height = -15
+      ParentFont = False
+      OnClick = btnFieldClick
+      TabOrder = 2
+    end
+    object btnOverheat: TButton
+      Left = 154
+      Height = 30
+      Top = 346
+      Width = 130
+      Caption = '换一炉过热料'
+      Font.Height = -15
+      ParentFont = False
+      OnClick = btnOverheatClick
+      TabOrder = 3
+    end
+    object btnConnect: TButton
+      Left = 16
+      Height = 30
+      Top = 382
+      Width = 130
+      Caption = '连接服务'
+      Font.Height = -15
+      ParentFont = False
+      OnClick = btnConnectClick
+      TabOrder = 4
+    end
+    object btnAdvice: TButton
+      Left = 154
+      Height = 30
+      Top = 382
+      Width = 139
+      Caption = '让 laya 判合不合格'
+      Font.Height = -15
+      ParentFont = False
+      OnClick = btnAdviceClick
+      TabOrder = 5
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Height = 74
+      Top = 420
+      Width = 282
+      AutoSize = False
+      Caption = '（laya 只给候选，"合不合格"按照片上数出来的晶界定）'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Height = 76
+      Top = 498
+      Width = 282
+      AutoSize = False
+      Caption = 
+        '口径：G = −6.6438·lg(L) − 3.288（L = 平均截距 mm，GB/T 6394 / ASTM E112）。' +
+        '≥6.5 放行；5.0–6.5 补测；<5.0 判粗晶，正火重做。照片按 Voronoi 晶粒 + 孪晶生成，比例尺 200×。'
+      Font.Color = $00808080
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

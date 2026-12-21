@@ -1,0 +1,344 @@
+object LayaDoseForm: TLayaDoseForm
+  Left = 120
+  Height = 900
+  Top = 60
+  Width = 1200
+  Caption = '剂量响应 · 4PL 拟合与备注剔除（LCL）'
+  ClientHeight = 900
+  ClientWidth = 1200
+  Constraints.MinHeight = 900
+  Constraints.MinWidth = 1100
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 104
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 104
+    ClientWidth = 1200
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 10
+      Width = 470
+      Caption = '剂量响应  (4PL · EC50 · 残差)'
+      Font.Color = clWindowText
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 48
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：对 log 浓度轴做 4 参数逻辑斯蒂（bottom / top / logEC50 / hill）阻尼高斯-牛顿拟合，给出 SE、95% 区间、R² 与残差；再按台面备注关键字剔除可疑点重拟合。'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 74
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 启动 laya 服务 → ② 点【连接服务】 → ③ 点【拟合曲线 + 判读备注】 → ④ 看拟合曲线、残差柱与参数表；绿色竖线是 EC50'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 874
+    Width = 1200
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 210
+    Top = 664
+    Width = 1200
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 210
+    ClientWidth = 1200
+    TabOrder = 1
+    object lblTableCaption: TLabel
+      Left = 8
+      Height = 21
+      Top = 4
+      Width = 460
+      Caption = '4PL 参数、区间与残差（可直接复制）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lblLogCaption: TLabel
+      Left = 792
+      Height = 21
+      Top = 4
+      Width = 100
+      Caption = '运行日志'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoTable: TMemo
+      Left = 8
+      Height = 172
+      Top = 30
+      Width = 770
+      Anchors = [akLeft, akTop, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object mmoLog: TMemo
+      Left = 792
+      Height = 172
+      Top = 30
+      Width = 400
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 560
+    Top = 104
+    Width = 380
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 560
+    ClientWidth = 380
+    TabOrder = 2
+    object lblParamCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 8
+      Width = 356
+      Caption = '拟合结果（log 轴 4PL）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lblP1: TLabel
+      Left = 12
+      Height = 21
+      Top = 36
+      Width = 356
+      Caption = 'Bottom: -'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lblP2: TLabel
+      Left = 12
+      Height = 21
+      Top = 60
+      Width = 356
+      Caption = 'Top: -'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lblP3: TLabel
+      Left = 12
+      Height = 21
+      Top = 84
+      Width = 356
+      Caption = 'EC50: -'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lblP4: TLabel
+      Left = 12
+      Height = 21
+      Top = 108
+      Width = 356
+      Caption = 'Hill: -'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lblFit: TLabel
+      Left = 12
+      Height = 24
+      Top = 136
+      Width = 356
+      Caption = '尚未拟合'
+      Font.Color = clNavy
+      Font.Height = -16
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object btnConnect: TButton
+      Left = 12
+      Height = 38
+      Top = 170
+      Width = 356
+      Caption = '连接服务'
+      TabOrder = 0
+      OnClick = btnConnectClick
+    end
+    object btnRun: TButton
+      Left = 12
+      Height = 44
+      Top = 214
+      Width = 356
+      Caption = '拟合曲线 + 判读备注'
+      TabOrder = 1
+      OnClick = btnRunClick
+    end
+    object lblDataCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 270
+      Width = 356
+      Caption = '剂量点 _data.csv（浓度nM|响应RU|备注）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoData: TMemo
+      Left = 12
+      Height = 160
+      Top = 294
+      Width = 356
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 2
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 80
+      Top = 464
+      Width = 356
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未检查'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object pnlRight: TPanel
+    Left = 380
+    Height = 560
+    Top = 104
+    Width = 820
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 560
+    ClientWidth = 820
+    TabOrder = 3
+    object lblMainCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 6
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '拟合曲线：横轴 log10 浓度，蓝线=4PL，琥珀点=保留，紫点=剔除'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object imgMain: TImage
+      Left = 12
+      Height = 270
+      Top = 30
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblMainNote: TLabel
+      Left = 12
+      Height = 44
+      Top = 304
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '尚未拟合。'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblSecondCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 352
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '残差柱：以 0 为中线，灰色横线是零线'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object imgSecond: TImage
+      Left = 12
+      Height = 140
+      Top = 376
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblSecondNote: TLabel
+      Left = 12
+      Height = 30
+      Top = 520
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = ''
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+end

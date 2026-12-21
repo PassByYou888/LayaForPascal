@@ -1,0 +1,359 @@
+object LayaUTForm: TLayaUTForm
+  Left = 130
+  Height = 880
+  Top = 30
+  Width = 1240
+  Caption = '超声检测 · 拖探头看波形（LCL）'
+  ClientHeight = 880
+  ClientWidth = 1240
+  Color = $00F6F7F9
+  Constraints.MinHeight = 880
+  Constraints.MinWidth = 1100
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  Position = poScreenCenter
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 92
+    Top = 0
+    Width = 1240
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 92
+    ClientWidth = 1240
+    Color = $00F1F3F6
+    ParentBackground = False
+    ParentColor = False
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 6
+      Width = 560
+      Caption = '超声检测 · 拖探头看波形'
+      Font.Color = $002B2B2B
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 40
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：24 mm 钢板直探头检测。报告上只有一个“合格”，现场要判断的是——探头在哪、这道回波是缺陷还是几何反射、比 DAC 高多少。'
+      Font.Color = $00808080
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 62
+      Width = 1212
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 在图上按住鼠标左右拖动 = 移探头，A 扫与 B 扫跟着走 → ② 点【自动扫查】→ 让探头从 0 走到 380 mm，B 扫补全 → ③ 点【让 laya 判这道焊缝】→'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 168
+    Top = 712
+    Width = 1240
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 168
+    ClientWidth = 1240
+    ParentBackground = False
+    ParentColor = False
+    object mmoLog: TMemo
+      Left = 12
+      Height = 118
+      Top = 8
+      Width = 1210
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      WordWrap = False
+    end
+    object lblService: TLabel
+      Left = 12
+      Height = 22
+      Top = 134
+      Width = 1200
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务：尚未连接'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlRight: TPanel
+    Left = 904
+    Height = 620
+    Top = 92
+    Width = 336
+    Align = alRight
+    BevelOuter = bvNone
+    ClientHeight = 620
+    ClientWidth = 336
+    Color = $00F6F7F9
+    ParentBackground = False
+    ParentColor = False
+    object lblKpiCap1: TLabel
+      Left = 16
+      Height = 18
+      Top = 10
+      Width = 150
+      Caption = '探头位置'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblKpi1: TLabel
+      Left = 16
+      Height = 28
+      Top = 30
+      Width = 160
+      Caption = '--'
+      Font.Color = $002B2B2B
+      Font.Height = -23
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblKpiCap2: TLabel
+      Left = 168
+      Height = 18
+      Top = 10
+      Width = 150
+      Caption = '当前波高 / DAC'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblKpi2: TLabel
+      Left = 168
+      Height = 28
+      Top = 30
+      Width = 152
+      Caption = '--'
+      Font.Color = $00C07020
+      Font.Height = -23
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblKpiCap3: TLabel
+      Left = 16
+      Height = 18
+      Top = 62
+      Width = 300
+      Caption = '全段最大回波（扫过的范围）'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblKpi3: TLabel
+      Left = 16
+      Height = 24
+      Top = 82
+      Width = 300
+      Caption = '--'
+      Font.Color = $002020D0
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblSelCap: TLabel
+      Left = 16
+      Height = 18
+      Top = 112
+      Width = 126
+      Caption = '探头下的缺陷'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblSel: TLabel
+      Left = 150
+      Height = 18
+      Top = 112
+      Width = 170
+      Caption = '--'
+      Font.Color = $002B2B2B
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPeakCap: TLabel
+      Left = 16
+      Height = 18
+      Top = 134
+      Width = 126
+      Caption = '回波当量'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblPeak: TLabel
+      Left = 150
+      Height = 18
+      Top = 134
+      Width = 170
+      Caption = '--'
+      Font.Color = $002B2B2B
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblVerdictCap: TLabel
+      Left = 16
+      Height = 18
+      Top = 156
+      Width = 126
+      Caption = '本机判级'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblVerdict: TLabel
+      Left = 150
+      Height = 24
+      Top = 156
+      Width = 170
+      Caption = '--'
+      Font.Color = $002020D0
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnScan: TButton
+      Left = 16
+      Height = 30
+      Top = 192
+      Width = 146
+      Caption = '自动扫查'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = btnScanClick
+      TabOrder = 0
+    end
+    object btnConnect: TButton
+      Left = 172
+      Height = 30
+      Top = 192
+      Width = 146
+      Caption = '连接服务'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = btnConnectClick
+      TabOrder = 1
+    end
+    object btnAdvice: TButton
+      Left = 16
+      Height = 30
+      Top = 230
+      Width = 302
+      Caption = '让 laya 判这道焊缝'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      OnClick = btnAdviceClick
+      TabOrder = 2
+    end
+    object lblAdvice: TLabel
+      Left = 16
+      Height = 118
+      Top = 272
+      Width = 302
+      AutoSize = False
+      Caption = '（点【让 laya 判这道焊缝】后，模型给合格 / 返修 / 复验）'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Height = 160
+      Top = 400
+      Width = 302
+      AutoSize = False
+      Caption = '口径（NB/T 47013.3 直探头）：缺陷波高 ≤ DAC 记 Ⅰ 级合格；高于 DAC 判超标，需返修后复验。DAC 随深度衰减，深 15 mm 的夹渣要 0.7 倍满屏才算超标。B 扫里每列是探头停在那一点时的一条 A 扫，灰度越亮波幅越高；斜着拖过去，就能看到缺陷的走向。'
+      Font.Color = $00808080
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+  object pnlStage: TPanel
+    Left = 0
+    Height = 620
+    Top = 92
+    Width = 904
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 620
+    ClientWidth = 904
+    Color = $00F6F7F9
+    ParentBackground = False
+    ParentColor = False
+    object lblStageCap: TLabel
+      Left = 12
+      Height = 20
+      Top = 10
+      Width = 700
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '工件剖面 + A 扫波形（深度-波幅）+ B 扫灰度（位置-深度）'
+      Font.Color = $002B2B2B
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object imgScope: TImage
+      Left = 10
+      Height = 548
+      Top = 34
+      Width = 884
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      OnMouseDown = ScopeMouseDown
+      OnMouseMove = ScopeMouseMove
+      OnMouseUp = ScopeMouseUp
+      Stretch = True
+    end
+  end
+end

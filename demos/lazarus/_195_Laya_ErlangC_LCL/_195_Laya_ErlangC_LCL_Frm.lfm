@@ -1,0 +1,374 @@
+object LayaErlangForm: TLayaErlangForm
+  Left = 120
+  Height = 900
+  Top = 60
+  Width = 1200
+  Caption = '坐席容量 · Erlang C 排队决策（LCL）'
+  ClientHeight = 900
+  ClientWidth = 1200
+  Constraints.MinHeight = 900
+  Constraints.MinWidth = 1100
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.0.0.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 104
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 104
+    ClientWidth = 1200
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Height = 33
+      Top = 10
+      Width = 460
+      Caption = '坐席容量  (Erlang C · 排队决策)'
+      Font.Color = clWindowText
+      Font.Height = -25
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPurpose: TLabel
+      Left = 16
+      Height = 22
+      Top = 48
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '用途：M/M/c 排队，按 λ、AHT、目标服务水平与达标阈值扫描坐席数，给出最小达标人数、等待时间与每日成本。本例没有模型——Erlang C 是闭式解。'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblPath: TLabel
+      Left = 16
+      Height = 22
+      Top = 74
+      Width = 1150
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '操作路径：① 改 λ / AHT / 目标% / 阈值秒 / 时薪（松开即重算）→ ② 看等待曲线与服务水平柱图 → ③ 读左下结论行与坐席扫描表'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 874
+    Width = 1200
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Height = 210
+    Top = 664
+    Width = 1200
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 210
+    ClientWidth = 1200
+    TabOrder = 1
+    object lblTableCaption: TLabel
+      Left = 8
+      Height = 21
+      Top = 4
+      Width = 420
+      Caption = '坐席数扫描与结论（可直接复制）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lblLogCaption: TLabel
+      Left = 792
+      Height = 21
+      Top = 4
+      Width = 100
+      Caption = '运行日志'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoTable: TMemo
+      Left = 8
+      Height = 172
+      Top = 30
+      Width = 770
+      Anchors = [akLeft, akTop, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+    object mmoLog: TMemo
+      Left = 792
+      Height = 172
+      Top = 30
+      Width = 400
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 560
+    Top = 104
+    Width = 380
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 560
+    ClientWidth = 380
+    TabOrder = 2
+    object lblParamCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 8
+      Width = 356
+      Caption = '排班参数（改动 300 ms 后自动重算）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object lblLambda: TLabel
+      Left = 12
+      Height = 21
+      Top = 40
+      Width = 210
+      Caption = '来电强度 λ（通/小时）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object edLambda: TEdit
+      Left = 232
+      Height = 30
+      Top = 36
+      Width = 136
+      TabOrder = 0
+      Text = '120'
+    end
+    object lblAht: TLabel
+      Left = 12
+      Height = 21
+      Top = 80
+      Width = 210
+      Caption = '平均处理时长 AHT（秒）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object edAht: TEdit
+      Left = 232
+      Height = 30
+      Top = 76
+      Width = 136
+      TabOrder = 1
+      Text = '268'
+    end
+    object lblTarget: TLabel
+      Left = 12
+      Height = 21
+      Top = 120
+      Width = 210
+      Caption = '目标服务水平（%）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object edTarget: TEdit
+      Left = 232
+      Height = 30
+      Top = 116
+      Width = 136
+      TabOrder = 2
+      Text = '80'
+    end
+    object lblSecs: TLabel
+      Left = 12
+      Height = 21
+      Top = 160
+      Width = 210
+      Caption = '达标等待阈值（秒）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object edSecs: TEdit
+      Left = 232
+      Height = 30
+      Top = 156
+      Width = 136
+      TabOrder = 3
+      Text = '20'
+    end
+    object lblCost: TLabel
+      Left = 12
+      Height = 21
+      Top = 200
+      Width = 210
+      Caption = '单坐席成本（元/小时）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object edCost: TEdit
+      Left = 232
+      Height = 30
+      Top = 196
+      Width = 136
+      TabOrder = 4
+      Text = '45'
+    end
+    object lblVerdict: TLabel
+      Left = 12
+      Height = 52
+      Top = 240
+      Width = 356
+      AutoSize = False
+      Caption = '结论：待计算'
+      Font.Color = clNavy
+      Font.Height = -16
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object btnRun: TButton
+      Left = 12
+      Height = 44
+      Top = 300
+      Width = 360
+      Caption = '重新算一遍（改参数会自动算，这里是手动兜底）'
+      TabOrder = 5
+      OnClick = btnRunClick
+    end
+    object lblDataCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 356
+      Width = 356
+      Caption = '来电分布 _data.csv（时段|来电数|AHT秒）'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object mmoData: TMemo
+      Left = 12
+      Height = 176
+      Top = 380
+      Width = 356
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 6
+    end
+  end
+  object pnlRight: TPanel
+    Left = 380
+    Height = 560
+    Top = 104
+    Width = 820
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 560
+    ClientWidth = 820
+    TabOrder = 3
+    object lblMainCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 6
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '平均等待 vs 坐席数：先陡后平，绿线是最小达标点'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object imgMain: TImage
+      Left = 12
+      Height = 270
+      Top = 30
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblMainNote: TLabel
+      Left = 12
+      Height = 44
+      Top = 304
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '尚未计算。'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+    object lblSecondCaption: TLabel
+      Left = 12
+      Height = 21
+      Top = 352
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '服务水平 vs 坐席数：红线为目标，柱子刚过线的那个人数就是答案'
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+    end
+    object imgSecond: TImage
+      Left = 12
+      Height = 140
+      Top = 376
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      Stretch = True
+    end
+    object lblSecondNote: TLabel
+      Left = 12
+      Height = 30
+      Top = 520
+      Width = 780
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = ''
+      Font.Height = -16
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+end
