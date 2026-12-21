@@ -5,13 +5,13 @@ This folder keeps the exact inputs used to export Laya from the mother library i
 ## codebuilder/
 
 - `codebuilder/LayaForPascal.code_cfg` — SourceCodeBuilderTool configuration with 6 rules:
-  - Rule 1: `X:\Laya` root `*.pas` to `src/` (8 Laya engine units).
-  - Rule 2: clean-room `Z.AES.pas` and `Z.Int128.pas` from `X:\zAI_Key\SourceCodeBuilderTool\Z-Chart_ReplaceCode` to `dep/`.
-  - Rule 3: 4 LingoFuse bridge units from `X:\LingoFuse\pascal` to `dep/`.
-  - Rule 4: Render closure units, include fragments and font `.RES`/`.rc`/`.zFont` assets from `X:\Render` to `dep/`.
-  - Rule 5: Learn closure units and `Z.Learn.*.inc` fragments from `X:\Learn` to `dep/`.
-  - Rule 6: root closure `*.pas;*.inc;*.obj` from `X:\` to `dep/` (excluding `Z.AES.pas`, `Z.Int128.pas`).
-- `Output_Path` points to the build machine staging folder `D:\Temp\LayaForPascal`; change it to an empty folder on your machine and run `--check-config` / `--dry-run` first.
+  - Rule 1: `<core-lib>\Laya` root `*.pas` to `src/` (8 Laya engine units).
+  - Rule 2: clean-room `Z.AES.pas` and `Z.Int128.pas` from `<core-lib>\zAI_Key\SourceCodeBuilderTool\Z-Chart_ReplaceCode` to `dep/`.
+  - Rule 3: 4 LingoFuse bridge units from `<lingofuse-root>\pascal` to `dep/`.
+  - Rule 4: Render closure units, include fragments and font `.RES`/`.rc`/`.zFont` assets from `<core-lib>\Render` to `dep/`.
+  - Rule 5: Learn closure units and `Z.Learn.*.inc` fragments from `<core-lib>\Learn` to `dep/`.
+  - Rule 6: root closure `*.pas;*.inc;*.obj` from `<core-lib>` to `dep/` (excluding `Z.AES.pas`, `Z.Int128.pas`).
+- `Output_Path` points to the build machine staging folder `<temp>\LayaForPascal`; change it to an empty folder on your machine and run `--check-config` / `--dry-run` first.
 - Run summary: `files selected 377 / files copied 204 / files patched 172 / files verified 208 / directives ok 172 / directives bad 0 / errors 0 / RESULT SUCCESS`.
 - Absolute mother-library paths are kept in the data source only; the public READMEs use repository-relative paths.
 
@@ -24,5 +24,5 @@ This folder keeps the exact inputs used to export Laya from the mother library i
 
 - `src/`: the 8 `Laya.*.pas` files are copies of the mother units; CodeBuilder only normalized line endings and include paths.
 - `dep/`: 369 files including font assets. `Z.AES.pas` and `Z.Int128.pas` are replaced with clean-room versions; other files come from the compiler-referenced closure and only `Z.Define.inc` include alignment changed.
-- `demos/`: collected from `Q:\LayaPascal_Demo` and `S:\LayaPascal_Demo` without `Binary/` and `Temp/`. Old README/LEDGER files with tables and absolute paths were replaced by generated navigation pages and the root gallery; `demos/pmmake.pms` regenerates 250 project files.
+- `demos/`: collected from `<demos>\LayaPascal_Demo` and `<demos>\LayaPascal_Demo` without `Binary/` and `Temp/`. Old README/LEDGER files with tables and absolute paths were replaced by generated navigation pages and the root gallery; `demos/pmmake.pms` regenerates 250 project files.
 - Screenshots: all 617 original screenshot files (named `.png`, 117 of them BMP-header files) were converted to JPG at quality 50 with the MemoryRaster `png2jpg` tool; no PNG screenshots are kept.

@@ -18,7 +18,7 @@ or with PowerShell:
 
 ```powershell
 pwsh -File demos/runtime/copy_runtime.ps1
-pwsh -File demos/runtime/copy_runtime.ps1 -Target D:\some\Binary
+pwsh -File demos/runtime/copy_runtime.ps1 -Target <workspace>\Binary
 ```
 
 The default target copies into `demos/lazarus/Binary` and `demos/delphi/Binary`.

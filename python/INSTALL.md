@@ -50,7 +50,7 @@ Python 必须**真的带 torch**。Windows 自带的 `python` 商店别名能应
 
 ### 3.1 解释器
 
-已装 Python 3.10+ 的跳过。没装就装到默认位置（`C:\Python3xx` 或
+已装 Python 3.10+ 的跳过。没装就装到默认位置（`<Python>` 或
 `%LOCALAPPDATA%\Programs\Python\Python3xx`），`laya.cmd` 的探测链覆盖这两处。
 
 探测顺序（`laya.cmd` 内部，逐个用 `find_spec('torch')` 验真）：
@@ -60,7 +60,7 @@ LAYA_PYTHON 环境变量
   → py / python / python3
   → where python 的每一条结果
   → %LOCALAPPDATA%\Programs\Python\Python3*
-  → C:\Python3*
+  → <Python>
   → %ProgramFiles%\Python3*
 ```
 
@@ -107,13 +107,13 @@ python -m pip install -U "transformers>=4.48" safetensors huggingface_hub numpy 
 * 本目录 `vendor\lingofuse` 是一份**内嵌的修订版**（约 0.6 MB），带上述两样东西。
 * `laya.py` 启动时把 `py\` 和 `vendor\` 插到 `sys.path` 最前面，
   所以即使 `site-packages` 里躺着旧的 1.0.0 也不影响——它排在后面。
-* 启动日志会打一行自证：`[laya.service] lingofuse D:\CoreLibrary\laya\vendor\lingofuse`。
+* 启动日志会打一行自证：`[laya.service] lingofuse <core-lib>\laya\vendor\lingofuse`。
   看不到这行、或路径指向 `site-packages`，说明 `laya_src.json` 的 `lingofuse_src` 被改了。
 
 要用别的副本，覆盖环境变量即可（它会替换 `laya_src.json` 里的相对路径）：
 
 ```bat
-set LF_SRC=D:\somewhere\lingofuse
+set LF_SRC=<workspace>\lingofuse
 ```
 
 `vendor\lingofuse` 没有 `__version__` 字段，判断"是不是对的那份"就看
@@ -235,7 +235,7 @@ git clone https://www.modelscope.cn/PassByYou888/laya.git python\models\laya
 三件事一起做：
 
 1. 在能上网的机器上跑一遍 `fetch_models.py`，得到完整 `models\` 目录；
-2. 整个 `models\` 拷到目标机 `python\models\`（U 盘/共享盘均可，注意保留目录结构）；
+2. 整个 `models\` 拷到目标机 `python\models\`（本地目录/共享盘均可，注意保留目录结构）；
 3. 目标机跑 `fetch_models.py --check`，三个都 `[ready]` 即可。
 
 `models\MANIFEST.json` 记录来源（仓库 + revision + 生成时间），换机器时一起拷过去，
@@ -244,11 +244,11 @@ git clone https://www.modelscope.cn/PassByYou888/laya.git python\models\laya
 ### 4.4 模型放别处
 
 ```bat
-set LAYA_MODELS=D:\models\laya
+set LAYA_MODELS=<models>\laya
 ```
 
 或改 `laya_src.json` 的 `models_root`。服务启动日志里的
-`models=D:\...\models` 就是实际生效路径。
+`models=<workspace>\models` 就是实际生效路径。
 
 ---
 
@@ -265,7 +265,7 @@ mimalloc-redirect.dll
 
 放法二选一：
 
-* **方式 A（本机现状）**：放在 `C:\LF`，并把这个目录加进系统 `PATH`。
+* **方式 A（本机现状）**：放在 `<workspace>`，并把这个目录加进系统 `PATH`。
   启动日志会出现 `[INFO] Successfully loaded from system PATH: LingoFuse64.dll`。
 * **方式 B**：与宿主 `.exe` 同目录（demo 换机器时最省事，不用改 PATH）。
 
@@ -357,7 +357,7 @@ python\
 
 整目录可搬，不需要改配置：
 
-1. 拷整个 `python` 到目标机任意路径（如 `D:\CoreLibrary\laya`）；
+1. 拷整个 `python` 到目标机任意路径（如 `<core-lib>\laya`）；
 2. 目标机装 Python + torch，装依赖（第 3.2 节）；
 3. DLL 按第 5 节放好；
 4. `laya.cmd --health` 验证。
@@ -366,7 +366,7 @@ python\
 推导的，所以盘符变了不影响。可选覆盖：
 
 ```bat
-set LAYA_ROOT=D:\CoreLibrary\laya
+set LAYA_ROOT=<core-lib>\laya
 set LAYA_PYTHON=python
 set LAYA_ENDPOINT=ipc:laya_service
 ```
@@ -399,6 +399,6 @@ Pascal 侧 demo 的根目录解析顺序是：`LAYA_ROOT` → 从 exe 所在目�
 ## 11. 清理
 
 * 停服务：在前台窗口按 `Ctrl+C`；或调用 `laya.shutdown` API（demo 不会调）；或任务管理器结束该 python 进程。
-* 删目录即卸载（`C:\LF` 里的 DLL 是共享的，别删）。
+* 删目录即卸载（`<workspace>` 里的 DLL 是共享的，别删）。
 * 想彻底清 Python 侧：`python -m pip uninstall torch transformers safetensors huggingface_hub vegaml`
   （不确定其他项目是否在用就别卸）。

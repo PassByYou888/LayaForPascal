@@ -4,7 +4,7 @@
 的 Python 实现并列：两者读同一份 safetensors、在同一 endpoint 上回答同一套 `laya.*`
 API，Pascal demo 不需要改代码就能在两者之间切换。
 
-CPU 版已在本机（Xeon 8276 / Win64 / VS2022 / CMake 3.31）实测通过，见第 8 节。
+CPU 版已在本机（多核 x86-64 CPU / Win64 / VS2022 / CMake 3.31）实测通过，见第 8 节。
 
 ## 1. 产物
 
@@ -21,7 +21,7 @@ CPU 版已在本机（Xeon 8276 / Win64 / VS2022 / CMake 3.31）实测通过，�
 
 ```powershell
 pwsh -File build_cpu.ps1
-pwsh -File build_cpu.ps1 -IcuRoot C:\icu -SkipTests    # 指定外部 ICU 时
+pwsh -File build_cpu.ps1 -IcuRoot <icu> -SkipTests    # 指定外部 ICU 时
 ```
 
 ### 2.1 准备 ICU 与可迁移构建
@@ -30,9 +30,9 @@ GitHub 仓库按 `.gitignore` 不提交 `icu/`、`build*/` 与已编译二进制
 
 ```powershell
 pwsh -File fetch_icu.ps1
-Expand-Archive C:\icu\icu4c-77_1-Win64-MSVC2022.zip -DestinationPath C:\icu -Force
+Expand-Archive <icu>\icu4c-77_1-Win64-MSVC2022.zip -DestinationPath <icu> -Force
 cd cpp
-pwsh -File build_cpu.ps1 -IcuRoot C:\icu
+pwsh -File build_cpu.ps1 -IcuRoot <icu>
 ```
 
 如果本机目录里已有 `icu\static`（ICU 77.1 静态库 + `icudt77l.dat`），可直接 `pwsh -File build_cpu.ps1` 零参数构建：
@@ -62,15 +62,15 @@ pwsh -File build_cpu.ps1                   # 带 icu\static 时自动发现并�
 
 | 路线 | 命令 | 说明 |
 |---|---|---|
-| 预编译 ICU | `-IcuRoot C:\icu` | 不编译 ICU，几分钟出 exe（本机走的就是这条） |
-| vcpkg | `-VcpkgRoot D:\vcpkg` 或 `-BootstrapVcpkg` | 首次要编译 ICU，十几分钟起 |
+| 预编译 ICU | `-IcuRoot <icu>` | 不编译 ICU，几分钟出 exe（本机走的就是这条） |
+| vcpkg | `-VcpkgRoot <vcpkg>` 或 `-BootstrapVcpkg` | 首次要编译 ICU，十几分钟起 |
 
 预编译 ICU 的获取方式（unicode-org 官方 Win64 包，含 VS2022 版）：
 
 ```powershell
 pwsh -File fetch_icu.ps1                    # 分块续传，慢网也能下完
-Expand-Archive C:\icu\icu4c-77_1-Win64-MSVC2022.zip -DestinationPath C:\icu -Force
-# 解压后是 C:\icu\{include,lib64,bin64}，-IcuRoot 就传 C:\icu
+Expand-Archive <icu>\icu4c-77_1-Win64-MSVC2022.zip -DestinationPath <icu> -Force
+# 解压后是 <icu>\{include,lib64,bin64}，-IcuRoot 就传 <icu>
 ```
 
 其它参数：`-Clean` 先删构建目录，`-Target laya-lf-service` 只编服务，
@@ -80,12 +80,12 @@ Expand-Archive C:\icu\icu4c-77_1-Win64-MSVC2022.zip -DestinationPath C:\icu -For
 
 ```powershell
 pwsh -File build_cuda.ps1
-pwsh -File build_cuda.ps1 -CudaArch 61 -CudaPath "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA"
+pwsh -File build_cuda.ps1 -CudaArch 61 -CudaPath "<ProgramFiles>\NVIDIA GPU Computing Toolkit\CUDA"
 ```
 
 - **先准备 ICU**：同第 2 节 `fetch_icu.ps1` + `-IcuRoot`；若树内有 `icu\static` 会自动发现。生成器按机器能力自动选择。
 - `-CudaArch` 默认是**肥二进制** `52;60;61;75;86;89;52-virtual`：Maxwell（GTX 9xx /
-  TITAN X）、Pascal（GTX 10 系 / P40）、Turing（RTX 20xx）、Ampere（RTX 30xx / A 系）、
+  NVIDIA GPU）、Pascal（GTX 10 系 / NVIDIA GPU）、Turing（RTX 20xx）、Ampere（RTX 30xx / A 系）、
   Ada（RTX 40xx）都有 SASS，外加 `compute_52` PTX 让更新的卡还能 JIT。
   **不要再按本机显卡自动收窄**：在只有 sm_86 的机器上编出来的 exe，拿到 sm_61 的卡上
   只会得到 `no kernel image is available for execution on the device`，看起来就像
@@ -94,7 +94,7 @@ pwsh -File build_cuda.ps1 -CudaArch 61 -CudaPath "C:\Program Files\NVIDIA GPU Co
 - CUDA 13 已删除 Maxwell/Pascal/Volta 代码生成，`nvcc` 直接拒绝 `sm_52/60/61`：
   两个构建脚本都会自动把这些条目从列表里裁掉并打印告警，而不是让 configure 整个失败。
 - 需要 CUDA Toolkit 12.x/13.x（`nvcc`）；脚本默认在
-  `C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA` 下取版本最高的，其它路径用 `-CudaPath`。
+  `<ProgramFiles>\NVIDIA GPU Computing Toolkit\CUDA` 下取版本最高的，其它路径用 `-CudaPath`。
 - 构建目录 `build-cuda`，不能和 CPU 共用：顶层 CMakeLists 会改写 ggml 的 CUDA 源码。
 
 ### 3.1 生成器不是随便挑的
@@ -123,7 +123,7 @@ nvcc fatal : A single input file is required for a non-link phase when an output
 
 ### 3.3 实测状态（2026-12-08）
 
-- **编译通过**：AIBASE1，CUDA 12.6.85，`sm_86`，静态 ICU，单文件模式。ggml-cuda 的 145 个
+- **编译通过**：TestHost-1，CUDA 12.6.85，`sm_86`，静态 ICU，单文件模式。ggml-cuda 的 145 个
   `CudaCompile` 单元全部通过，产出 `build-cuda\bin\Release\{laya-lf-service.exe, laya-cli.exe}`
   （228 MB / 197 MB，体积是设备代码，正常）。
 - **依赖确认**（`dumpbin /dependents`）：`cublas64_12.dll`、`cublasLt64_12.dll`、`nvcuda.dll`
@@ -133,9 +133,9 @@ nvcc fatal : A single input file is required for a non-link phase when an output
   `cublas64_12.dll` + `cublasLt64_12.dll`。现在 `LAYA_PORTABLE=ON` 的 CUDA 构建会在
   POST_BUILD 自动把这两个 DLL 拷到 exe 同目录；拷目录走也不会再
   `0xC0000135 (STATUS_DLL_NOT_FOUND)`。`nvcuda.dll` 来自显卡驱动，装驱动即可。
-- **运行时未验证**：AIBASE1/3/5 都是没有 GPU 直通的虚机，`System32\nvcuda.dll` 不存在，
-  CUDA 版 exe 一加载就 `0xC0000135 (STATUS_DLL_NOT_FOUND)`。这不是构建缺陷，是这台机器
-  没有 NVIDIA 驱动。要跑必须到带卡的机器。
+- **运行时未验证**：部分测试机未配置可用的 CUDA 运行环境，`System32\nvcuda.dll` 不存在，
+  CUDA 版 exe 一加载就 `0xC0000135 (STATUS_DLL_NOT_FOUND)`。这不是构建缺陷，是这些机器
+  没有可用的 NVIDIA 驱动。要跑必须到带卡的机器。
 - 首次全量构建耗时：16 核约 80 分钟，瓶颈是 `fattn-*` 的模板实例化；增量构建是秒级。
 
 ### 3.4 怎么确认"这一跑到底有没有上 GPU"
@@ -161,8 +161,8 @@ nvcc fatal : A single input file is required for a non-link phase when an output
 ## 4. Visual Studio 工程（可选）
 
 ```powershell
-pwsh -File generate_vs_cpu.ps1  -IcuRoot C:\icu
-pwsh -File generate_vs_cuda.ps1 -CudaArch 89 -IcuRoot C:\icu
+pwsh -File generate_vs_cpu.ps1  -IcuRoot <icu>
+pwsh -File generate_vs_cuda.ps1 -CudaArch 89 -IcuRoot <icu>
 ```
 
 生成 `build-vs-cpu\laya.sln` / `build-vs-cuda\laya.sln`，可直接在 IDE 里调
@@ -243,7 +243,7 @@ demos\lazarus\Binary\laya-lf-service.exe --models cpp\models --variant multiling
 那份 `laya-lf-service.exe` 现在（2026-12-08 15:10）是**从当前源码重编的 CPU 版**，
 支持 `--auto` / `--cuda` / `--cpu`，启动时会打印 `build:` / `cuda devices:` /
 `device mode:` 三行。旧的两个二进制改名留档：`laya-lf-service.cpu-1330.bak`、
-`laya-lf-service.avx2-slow.bak`（S: 盘不能删目录、也常有文件被句柄占住，只能改名）。
+`laya-lf-service.avx2-slow.bak`（`<demos>` 盘不能删目录、也常有文件被句柄占住，只能改名）。
 
 ### 7.1 CUDA 便携包
 
@@ -391,11 +391,11 @@ pwsh -File cpp\build_static.ps1
 脚本等价于：
 
 ```powershell
-cmake -S cpp -B C:\build\laya-static -G "Visual Studio 17 2022" -A x64 `
+cmake -S cpp -B <temp>\laya-static -G "Visual Studio 17 2022" -A x64 `
   -DLAYA_PORTABLE=ON -DLAYA_CUDA=OFF -DBUILD_TESTING=OFF `
-  -DICU_ROOT=C:\build\icu\static `
-  -DLAYA_ICU_DATA_FILE=C:\build\icu\static\icudt77l.dat
-cmake --build C:\build\laya-static --config Release --target laya-lf-service -- /m
+  -DICU_ROOT=<temp>\icu\static `
+  -DLAYA_ICU_DATA_FILE=<temp>\icu\static\icudt77l.dat
+cmake --build <temp>\laya-static --config Release --target laya-lf-service -- /m
 ```
 
 `LAYA_PORTABLE=ON` 打开上游自带的 `cmake/Portable.cmake`：`BUILD_SHARED_LIBS=OFF`
@@ -410,7 +410,7 @@ cmake --build C:\build\laya-static --config Release --target laya-lf-service -- 
    那个文件的全局对象在 CRT 启动阶段就调 `udata_setCommonData()`，早于 main()，
    所以第一次分词时数据已经就位。
 
-### 13.2 静态 ICU 是怎么来的（C:\build\icu\static）
+### 13.2 静态 ICU 是怎么来的（`<temp>`\icu\static）
 
 上游 ICU 77.1 的 VS 解决方案只出 DLL，没有静态配置，这里手工做了三件：
 
@@ -426,7 +426,7 @@ cmake --build C:\build\laya-static --config Release --target laya-lf-service -- 
 3. `lib64\icudt.lib` 放一个只定义 `icudt77_dat` 符号的桩静态库（850 字节）：
    静态 ICU 的 `udata.cpp` 需要一个数据符号才能链接，真实数据由 13.1 的资源注入。
 
-### 13.3 验收（2026-12-07，本机 AIBASE5）
+### 13.3 验收（2026-12-07，本机 TestHost-5）
 
 | 项目 | 结果 |
 |---|---|
@@ -441,7 +441,7 @@ is_urgent 0.019/0.981、frustration 2.08、refund_requested 0.474、churn_risk 0
 唯一差异是 choice 类题目的 `ans_conf` 字段（Python 0.998 / C++ 0.989），
 这是两个实现早有的口径差异，与静态链接无关，静态版与动态 C++ 版完全一致。
 
-### 13.4 部署目录自包含（2026-12-07，AIBASE1）
+### 13.4 部署目录自包含（2026-12-07，TestHost-1）
 
 `demos\lazarus\Binary\` 现在是自包含部署目录：
 
@@ -467,22 +467,22 @@ laya-lf-service.exe --no-idle-exit
 ```
 
 启动横幅应显示 `models=demos\lazarus\Binary\models`。
-实测（AIBASE1，CPU）：无参数启动 → 预载 multilingual 6085 ms；
+实测（TestHost-1，CPU）：无参数启动 → 预载 multilingual 6085 ms；
 `_176 -selftest` attach 2688 ms、predict 4344/4453 ms，
 intent=refund p=0.998 conf=0.989，其余四题与历史静态 C++ / Python 数值一致。
 注意：模型根按 exe 所在目录（GetModuleFileName）解析，与启动时的当前工作目录无关，
 整目录拷贝到别的机器/别的盘后仍可直接运行（LF 四件套 DLL 仍需随 exe 一起带走）。
 
-## 14. CPU 极限优化（2026-12-07，AIBASE5 实测）
+## 14. CPU 极限优化（2026-12-07，TestHost-5 实测）
 
 目标：把 `laya.cpp` 纯 CPU 前向从“比 Python/torch 慢一个数量级”拉到同一水平，且
 仍然交付**单文件静态 exe**（不带 DLL）。全部改动都在 `src/runtime.cpp`、
 `src/cpu_gemm.cpp`、`CMakeLists.txt`、`build_static.ps1` 里，第三方 ggml 只加了
 `set_source_files_properties`，不引入任何运行期依赖。
 
-### 14.1 逐级实测（同一台机器，5 题 batch，输入 `C:\build\bench5.jsonl`）
+### 14.1 逐级实测（同一台机器，5 题 batch，输入 `<temp>\bench5.jsonl`）
 
-机型：Xeon Platinum 8276，8 物理核 / 16 逻辑核，bench 输入 len=92、batch=5。
+机型：多核 x86-64 CPU，8 物理核 / 16 逻辑核，bench 输入 len=92、batch=5。
 
 | 阶段 | 配置 | compute 耗时 | 备注 |
 |------|------|--------------|------|

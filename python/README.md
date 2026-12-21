@@ -184,12 +184,12 @@ end;
 
 FPC 有两个必须知道的坑：
 
-1. **FPC 3.2.2 会丢弃任何指向"卷根/共享根"的单元路径**（`X:\`、`C:\`、
-   `\\hpc888\CoreLibrary\` 全部报 `Path not found`，子目录正常）。所以
-   `build_lazarus.ps1` 每次构建前把 `X:\` 根的 `*.pas/*.inc/*.obj`（含
+1. **FPC 3.2.2 会丢弃任何指向"卷根/共享根"的单元路径**（`<core-lib>`、`<system-root>`、
+   `\\fileserver\CoreLibrary\` 全部报 `Path not found`，子目录正常）。所以
+   `build_lazarus.ps1` 每次构建前把 `<core-lib>` 根的 `*.pas/*.inc/*.obj`（含
    `Z.MD5_32.obj`/`Z.MD5_64.obj`）增量镜像到
    `demos\Temp\fpc_root`，并把这些路径写进机器级
-   `C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.cfg`（原件备份为 `fpc.cfg.bak_laya`）。
+   `<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.cfg`（原件备份为 `fpc.cfg.bak_laya`）。
    工程文件里因此不含任何绝对路径。
 2. `-FU<目录>` 指向不存在的目录会报 `I/O error: File not open`，先建目录。
 
@@ -197,7 +197,7 @@ FPC 有两个必须知道的坑：
    `TPascalString` 的内部缓冲是 UTF-8 字节，这两个函数却按 UTF-16 原样拷贝，
    于是传给 `CreateProcessW` 的命令行成了字节错位的乱码，`Z.ShellRunner.Start`
    恒报 `CreateProcess failed: 2`（ERROR_FILE_NOT_FOUND）。已在
-   `X:\Z.PascalStrings.pas` 里按 FPC 分支改成 UTF-8 ⇄ UTF-16 转换，Delphi 分支
+   `<core-lib>\Z.PascalStrings.pas` 里按 FPC 分支改成 UTF-8 ⇄ UTF-16 转换，Delphi 分支
    一字未动。任何在 FPC 下调用 Win32 `*W` 接口的 Z 代码都因此受益。
 
 ## 5. 模型与依赖
@@ -310,7 +310,7 @@ laya 的桥要在回调里拿到 caller 的 32 字节 UID（心跳 / bye / 空�
    `"lingofuse_src": "vendor"` 是**相对路径**，按库根解析，和 `models_root` 同一规则，
    所以整目录搬家、改名、换盘都不用动配置。`LF_SRC` 环境变量仍可临时覆盖。
 2. **日志自证**：启动时会打印实际加载的那一份，例如
-   `[laya.service] lingofuse D:\CoreLibrary\laya\vendor\lingofuse`。
+   `[laya.service] lingofuse <core-lib>\laya\vendor\lingofuse`。
    看到 site-packages 的路径就说明 vendor 没被找到（被删了，或 `laya_src.json` 被改过）。
 3. **代码自适应**：万一只能用旧包，`lfbridge._bind()` 探测签名后退化成单参数注册。
    9 个 API、参数、信封格式全不变，**唯一损失是 caller 追踪**：不记 UID、`laya.bye` 无效、
@@ -329,7 +329,7 @@ Microsoft Store 版 Python、venv、conda、`pip --user` 装的 torch 都不在�
 现在用 `importlib.util.find_spec('torch')`：走真实 `sys.path`，不 import torch（仍然快）。
 候选也不再写死某一台机器的路径，顺序是：
 `LAYA_PYTHON` → `py` → `python` → `python3` → `where python` 的每一条 →
-`%LOCALAPPDATA%\Programs\Python\Python3*` → `C:\Python3*` → `%ProgramFiles%\Python3*`，
+`%LOCALAPPDATA%\Programs\Python\Python3*` → `<Python>` → `%ProgramFiles%\Python3*`，
 逐个探测、第一个真有 torch 的胜出。全都不中时才提示
 `set LAYA_PYTHON=<path to python.exe>`。
 
@@ -366,7 +366,7 @@ Microsoft Store 版 Python、venv、conda、`pip --user` 装的 torch 都不在�
   6 秒上限保住了正常 4 秒握手，又让"没起服务"在一屏之内给出结论。
 * 根目录解析优先 `LAYA_ROOT` 环境变量，其次**从 exe 所在目录向上找**
   （目录里同时有 `laya.py` 和 `models` 即为 laya 根），再其次 `_service.json` 里的 root，
-  最后才回退 `python`。这样整目录搬到 `D:\CoreLibrary\laya` 也只认相对位置。
+  最后才回退 `python`。这样整目录搬到 `<core-lib>\laya` 也只认相对位置。
 * 关窗不再 `StopService`：服务是用户的，demo 只 `SendBye` + `Disconnect`。
 
 ### 六个 demo 的界面
