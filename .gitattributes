@@ -1,0 +1,24 @@
+* text=auto
+*.pas text eol=crlf
+*.inc text eol=crlf
+*.lpr text eol=crlf
+*.lpi text eol=crlf
+*.dpr text eol=crlf
+*.dproj text eol=crlf
+*.lfm text eol=crlf
+*.dfm text eol=crlf
+*.fmx text eol=crlf
+*.md text eol=crlf
+*.txt text eol=crlf
+*.json text eol=crlf
+*.pms text eol=crlf
+*.cfg text eol=crlf
+*.rc text eol=crlf
+*.gitignore text eol=crlf
+*.gitattributes text eol=crlf
+*.jpg binary
+*.png binary
+*.RES binary
+*.res binary
+*.zFont binary
+*.obj binary

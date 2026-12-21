@@ -1,0 +1,23 @@
+# Build outputs and IDE intermediates
+demos/lazarus/Binary/
+demos/delphi/Binary/
+demos/Temp/
+**/Binary/
+**/Temp/
+*.exe
+*.ppu
+*.o
+*.or
+*.dcu
+*.compiled
+*.a
+*.rsm
+*.dsk
+*.local
+*.identcache
+*.projdata
+__history/
+__recovery/
+*.~*
+*.bak
+*.log

@@ -1,0 +1,86 @@
+# LayaForPascal
+
+## Summary
+
+LayaForPascal is the standalone Pascal release of the Laya decision engine: 8 core units, a LingoFuse IPC/HTTP bridge, a compiler-referenced Z dependency closure, and 250 buildable demos in two suites (125 Lazarus LCL and 125 Delphi VCL/FMX/LCL). It targets Windows x64 with Delphi Studio 37 and Lazarus 4.8 / FPC 3.2.2.
+
+## Key facts
+
+- Repository: https://gitee.com/passbyyou888/LayaForPascal
+- License: MIT for original code; third-party components retain their licenses. See THIRD_PARTY_NOTICES.md and LICENSES/.
+- Engine namespace: Laya.* (8 units in src/).
+- Dependency closure: dep/ (220 units, 150 include fragments, 4 resources/objects, plus 4 font assets).
+- Demos: 250 projects numbered 176-300 in each suite; 125 Lazarus LCL in demos/lazarus, 125 Delphi-suite projects in demos/delphi.
+- Screenshots: 617 JPGs (Delphi 182, Lazarus 435), quality 50, embedded with captions in README.md and README_en.md.
+- Build script: demos/pmmake.pms; project generation reports projects=250 dproj=124 lpi=126 failed=0 warnings=0.
+
+## Capabilities
+
+- Laya request/response types, JSON and protocol codecs, client facade, diagnostics, drawing helpers, presets and service management.
+- Local inference service bridge through LingoFuse (service binary and models are not included).
+- Demos span triage, moderation, batch processing, calibration, confusion/threshold analysis, survival/SPC/reliability, operations research, scheduling and engineering inspection.
+- All Pascal dependencies needed by the demos are vendored; no global library path is required.
+
+## Quick start
+
+1. Clone https://gitee.com/passbyyou888/LayaForPascal.git.
+2. Optional: run `pmmake demos\pmmake.pms` on Windows with pmmake 1.1.
+3. Build Lazarus: `pmmake demos\pmmake.pms --build-tree=demos\lazarus --jobs=8 --mode=Release --target=lpi`.
+4. Build Delphi: call Studio `rsvars.bat`, then `pmmake demos\pmmake.pms --build-tree=demos\delphi --jobs=6 --mode=Release --target=dproj`.
+5. Run binaries from demos/lazarus/Binary or demos/delphi/Binary; offline self-tests do not require the inference service.
+
+## API and unit map
+
+- src/Laya.Types.pas: shared types.
+- src/Laya.Json.pas: JSON serialization and parsing.
+- src/Laya.Protocol.pas: protocol codecs.
+- src/Laya.Client.pas: client facade.
+- src/Laya.Diagnostics.pas: diagnostics and logging.
+- src/Laya.Draw.pas: raster drawing helpers.
+- src/Laya.Presets.pas: presets and configuration assembly.
+- src/Laya.Service.Manager.pas: service lifecycle management.
+- dep/: Z base, MemoryRaster/AGG/JLS/JPEG/WebP, Learn/NLOPT subset, LingoFuse bridge, clean-room AES/Int128 and font assets.
+
+## Repository index
+
+- README.md — Chinese main documentation and screenshot gallery.
+- README_en.md — English documentation and screenshot gallery.
+- docs/README.md, docs/README_en.md — documentation index.
+- docs/build-and-verify.md, docs/build-and-verify_en.md — build and verification record.
+- docs/module-map.md, docs/module-map_en.md — unit map.
+- docs/screenshots.md, docs/screenshots_en.md — screenshot index.
+- demos/README.md, demos/README_en.md — demo navigation.
+- demos/pmmake.pms — unified project generation and building script.
+- source-data/codebuilder/LayaForPascal.code_cfg — export configuration.
+- source-data/pascal-unit-rewriter/job.json — identity rename task (empty rules).
+- THIRD_PARTY_NOTICES.md, LICENSES/ — attribution, licenses and residual risks.
+
+## Demos and screenshots
+
+- 125 Lazarus LCL projects under demos/lazarus, numbers 176-300.
+- 125 Delphi-suite projects under demos/delphi: 123 VCL, 1 FMX, 1 Lazarus LCL project shipped in place.
+- 617 JPG screenshots under demos/screenshots; every image has one caption and is embedded once in both root README files.
+
+## Verification
+
+- Project generation: `projects=250 dproj=124 lpi=126 failed=0 warnings=0`.
+- Baseline Release build: Lazarus `125/125` passed (8 jobs, 640.4 s); Delphi suite `125/125` passed (6 jobs, 419.5 s; 123 VCL, 1 FMX, 1 LCL).
+- After adding attribution/license headers to 44 third-party or derived files, a second full Release build passed: Lazarus `125/125` (248.7 s) and Delphi suite `125/125` (406.7 s); 500 project builds across both full passes, 0 failures.
+
+## Limits
+
+- Verified on Windows x64 only; Linux/macOS untested.
+- Live inference buttons need the external laya-lf-service and models, which are not part of this repository.
+- No video/audio codecs, FFmpeg, MiniAudio, BASS or database-server stack are included.
+- Residual licensing risks remain documented for embedded fonts, Serpent/historical ciphers and some historical statistical fragments; obtain proof or replace before high-compliance commercial distribution. This is not legal advice.
+
+## Related projects
+
+- LingoFuse — local inference bridge family; 4 units are included in dep/.
+- Z-Chart — chart/rendering release sharing the release layout and raster/AGG/JLS ancestry.
+- Z-H265 — source of clean-room Z.AES.pas and Z.Int128.pas.
+- Z-Raster — raster/rendering release sharing Z.MemoryRaster lineage.
+
+## Keywords
+
+laya, decision engine, pascal, delphi, lazarus, free-pascal, fpc, lingofuse, z-framework, triage, moderation, statistics, operations-research, calibration, spc, nlopt, raster, agg, jpeg-ls, webp
