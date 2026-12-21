@@ -2,7 +2,7 @@
 
 **A pure-Pascal Laya decision-engine client with 250 demo projects in two suites.** This repository packages the 8 engine units, the LingoFuse bridge, the compiler-referenced Z dependency closure and 125 Lazarus LCL / 125 Delphi-suite demos into a standalone, reproducible source tree for **Delphi 37** and **Free Pascal 3.2.2 / Lazarus 4.8** on Windows x64.
 
-- Repository: <https://gitee.com/passbyyou888/LayaForPascal>
+- Repository: <https://github.com/PassByYou888/LayaForPascal>
 - English documentation is this page; Chinese original: [`README.md`](README.md); machine-readable summary: [`llms.txt`](llms.txt)
 - License: MIT for original code; third-party components keep their own licenses (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/`](LICENSES/))
 
@@ -61,7 +61,7 @@ Alongside the Pascal client and 250 demos, this repository includes both Laya ru
 
 Requirements: Windows x64; Delphi Studio 37.0 or Lazarus 4.8 / FPC 3.2.2; pmmake 1.1 only if regenerating projects. Committed `.lpi` / `.dproj` files can be opened directly.
 
-1. Clone: `git clone git@gitee.com:passbyyou888/LayaForPascal.git`.
+1. Clone: `git clone git@github.com:PassByYou888/LayaForPascal.git`.
 2. Regenerate projects (optional): `pmmake demos\pmmake.pms`.
 3. Build everything (optional; 250 project files are already in the tree):
    - Lazarus: `pmmake demos\pmmake.pms --build-tree=demos\lazarus --jobs=8 --mode=Release --target=lpi`
@@ -136,7 +136,7 @@ Evidence and commands: [`docs/build-and-verify.md`](docs/build-and-verify.md). A
 
 ## Author
 
-老张 (PassByYou888) — 2026. Repository and feedback: <https://gitee.com/passbyyou888/LayaForPascal>.
+老张 (PassByYou888) — 2026. Repository and feedback: <https://github.com/PassByYou888/LayaForPascal>.
 
 ---
 

@@ -26,7 +26,7 @@ pwsh -File build_cpu.ps1 -IcuRoot C:\icu -SkipTests    # 指定外部 ICU 时
 
 ### 2.1 准备 ICU 与可迁移构建
 
-Gitee 仓库按 `.gitignore` 不提交 `icu/`、`build*/` 与已编译二进制，所以全新克隆后先准备 ICU（任选一条）：
+GitHub 仓库按 `.gitignore` 不提交 `icu/`、`build*/` 与已编译二进制，所以全新克隆后先准备 ICU（任选一条）：
 
 ```powershell
 pwsh -File fetch_icu.ps1

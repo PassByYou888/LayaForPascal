@@ -2,7 +2,7 @@
 
 **纯 Pascal 的决策引擎客户端与 250 台双套件示例**——把 Laya 决策引擎的 8 个核心单元、LingoFuse 桥接、Z 体系编译闭包与 125 台 Lazarus LCL / 125 台 Delphi 套件示例整理为可独立编译、可复现、可发布的仓库，面向 **Delphi 37** 与 **Free Pascal 3.2.2 / Lazarus 4.8**（Windows x64）。
 
-- 仓库：<https://gitee.com/passbyyou888/LayaForPascal>
+- 仓库：<https://github.com/PassByYou888/LayaForPascal>
 - 中文文档即本页；英文对应 [`README_en.md`](README_en.md)；机器可读摘要 [`llms.txt`](llms.txt)
 - 许可：原创部分 MIT（第三方组件保留各自许可，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`LICENSES/`](LICENSES/)）
 
@@ -62,7 +62,7 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 
 环境要求：Windows x64；Delphi Studio 37.0 或 Lazarus 4.8 / FPC 3.2.2；重新生成工程需要 pmmake 1.1。已提交的 `.lpi` / `.dproj` 可被 IDE 直接打开，不强制使用 pmmake。
 
-1. 克隆仓库：`git clone git@gitee.com:passbyyou888/LayaForPascal.git`。
+1. 克隆仓库：`git clone git@github.com:PassByYou888/LayaForPascal.git`。
 2. 重新生成工程（可选）：`pmmake demos\pmmake.pms`。
 3. 全量编译（可选，仓库已带 250 个工程文件）：
    - Lazarus：`pmmake demos\pmmake.pms --build-tree=demos\lazarus --jobs=8 --mode=Release --target=lpi`
@@ -137,7 +137,7 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 
 ## 作者
 
-老张（PassByYou888）— 2026。仓库与反馈：<https://gitee.com/passbyyou888/LayaForPascal>。
+老张（PassByYou888）— 2026。仓库与反馈：<https://github.com/PassByYou888/LayaForPascal>。
 
 ---
 
