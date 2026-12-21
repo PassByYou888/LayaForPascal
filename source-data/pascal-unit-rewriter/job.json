@@ -1,0 +1,11 @@
+{
+  "schema": "pascal-unit-rewrite/v1",
+  "name": "LayaForPascal release (namespace kept as Laya.*)",
+  "description": "LayaForPascal 发布轮：Laya 核心单元已经使用统一的 Laya.* 命名空间，用户未指定新的命名空间前缀，按知识库铁律 6（命名权归人类）保持 Laya.*/Z.*/LingoFuse 原文件名与原符号不变。本任务单是空规则模型：units/symbols/custom 均为空，用于声明本轮不发生改名，并作为 PascalRewriteModelCli 留档输入。",
+  "source_dir": "D:\\Temp\\LayaForPascal",
+  "workspace_output": "D:\\Temp\\laya_prp\\LayaForPascal.OX2",
+  "model_output": "D:\\Temp\\laya_prp\\LayaForPascal_Model.OX2",
+  "units": [],
+  "symbols": [],
+  "custom": []
+}
