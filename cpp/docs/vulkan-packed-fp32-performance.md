@@ -2,7 +2,7 @@
 
 These paired measurements use the validated QKV-packing build, preserved with
 its shared libraries. Python runs on the same GPU as Vulkan: CUDA on the RTX PRO
-6000 Blackwell capped at **450 W**, and ROCm on the Radeon 8060S. Plain FP32 and
+NVIDIA GPU, and ROCm on the AMD GPU. Plain FP32 and
 compensated projections each use matching Python FP32 as their baseline.
 
 Each row covers all 250 fixed questions, three warmups and five timed iterations

@@ -185,7 +185,7 @@ end;
 FPC 有两个必须知道的坑：
 
 1. **FPC 3.2.2 会丢弃任何指向"卷根/共享根"的单元路径**（`<core-lib>`、`<system-root>`、
-   `\\fileserver\CoreLibrary\` 全部报 `Path not found`，子目录正常）。所以
+   `<core-lib>\` 全部报 `Path not found`，子目录正常）。所以
    `build_lazarus.ps1` 每次构建前把 `<core-lib>` 根的 `*.pas/*.inc/*.obj`（含
    `Z.MD5_32.obj`/`Z.MD5_64.obj`）增量镜像到
    `demos\Temp\fpc_root`，并把这些路径写进机器级

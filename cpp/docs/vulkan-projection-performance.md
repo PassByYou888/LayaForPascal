@@ -3,7 +3,7 @@
 The additional NVIDIA projection partitions pass all 3,000 fixed-corpus
 comparisons across the three models. Categories match exactly and numeric
 answers differ by at most 0.0001. These timing runs compare native Vulkan FP32
-with Python FP32 on the same RTX PRO 6000 Blackwell, capped at **450 W**.
+with Python FP32 on the same NVIDIA GPU, capped at **450 W**.
 
 Driver 610.43.03; PyTorch 2.11.0+cu130. Each batch setting uses all 250 questions,
 three warmups and five timed iterations per group, alternating execution order.

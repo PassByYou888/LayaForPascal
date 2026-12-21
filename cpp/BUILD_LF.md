@@ -123,7 +123,7 @@ nvcc fatal : A single input file is required for a non-link phase when an output
 
 ### 3.3 实测状态（2026-12-08）
 
-- **编译通过**：TestHost-1，CUDA 12.6.85，`sm_86`，静态 ICU，单文件模式。ggml-cuda 的 145 个
+- **编译通过**：CPU 环境，CUDA 12.6.85，`sm_86`，静态 ICU，单文件模式。ggml-cuda 的 145 个
   `CudaCompile` 单元全部通过，产出 `build-cuda\bin\Release\{laya-lf-service.exe, laya-cli.exe}`
   （228 MB / 197 MB，体积是设备代码，正常）。
 - **依赖确认**（`dumpbin /dependents`）：`cublas64_12.dll`、`cublasLt64_12.dll`、`nvcuda.dll`
@@ -426,7 +426,7 @@ cmake --build <temp>\laya-static --config Release --target laya-lf-service -- /m
 3. `lib64\icudt.lib` 放一个只定义 `icudt77_dat` 符号的桩静态库（850 字节）：
    静态 ICU 的 `udata.cpp` 需要一个数据符号才能链接，真实数据由 13.1 的资源注入。
 
-### 13.3 验收（2026-12-07，本机 TestHost-5）
+### 13.3 验收（2026-12-07，本机 GPU 环境（CUDA））
 
 | 项目 | 结果 |
 |---|---|
@@ -441,7 +441,7 @@ is_urgent 0.019/0.981、frustration 2.08、refund_requested 0.474、churn_risk 0
 唯一差异是 choice 类题目的 `ans_conf` 字段（Python 0.998 / C++ 0.989），
 这是两个实现早有的口径差异，与静态链接无关，静态版与动态 C++ 版完全一致。
 
-### 13.4 部署目录自包含（2026-12-07，TestHost-1）
+### 13.4 部署目录自包含（2026-12-07，CPU 环境）
 
 `demos\lazarus\Binary\` 现在是自包含部署目录：
 
@@ -467,13 +467,13 @@ laya-lf-service.exe --no-idle-exit
 ```
 
 启动横幅应显示 `models=demos\lazarus\Binary\models`。
-实测（TestHost-1，CPU）：无参数启动 → 预载 multilingual 6085 ms；
+实测（CPU 环境，CPU）：无参数启动 → 预载 multilingual 6085 ms；
 `_176 -selftest` attach 2688 ms、predict 4344/4453 ms，
 intent=refund p=0.998 conf=0.989，其余四题与历史静态 C++ / Python 数值一致。
 注意：模型根按 exe 所在目录（GetModuleFileName）解析，与启动时的当前工作目录无关，
 整目录拷贝到别的机器/别的盘后仍可直接运行（LF 四件套 DLL 仍需随 exe 一起带走）。
 
-## 14. CPU 极限优化（2026-12-07，TestHost-5 实测）
+## 14. CPU 极限优化（2026-12-07，GPU 环境（CUDA） 实测）
 
 目标：把 `laya.cpp` 纯 CPU 前向从“比 Python/torch 慢一个数量级”拉到同一水平，且
 仍然交付**单文件静态 exe**（不带 DLL）。全部改动都在 `src/runtime.cpp`、

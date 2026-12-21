@@ -1,6 +1,6 @@
 # AMD Vulkan BF16 performance after parallel scaling scans
 
-Matching-precision Python ROCm and native Vulkan on Radeon 8060S. Each batch
+Matching-precision Python ROCm and native Vulkan on AMD GPU. Each batch
 setting uses all 250 fixed questions, three warmups and five timed iterations
 per request group, alternating execution order. Timing includes tokenization,
 inference and formatting; it excludes model loading and native JSON transport.

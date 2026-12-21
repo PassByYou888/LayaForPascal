@@ -1,6 +1,6 @@
 # NVIDIA Vulkan 16-bit performance
 
-Matching-precision Python CUDA and native Vulkan on RTX PRO 6000 Blackwell capped at 450 W. Each batch
+Matching-precision Python CUDA and native Vulkan on NVIDIA GPU capped at 450 W. Each batch
 setting uses all 250 fixed questions, three warmups and five timed iterations
 per request group, alternating execution order. Timing includes tokenization,
 inference and formatting; it excludes model loading and native JSON transport.

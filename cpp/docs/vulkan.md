@@ -44,7 +44,7 @@ boolean CUDA/CPU constructors remain supported.
 
 Vulkan supports plain FP32 and compensated FP32 (`--tensor-core-fp32`), plus
 mixed FP16 and BF16 on the validated NVIDIA profile described below. AMD FP16
-and BF16 are also validated on Radeon 8060S.
+and BF16 are also validated on AMD GPU.
 `--flash-fp32` remains unsupported.
 
 Compensated FP32 splits each projection input into two FP16 components, computes
@@ -101,7 +101,7 @@ warmed calls separately. The README performance table describes CUDA only.
 Python on both GPUs. [Earlier split/merge measurements](vulkan-fused-performance.md)
 also include native CUDA on RTX. The NVIDIA tables below retain that earlier build.
 
-On an RTX PRO 6000 Blackwell capped at **450 W**, compensated Vulkan FP32
+On an NVIDIA GPU capped at **450 W**, compensated Vulkan FP32
 produced the following warmed questions/second against Python FP32. Each row
 covers the fixed 250-question corpus, with three warmups and five timed runs per
 request group. Both sides run on the same GPU, alternating execution order.
@@ -177,8 +177,8 @@ silently selects another autocast dtype.
 paired performance measurements after validation. A CUDA validation report
 cannot authorize a Vulkan benchmark, even for a binary containing both backends.
 
-Hardware validation is on NVIDIA RTX PRO 6000 Blackwell with driver 610.43.03.
-Plain FP32 also passes all 3,000 public-answer comparisons on AMD Radeon 8060S
+Hardware validation is on NVIDIA GPU with a current driver.
+Plain FP32 also passes all 3,000 public-answer comparisons on AMD GPU
 with Mesa 26.2.2, against Python running on that same AMD GPU through ROCm:
 [AMD validation](measurements/vulkan-amd-fp32.json). Intel devices have not been
 tested in this environment.
@@ -194,7 +194,7 @@ The [compensated FP32 validation](measurements/vulkan-optimized-nvidia.json)
 also passes all 3,000 public-answer comparisons on NVIDIA, with exact categories
 and numeric error at most 0.0001. This gate concerns public answers; raw tensor
 differences remain separate diagnostics. The matrix-level FP32/FP16 test passes
-on both RTX PRO 6000 Blackwell and Radeon 8060S.
+on both NVIDIA GPU and AMD GPU.
 
 The [current compensated FP32 acceptance](measurements/vulkan-compensated-fp32.json)
 passes all 3,000 comparisons on each tested GPU, including AMD against Python
@@ -217,7 +217,7 @@ the additional compensated FP32 projection partitions and their full-model gate.
 
 The native Vulkan graph supports mixed FP16 and BF16 storage, FP32 accumulation,
 affine normalization and residuals. All three models pass the fixed 250-question
-corpus at batches 1, 2, 4 and 8 on RTX PRO 6000 Blackwell against matching-precision
+corpus at batches 1, 2, 4 and 8 on NVIDIA GPU against matching-precision
 Python with PyTorch 2.11 / CUDA 13.0. Categories match exactly; public numeric
 outputs use absolute tolerance 0.0001. See the [combined validation record](measurements/vulkan-nvidia-16bit-validation.json)
 and [projection precision notes](vulkan-projection-precision.md).
@@ -234,7 +234,7 @@ the validated native build with matching-precision Python.
 
 ## FP16 and BF16 on AMD
 
-Production FP16 and BF16 each pass all 3,000 fixed-corpus comparisons on Radeon 8060S:
+Production FP16 and BF16 each pass all 3,000 fixed-corpus comparisons on AMD GPU:
 all three models, 250 questions each, at batches 1, 2, 4 and 8. Categories and
 numeric outputs meet the matching-precision Python ROCm acceptance contract.
 BF16 raw outputs also match exactly; FP16 has raw action differences at batch 1

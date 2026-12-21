@@ -1,12 +1,12 @@
 # Vulkan projection precision
 
-Low-precision projection results depend on where intermediate sums are rounded. The NVIDIA plan table covers the 20 biased and unbiased weight geometries used by the three models, with 1–8192 input columns. FP16 and BF16 selected identical plans in 327,680 synthetic measurements with PyTorch 2.11 / CUDA 13.0 on RTX PRO 6000 Blackwell.
+Low-precision projection results depend on where intermediate sums are rounded. The NVIDIA plan table covers the 20 biased and unbiased weight geometries used by the three models, with 1–8192 input columns. FP16 and BF16 selected identical plans in 327,680 synthetic measurements with PyTorch 2.11 / CUDA 13.0 on NVIDIA GPU.
 
 Plans distinguish unsplit products, parallel partitions with either FP32 or low-precision partials, and serial partitions that round the running sum after every partition. For parallel biased projections, the stored-product flag selects rounding before adding bias. For serial projections, that same measured flag identifies the separate-bias algorithm, which adds bias to the first partition; the other serial algorithm adds it to the last partition. Cancellation probes distinguish these positions: first and last products are +1 and -1, with a quarter-ULP bias that is lost only when added to the first partition. All 72 measured serial range representatives pass this check in both precisions. These are geometry-based rules; no question-specific corrections are used.
 
 The bias-first correction also makes every captured intermediate of a failing multilingual BF16 batch of four match exactly. Operator tests cover first-partition, last-partition, and post-storage bias on NVIDIA and AMD.
 
-The combined native runtime passes all 6,000 fixed-corpus comparisons on RTX PRO 6000 Blackwell: English, multilingual and typed-decisions, each in FP16 and BF16, at batches 1, 2, 4 and 8. Categories match exactly and numeric public outputs differ by at most 0.0001. The [combined validation record](measurements/vulkan-nvidia-16bit-validation.json) identifies the tested binaries, weights, corpus and Python environment. Raw tensors remain diagnostic and can differ even when public answers pass.
+The combined native runtime passes all 6,000 fixed-corpus comparisons on NVIDIA GPU: English, multilingual and typed-decisions, each in FP16 and BF16, at batches 1, 2, 4 and 8. Categories match exactly and numeric public outputs differ by at most 0.0001. The [combined validation record](measurements/vulkan-nvidia-16bit-validation.json) identifies the tested binaries, weights, corpus and Python environment. Raw tensors remain diagnostic and can differ even when public answers pass.
 
 Batched BF16 scalar heads use 64-element FP32 partial dot products to limit cancellation error before final rounding. FP16 retains its original reduction order. The combined regression checks both policies together. AMD uses a separate projection policy described below.
 
@@ -67,7 +67,7 @@ throughput gain from packing across all three models in FP16 and BF16 on NVIDIA.
 
 AMD FP16 production inference passes all 3,000 fixed-corpus comparisons across
 English, multilingual and typed-decisions at batches 1, 2, 4 and 8 against
-matching-precision Python on the Radeon 8060S
+matching-precision Python on the AMD GPU
 ([validation record](measurements/vulkan-amd-fp16-runtime-validation.json)).
 FP16 logits match exactly; some batch-1 raw action values differ by up to 4.0.
 All public numeric answers still meet absolute tolerance 0.0001.

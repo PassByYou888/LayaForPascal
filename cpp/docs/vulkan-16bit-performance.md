@@ -1,7 +1,7 @@
 # Vulkan 16-bit performance
 
 These warmed measurements compare native Vulkan with matching-precision Python
-on RTX PRO 6000 Blackwell capped at **450 W**. All measured groups pass exact
+on NVIDIA GPU capped at **450 W**. All measured groups pass exact
 categories and numeric absolute tolerance 0.0001. The [combined correctness gate](measurements/vulkan-nvidia-16bit-validation.json)
 covers all three models and both precisions, as do these timing runs.
 

@@ -1,6 +1,6 @@
 # Fused normalization-rounding performance
 
-Warmed native Vulkan comparisons on RTX PRO 6000 Blackwell capped at **450 W**.
+Warmed native Vulkan comparisons on NVIDIA GPU capped at **450 W**.
 Each row covers all 250 fixed questions, three warmups and five timed iterations
 per request group, alternating the two builds. Loading and native JSON transport
 are excluded. Both builds retain their own shared libraries. Background services

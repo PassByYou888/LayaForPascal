@@ -10,7 +10,7 @@ inference and formatting; model loading and native JSON transport are excluded.
 No other builds or GPU tests ran during these measurements. Background services
 remained running, so this is not an exclusive-machine claim.
 
-## AMD Radeon 8060S Graphics
+## AMD GPU Graphics
 
 Mesa 26.2.2-arch3.2; PyTorch 2.11.0+rocm7.13.0 (HIP 7.13.99004).
 Rates are questions/second.
@@ -30,9 +30,9 @@ Rates are questions/second.
 | typed-decisions | 4 | 13.6 | 22.8 | 1.67× |
 | typed-decisions | 8 | 11.8 | 20.7 | 1.76× |
 
-## NVIDIA RTX PRO 6000 Blackwell Workstation Edition
+## NVIDIA GPU Workstation Edition
 
-Power capped at **450 W**, driver 610.43.03; PyTorch 2.11.0+cu130.
+Power capped at **450 W**, a current driver; PyTorch 2.11.0+cu130.
 Rates are questions/second.
 
 | Model | Batch | Python FP32 | Vulkan compensated FP32 | Speedup |

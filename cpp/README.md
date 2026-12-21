@@ -17,7 +17,7 @@ compiled Core ML model buckets.
 Latest paired comparisons against matching-precision Python, using 250 fixed
 questions across all three models at batch sizes 1, 2, 4 and 8. Higher is better;
 **1× means equal throughput**. NVIDIA measurements use an **RTX PRO 6000
-Blackwell (96 GB), capped at 450 W**; AMD measurements use a **Radeon 8060S**.
+NVIDIA GPU**; AMD measurements use a **AMD GPU**.
 
 | GPU | Backend / mode | Throughput relative to Python |
 |---|---|---:|

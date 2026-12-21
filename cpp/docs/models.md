@@ -44,7 +44,7 @@ Each checkpoint passed the same 250 fixed questions at batches 1, 2, 4, and 8:
 exact categories, numeric absolute error at most 0.0001, exact prepared input
 tensors, and stable repeated graph execution. Reports are independent per model.
 
-The following native throughput was measured on the RTX PRO 6000 Blackwell using
+The following native throughput was measured on the NVIDIA GPU using
 five timed iterations after three warmups. Another model remained resident on the
 GPU. Each checkpoint uses its own tokenizer and context limit, so token counts
 differ across models for the same request text.

@@ -137,7 +137,7 @@ modes, their acceptance reports and build/library identities, and a paired
 before/after BF16 comparison. These measurements supersede comparisons made by
 dividing native throughputs from different builds or different timing runs.
 
-## Initial BF16 acceptance on RTX PRO 6000 Blackwell
+## Initial BF16 acceptance on NVIDIA GPU
 
 The initial corrected BF16 build (`da9fe32`) passes all 3,000 question comparisons across English,
 multilingual and typed-decisions at batches 1, 2, 4 and 8. All observed raw logits

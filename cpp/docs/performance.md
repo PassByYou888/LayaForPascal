@@ -3,8 +3,8 @@
 Latest recorded measurements for each comparison, across all three models and
 the 250 fixed questions at batches 1, 2, 4 and 8. Rates are questions/second.
 
-NVIDIA: RTX PRO 6000 Blackwell (96 GB), capped at **450 W**.
-AMD: Radeon 8060S, with same-GPU Python ROCm baselines.
+NVIDIA: NVIDIA GPU (96 GB), capped at **450 W**.
+AMD: AMD GPU, with same-GPU Python ROCm baselines.
 
 Each comparison alternates execution order, with three warmups and five timed
 iterations per request group. Timing includes preprocessing, inference and output

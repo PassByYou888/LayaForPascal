@@ -1,6 +1,6 @@
 # Native CUDA and Vulkan BF16 performance
 
-Warmed comparisons on RTX PRO 6000 Blackwell capped at **450 W**, using all 250
+Warmed comparisons on NVIDIA GPU capped at **450 W**, using all 250
 fixed questions at each batch size, three warmups and five timed iterations per
 group. The harness alternates execution order and checks exact categories and
 numeric absolute tolerance 0.0001. Model loading and JSON transport are excluded.
