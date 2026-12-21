@@ -21,3 +21,15 @@ __recovery/
 *.~*
 *.bak
 *.log
+
+# Laya Python/C++ runtime artifacts and downloaded model weights
+python/models/
+python/logs/
+cpp/models/
+cpp/icu/
+cpp/build*/
+cpp/deploy-cuda/
+cpp/laya-lf-service.exe
+**/__pycache__/
+*.pyc
+.pytest_cache/

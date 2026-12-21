@@ -36,12 +36,24 @@ The release tree was exported from the mother library and assembled as an audita
 ## Repository layout
 
 - `src/` — 8 `Laya.*.pas` engine units.
+- `python/` — the Laya Python runtime system (`laya.py`/`laya.cmd`, `py/layaservice` bridge, `vendor`, the `laya/` engine checkout, `scripts/fetch_models.py` and `download_models.py`). It defaults to the ModelScope mirrors `PassByYou888/laya*` and fills missing checkpoints on first start.
+- `cpp/` — the Laya C++ source system (`CMakeLists.txt`, `src/`, `include/`, `LF/`, `scripts/`, `docs/`, `tests/` and vendored source `third_party/`). `scripts/download_model.py` defaults to the ModelScope mirror.
+- `download_models.py` — unified root downloader (`--target python|cpp|all`) delegating to both systems.
 - `dep/` — compiler-referenced closure (220 units, 150 include fragments and 4 resource/object files, plus 4 font assets and 2 README pages); see `dep/README_en.md`.
 - `demos/lazarus/`, `demos/delphi/`, `demos/screenshots/`, `demos/pmmake.pms` — two 125-demo suites, 617 screenshots and the unified project script.
 - `docs/` — build verification, unit map and screenshot index in Chinese and English.
 - `source-data/` — CodeBuilder config, identity PascalUnitRewriter task and notes.
 - `LICENSES/`, `LICENSE`, `THIRD_PARTY_NOTICES.md` — original license, third-party attribution, full texts and residual risks.
 - `.scb_manifest`, `.gitignore`, `.gitattributes` — export manifest, build-output ignores and line-ending/binary attributes.
+
+## Laya Python / C++ systems and model downloads
+
+Alongside the Pascal client and 250 demos, this repository includes the two source systems from the working drive. Model weights stay outside Git and are fetched from the author's public ModelScope repositories:
+
+- **Python system `python/`** — `laya.cmd` / `python laya.py` starts the service; the engine now resolves its default checkpoints from ModelScope and fetches missing files into `python/models` on first start (`LAYA_AUTO_FETCH=0` disables this). `python download_models.py --target python` or `python python/scripts/fetch_models.py --check` can also be used. Layout: `python/models/laya`, `laya-multilingual`, `laya-typed-decisions`.
+- **C++ system `cpp/`** — CMake project, `src/`, `include/`, `LF/`, `scripts/`, `tests/` and vendored `third_party/`; the 842 MB service executable, ICU static libraries and CUDA build directories are not committed. `cpp/scripts/download_model.py` defaults to `--source modelscope`; `python download_models.py --target cpp` writes the C++ layout under `cpp/models/laya` (english at the root, `multilingual` and `typed-decisions` in subdirectories). Prepare ICU via `cpp/fetch_icu.ps1` or the system ICU before building.
+- **ModelScope mirrors** — [PassByYou888/laya](https://www.modelscope.cn/models/PassByYou888/laya), [PassByYou888/laya-multilingual](https://www.modelscope.cn/models/PassByYou888/laya-multilingual), [PassByYou888/laya-typed-decisions](https://www.modelscope.cn/models/PassByYou888/laya-typed-decisions). The downloads are public; no credentials are stored in this repository.
+- **Unified entry point** — `python download_models.py` (default `--target all`), `python download_models.py --target python --check`, `python download_models.py --target cpp --check`.
 
 ## Quick start
 

@@ -36,6 +36,9 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 ## 仓库结构
 
 - `src/` — 8 个 `Laya.*.pas` 核心引擎单元。
+- `python/` — Laya Python 运行体系（`laya.py`/`laya.cmd`、`py/layaservice` 桥接、`vendor`、`laya/` 引擎源码副本、`scripts/fetch_models.py` 与 `download_models.py`）；默认模型来源为 ModelScope 镜像 `PassByYou888/laya*`，首次启动缺模型时自动断点续传补齐。
+- `cpp/` — Laya C++ 源码体系（`CMakeLists.txt`、`src/`、`include/`、`LF/`、`scripts/`、`docs/`、`tests/` 与随仓源码 `third_party/`）；模型下载器 `scripts/download_model.py` 默认走 ModelScope 镜像。
+- `download_models.py` — 仓库根统一下载入口，`--target python|cpp|all` 分别调用两套体系的下载脚本。
 - `dep/` — 编译期真实依赖闭包（220 单元 + 150 片段 + 4 个资源/目标文件，另含 4 个字体资产与 2 个说明页）；第三方来源与许可见 `dep/README.md`。
 - `demos/lazarus/`、`demos/delphi/`、`demos/screenshots/`、`demos/pmmake.pms` — 两套 125 台 demo、617 张截图与统一工程脚本。
 - `docs/` — 构建验证记录、单元地图、截图索引（中英文）。
@@ -43,6 +46,15 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 - `LICENSES/`、`LICENSE`、`THIRD_PARTY_NOTICES.md` — 原创许可、第三方归属、许可全文与残余风险披露。
 - `.scb_manifest` — SourceCodeBuilderTool 导出的逐文件清单（供核对导出树）。
 - `.gitignore`、`.gitattributes` — 排除构建产物并固定文本/二进制换行与属性。
+
+## Laya Python / C++ 体系与模型下载
+
+本仓库除 Pascal 客户端与 250 台 demo 外，还收纳了 U 盘两套完整源码体系，模型权重不进入 Git，统一从本账号 ModelScope 公开仓库获取：
+
+- **Python 体系 `python/`**：`laya.cmd` / `python laya.py` 可直接启动服务；引擎里的默认模型解析已从 HuggingFace 改为 ModelScope 镜像，首次启动发现 `python/models` 缺少 checkpoint 时会自动下载（`LAYA_AUTO_FETCH=0` 可关闭）；也可单独执行 `python download_models.py --target python` 或 `python python/scripts/fetch_models.py --check`。布局为 `python/models/laya`、`laya-multilingual`、`laya-typed-decisions`。
+- **C++ 体系 `cpp/`**：包含 CMake 工程、`src/`、`include/`、`LF/`、`scripts/`、`tests/` 与源码化 `third_party/`；提交树不包含 842 MB 的服务二进制、ICU 静态库与 CUDA 构建目录。`cpp/scripts/download_model.py` 默认 `--source modelscope`，`python download_models.py --target cpp` 等价于按 C++ 布局下载到 `cpp/models/laya`（english 在根，multilingual 与 typed-decisions 在子目录）；构建前按 `cpp/fetch_icu.ps1` 或系统 ICU 准备依赖。
+- **ModelScope 镜像仓库**：[PassByYou888/laya](https://www.modelscope.cn/models/PassByYou888/laya)、[PassByYou888/laya-multilingual](https://www.modelscope.cn/models/PassByYou888/laya-multilingual)、[PassByYou888/laya-typed-decisions](https://www.modelscope.cn/models/PassByYou888/laya-typed-decisions)。公开仓库下载不需要在仓库里写入任何账号密码或 Token。
+- **统一入口**：`python download_models.py`（默认 `--target all`）、`python download_models.py --target python --check`、`python download_models.py --target cpp --check`。
 
 ## 快速开始
 

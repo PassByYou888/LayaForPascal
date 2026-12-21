@@ -78,6 +78,12 @@
 - 来源：母体光栅库字体生成流程，原始字体名称与许可记录未留档。
 - 处理：保留运行所需资源并在本文件与 README 风险清单明确披露；商业发布前应补充授权证明，或换用许可明确的开源字体重新生成。
 
+### 1.12 Laya Python 与 Laya C++ 体系
+
+- `python/laya/` 为上游 Laya Python 运行时副本，Apache-2.0（Copyright (c) Convai Innovations，全文见 `python/laya/LICENSE`）；本仓库修改了默认模型解析与下载路径（`python/laya/laya/model_source.py`、`agent.py`、`router.py`、`onnx_agent.py`、`train.py`、`serve.py`、`revisions.py`、`evals_cli.py`、`train_cli.py`）并新增 `python/py/layaservice` 的首次启动 ModelScope 补齐逻辑；修改后的文件保留原归属声明。`python/scripts/fetch_models.py`、`python/download_models.py` 为本次新增的模型下载脚本。
+- `cpp/` 为上游 Laya C++ 运行时，MIT（Copyright (c) 2026 Lars Karlslund，全文见 `cpp/LICENSE`）；本仓库修改了 `cpp/scripts/download_model.py` 的默认模型来源为 ModelScope 并补充配置文件下载，新增 `cpp/download_models.py`、根目录 `download_models.py`。随仓 `cpp/third_party/ggml`（MIT）与 `cpp/third_party/cpp-httplib`（MIT）保留各自 `LICENSE`；`cpp/third_party/laya-cpp` 来自上游 Laya 项目（Apache-2.0）。
+- 模型权重不进入本仓库：`PassByYou888/laya`、`PassByYou888/laya-multilingual`、`PassByYou888/laya-typed-decisions` 为公开的 ModelScope 仓库；下载脚本不写入任何密码或 Token。
+
 ## 2. 许可兼容性与分发口径
 
 - AGG 2.4、MIT、BSD-3-Clause、Apache-2.0、IJG 与 MIT 原创代码可以并存；各组件保留原归属与许可声明。
