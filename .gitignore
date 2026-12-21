@@ -24,6 +24,7 @@ __recovery/
 
 # Laya Python/C++ runtime artifacts and downloaded model weights
 python/models/
+/models/
 python/logs/
 cpp/models/
 cpp/icu/

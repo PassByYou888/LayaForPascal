@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
+#include <filesystem>
 
 int main(int argc, char** argv) {
     try {
@@ -71,7 +72,14 @@ int main(int argc, char** argv) {
         if (server && (!input_file.empty() || raw || prepare))
             throw std::invalid_argument("--server cannot be combined with --input, --raw or --prepare");
         if (http_option && !server) throw std::invalid_argument("HTTP options require --server");
-        if (variant!="english") model=(std::filesystem::path(model)/variant).string();
+        if (variant!="english") {
+            std::error_code ec;
+            std::filesystem::path base(model);
+            std::filesystem::path flat = base.parent_path() / (std::string("laya-") + variant);
+            std::filesystem::path nested = base / variant;
+            if (std::filesystem::exists(flat / "model.safetensors", ec)) model = flat.string();
+            else model = nested.string();
+        }
         laya::agent agent(model, backend, precision, flash, tensor_core, allow_truncation);
         std::cerr << "Ready: " << agent.backend_name() << " (" << agent.device_name() << ")\n";
         if (server) {

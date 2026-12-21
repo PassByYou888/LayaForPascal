@@ -5,22 +5,23 @@
 The three checkpoints live in the public ModelScope repositories
 ``PassByYou888/laya``, ``PassByYou888/laya-multilingual`` and
 ``PassByYou888/laya-typed-decisions``.  This script is the single entry point
-for both source systems in this repository:
+for both source systems in this repository and writes one shared model store
+at ``<repo>/models``:
 
-* ``--target python`` uses ``python/scripts/fetch_models.py`` and writes the
-  flat layout ``python/models/laya``, ``laya-multilingual`` and
-  ``laya-typed-decisions``.
-* ``--target cpp`` uses ``cpp/scripts/download_model.py`` and writes the C++
-  layout ``cpp/models/laya`` with ``multilingual`` / ``typed-decisions``
-  subdirectories.
-* ``--target all`` (default) does both.
+* ``<repo>/models/laya``, ``laya-multilingual`` and ``laya-typed-decisions``
+  are used by the Python runtime (``python/laya.py``) via its shared ``models/`` fallback.
+* ``<repo>/models/laya-multilingual`` and ``laya-typed-decisions`` are resolved
+  by the C++ service via the flat layout (``--layout flat --dest <repo>/models``).
+  Both backends read the same downloaded weights.
 
 Examples::
 
     python download_models.py
+    python download_models.py --check
     python download_models.py --target python --check
     python download_models.py --target cpp --check
-    python download_models.py --target python --only laya-multilingual
+    python download_models.py --only laya-multilingual
+    python download_models.py --dest D:/laya_models
 """
 from __future__ import annotations
 
@@ -30,6 +31,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_MODELS = os.path.join(HERE, "models")
 
 
 def _run(argv) -> int:
@@ -48,33 +50,29 @@ def main(argv=None) -> int:
     ap.add_argument("--only", action="append",
                     choices=("laya", "laya-multilingual", "laya-typed-decisions"),
                     help="Python checkpoint to fetch (repeatable)")
-    ap.add_argument("--dest", default=None,
-                    help="override model root (only with a single --target)")
+    ap.add_argument("--dest", default=DEFAULT_MODELS,
+                    help="shared model root (default: <repo>/models)")
     args = ap.parse_args(argv)
-
-    if args.dest and args.target == "all":
-        ap.error("--dest requires --target python or --target cpp")
+    dest = os.path.abspath(args.dest)
 
     ok = True
     if args.target in ("python", "all"):
-        cmd = [sys.executable, os.path.join(HERE, "python", "scripts", "fetch_models.py")]
+        cmd = [sys.executable, os.path.join(HERE, "python", "scripts", "fetch_models.py"),
+               "--dest", dest]
         if args.check:
             cmd.append("--check")
         if args.force:
             cmd.append("--force")
-        if args.dest:
-            cmd.extend(["--dest", args.dest])
         for name in args.only or []:
             cmd.extend(["--only", name])
         ok = (_run(cmd) == 0) and ok
 
     if args.target in ("cpp", "all"):
         cmd = [sys.executable, os.path.join(HERE, "cpp", "scripts", "download_model.py"),
-               "--source", "modelscope", "--variant", args.variant]
+               "--source", "modelscope", "--variant", args.variant,
+               "--layout", "flat", "--dest", dest]
         if args.check:
             cmd.append("--check")
-        if args.dest:
-            cmd.extend(["--dest", args.dest])
         ok = (_run(cmd) == 0) and ok
 
     return 0 if ok else 1

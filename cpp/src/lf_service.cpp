@@ -197,21 +197,38 @@ request parse_request(const std::string& text) {
 
 // ---------------------------------------------------------------- variants
 // "laya" is the English checkpoint in the Python service; laya.cpp calls the
-// same directory models/laya. multilingual and typed-decisions live one level
-// below it, so one root serves both services.
+// same directory models/laya.  Two layouts are accepted under --models:
+//
+//   flat (shared with Python, root download_models.py):
+//     models/laya  models/laya-multilingual  models/laya-typed-decisions
+//   legacy nested:
+//     models/laya  models/laya/multilingual  models/laya/typed-decisions
+//
+// The flat layout is preferred when both exist, so one model store serves both
+// Python and C++ without downloading the weights twice.
 fs::path variant_dir(const std::string& variant) {
     fs::path root = g_models_root;
-    if (variant.empty() || variant == "english") return root / "laya";
+    std::error_code ec;
+    if (variant.empty() || variant == "english" || variant == "laya") return root / "laya";
+    std::string flat_name = variant == "multilingual" ? "laya-multilingual" :
+                            variant == "typed-decisions" ? "laya-typed-decisions" :
+                            std::string();
+    if (!flat_name.empty()) {
+        fs::path flat = root / flat_name;
+        if (fs::exists(flat / "model.safetensors", ec)) return flat;
+        fs::path nested = root / "laya" / variant;
+        if (fs::exists(nested / "model.safetensors", ec)) return nested;
+        if (fs::is_directory(flat, ec)) return flat;
+        return nested;
+    }
     return root / "laya" / variant;
 }
 
 std::vector<std::string> available_variants() {
     std::vector<std::string> out;
-    const fs::path base = g_models_root / "laya";
     std::error_code ec;
-    if (fs::exists(base / "model.safetensors", ec)) out.push_back("english");
-    for (const char* name : {"multilingual", "typed-decisions"}) {
-        if (fs::exists(base / name / "model.safetensors", ec)) out.push_back(name);
+    for (const char* name : {"english", "multilingual", "typed-decisions"}) {
+        if (fs::exists(variant_dir(name) / "model.safetensors", ec)) out.push_back(name);
     }
     return out;
 }
@@ -260,6 +277,7 @@ json handle_health() {
     data["loaded"] = loaded;
     data["loaded_devices"] = loaded_devices;
     data["default_model"] = g_default_variant;
+    data["auto_fetch"] = false;  // native service reads files; run download_models.py first
     data["device_requested"] = device_mode_name(g_requested_device);
     data["backend"] = g_backend_label;
     data["cuda_available"] = g_cuda_devices > 0;
@@ -512,9 +530,39 @@ std::string exe_directory() {
     return ".";
 }
 
+bool looks_like_models_root(const fs::path& dir) {
+    std::error_code ec;
+    if (!fs::is_directory(dir, ec)) return false;
+    for (const char* rel : {"laya/model.safetensors",
+                            "laya-multilingual/model.safetensors",
+                            "laya-typed-decisions/model.safetensors",
+                            "laya/multilingual/model.safetensors",
+                            "laya/typed-decisions/model.safetensors"}) {
+        if (fs::exists(dir / rel, ec)) return true;
+    }
+    return false;
+}
+
+fs::path discover_models_root(const fs::path& here) {
+    std::error_code ec;
+    fs::path cur = fs::absolute(here, ec);
+    if (ec) cur = here;
+    for (int depth = 0; depth < 8 && !cur.empty(); ++depth) {
+        fs::path candidate = cur / "models";
+        if (looks_like_models_root(candidate)) return candidate;
+        fs::path parent = cur.parent_path();
+        if (parent == cur) break;
+        cur = parent;
+    }
+    fs::path local = here / "models";
+    if (!fs::exists(local, ec) && fs::exists(here / ".." / "models", ec))
+        return fs::absolute(here / ".." / "models", ec);
+    return fs::absolute(local, ec);
+}
+
 void usage() {
     std::cout << "laya-lf-service [options]\n"
-                 "  --models DIR         checkpoint root (default: <exe>/../models or <exe>/models)\n"
+                 "  --models DIR         checkpoint root (default: nearest models/ above the exe; flat or nested layout)\n"
                  "  --variant NAME       english | multilingual | typed-decisions (default multilingual)\n"
                  "  --endpoint ADDR      LingoFuse address (default ipc:laya_service)\n"
                  "  --cuda               force CUDA; exit 7 when no device is visible\n"
@@ -529,9 +577,7 @@ void usage() {
 
 bool parse(options& o, int argc, char** argv) {
     const std::string here = exe_directory();
-    o.models = fs::path(here) / "models";
-    if (!fs::exists(o.models) && fs::exists(fs::path(here) / ".." / "models"))
-        o.models = fs::path(here) / ".." / "models";
+    o.models = discover_models_root(fs::path(here));
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
         if (a == "--help" || a == "-h") {

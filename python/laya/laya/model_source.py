@@ -138,8 +138,21 @@ def _project_root() -> Optional[str]:
     return None
 
 
+def _has_checkpoint_data(root: str) -> bool:
+    for local_name in DIR_NAMES.values():
+        if os.path.isfile(os.path.join(root, local_name, "model.safetensors")):
+            return True
+    return False
+
+
 def default_models_root() -> str:
-    """Local checkpoint root: ``LAYA_MODELS``, or the launcher's models dir."""
+    """Local checkpoint root.
+
+    Order: ``LAYA_MODELS``, then the launcher's configured ``models_root``,
+    then a shared ``models/`` directory next to a ``python/`` source tree.
+    The shared fallback keeps a Gitee checkout's two backends on one copy of
+    the weights (the root ``download_models.py`` writes there).
+    """
     env = os.environ.get("LAYA_MODELS")
     if env:
         return os.path.abspath(env)
@@ -148,8 +161,16 @@ def default_models_root() -> str:
         cfg = _read_json(os.path.join(root, "laya_src.json"))
         rel = cfg.get("models_root")
         if isinstance(rel, str) and rel:
-            return os.path.abspath(rel if os.path.isabs(rel) else os.path.join(root, rel))
-        return os.path.join(root, "models")
+            candidate = os.path.abspath(rel if os.path.isabs(rel) else os.path.join(root, rel))
+        else:
+            candidate = os.path.join(root, "models")
+        if _has_checkpoint_data(candidate):
+            return candidate
+        if os.path.basename(root).lower() == "python":
+            shared = os.path.abspath(os.path.join(os.path.dirname(root), "models"))
+            if _has_checkpoint_data(shared):
+                return shared
+        return candidate
     return os.path.join(os.path.expanduser("~"), ".cache", "laya", "models")
 
 

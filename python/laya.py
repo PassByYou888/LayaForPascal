@@ -44,11 +44,14 @@ def _explain_missing_dependency(exc: Exception) -> int:
     """Turn the usual "no torch" failure into something actionable."""
     sys.stderr.write(
         "\n[laya.py] cannot start the service: %s: %s\n\n"
-        "This launcher needs an interpreter that has torch + transformers +\n"
-        "lingofuse installed. On this machine that is C:\\Python314:\n\n"
-        "    C:\\Python314\\python.exe \"%s\"\n\n"
-        "Run it from the X:\\laya directory (or with --health) to see the\n"
-        "exact module that is missing.\n" % (type(exc).__name__, exc, os.path.abspath(__file__))
+        "This launcher needs Python 3.10+ with torch + transformers + safetensors +\n"
+        "huggingface_hub + numpy + vegaml + cryptography and the bundled LingoFuse\n"
+        "package. Install the Python dependencies, for example:\n\n"
+        "    \"%s\" -m pip install torch --index-url https://download.pytorch.org/whl/cpu\n"
+        "    \"%s\" -m pip install \"transformers>=4.48\" safetensors huggingface_hub numpy vegaml cryptography\n\n"
+        "Run \"%s\" --health from the launcher directory to see the exact missing module.\n"
+        % (type(exc).__name__, exc, sys.executable, sys.executable,
+           os.path.join(HERE, "laya.py"))
     )
     return 2
 

@@ -32,11 +32,20 @@ p.add_argument('--revision', default='1c5edc17a7acd8701df6fc341c0d179f1c62c982')
 p.add_argument('--variant', choices=['english', 'multilingual', 'typed-decisions', 'all'], default='english')
 p.add_argument('--source', choices=['modelscope', 'hf'], default='modelscope',
                help='modelscope = PassByYou888/laya* mirror (default, stdlib only); hf = HuggingFace via hf-mirror')
-p.add_argument('--dest', default=None, help='model store root (default: <repo>/models/laya)')
+p.add_argument('--dest', default=None,
+               help='model store root (default: <repo>/models/laya; with --layout flat: <repo>/models)')
+p.add_argument('--layout', choices=['nested', 'flat'], default='nested',
+               help='nested = models/laya/{english,multilingual,typed-decisions} (default); '
+                    'flat = models/laya, laya-multilingual, laya-typed-decisions (shared with Python)')
 p.add_argument('--check', action='store_true', help='verify local model files without downloading')
 a = p.parse_args()
 variants = ['english', 'multilingual', 'typed-decisions'] if a.variant == 'all' else [a.variant]
-root = Path(a.dest).resolve() if a.dest else Path(__file__).resolve().parents[1] / 'models' / 'laya'
+if a.dest:
+    root = Path(a.dest).resolve()
+elif a.layout == 'flat':
+    root = Path(__file__).resolve().parents[2] / 'models'
+else:
+    root = Path(__file__).resolve().parents[1] / 'models' / 'laya'
 
 # ----------------------------------------------------------------------
 # ModelScope mirror (stdlib only)
@@ -106,19 +115,22 @@ def _ms_fetch(repo, rel, dest, size):
     return False
 
 
-def _variant_dir(variant):
+def _variant_dir(variant, layout=None):
+    target_layout = layout or a.layout
+    if target_layout == 'flat':
+        return root / ('laya' + ('' if variant == 'english' else '-' + variant))
     return root if variant == 'english' else root / variant
 
 
-def _missing_files(variant):
-    sub = _variant_dir(variant)
+def _missing_files(variant, layout=None):
+    sub = _variant_dir(variant, layout)
     return [rel for rel in MS_FILES if not (sub / rel).is_file() or (sub / rel).stat().st_size <= 0]
 
 
-def download_modelscope(variant):
+def download_modelscope(variant, layout=None):
     repo = MS_REPOS[variant]
-    sub = _variant_dir(variant)
-    missing = _missing_files(variant)
+    sub = _variant_dir(variant, layout)
+    missing = _missing_files(variant, layout)
     if not missing:
         rev_file = sub / 'REVISION'
         if not rev_file.exists():

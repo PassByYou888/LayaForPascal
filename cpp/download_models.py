@@ -2,9 +2,10 @@
 # -*- coding: utf-8 -*-
 """Download Laya C++ checkpoints from ModelScope (PassByYou888/laya*).
 
-Thin wrapper around scripts/download_model.py.  Defaults to --source modelscope
-and --variant all; explicit flags (--variant english, --check, --dest DIR,
---source hf) are forwarded unchanged.
+Thin wrapper around scripts/download_model.py.  Defaults to --source modelscope,
+--variant all, --layout flat and the shared repository-root ``models/``
+directory; explicit flags (--variant english, --layout nested, --dest DIR,
+--check, --source hf) are forwarded unchanged.
 """
 from __future__ import annotations
 
@@ -25,6 +26,10 @@ def main(argv=None) -> int:
         args = ["--source", "modelscope"] + args
     if "--variant" not in args:
         args = ["--variant", "all"] + args
+    if "--layout" not in args and not any(a.startswith('--layout=') for a in args):
+        args = ["--layout", "flat"] + args
+    if not any(a == '--dest' or a.startswith('--dest=') for a in args):
+        args = ['--dest', os.path.join(os.path.dirname(HERE), 'models')] + args
     return subprocess.call([sys.executable, SCRIPT] + args)
 
 

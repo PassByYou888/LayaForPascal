@@ -166,22 +166,6 @@ def ensure_lingofuse_importable() -> str:
     return os.path.dirname(os.path.abspath(lingofuse.__file__))
 
 
-def models_root(explicit: Optional[str] = None) -> str:
-    """Directory that holds one sub-directory per checkpoint."""
-    if explicit:
-        return os.path.abspath(explicit)
-    env = os.environ.get("LAYA_MODELS")
-    if env:
-        return os.path.abspath(env)
-    cfg = _read_json(os.path.join(repo_root(), "laya_src.json"))
-    rel = cfg.get("models_root")
-    if isinstance(rel, str) and rel:
-        # A relative value is resolved against the library root, so the whole
-        # python tree stays movable to another drive or machine.
-        return os.path.abspath(rel if os.path.isabs(rel) else os.path.join(repo_root(), rel))
-    return os.path.join(repo_root(), "models")
-
-
 # Checkpoint name -> sub-directory under models_root. The keys are laya's own
 # registry names, so ``model="english"`` in a request keeps working.
 CHECKPOINT_DIRS = {
@@ -190,13 +174,60 @@ CHECKPOINT_DIRS = {
     "typed-decisions": "laya-typed-decisions",
 }
 
+# Keep in sync with laya.model_source.MODEL_FILES. A checkpoint is only usable
+# when every file below is present and non-empty; checking model.safetensors
+# alone hid partial copies (for example a missing config.json).
+REQUIRED_MODEL_FILES = (
+    "model.safetensors",
+    "rl_agent_config.json",
+    "config.json",
+    "configuration.json",
+    "encoder/config.json",
+    "tokenizer/tokenizer.json",
+    "tokenizer/tokenizer_config.json",
+)
+
+
+def _has_checkpoint_data(root: str) -> bool:
+    for sub in CHECKPOINT_DIRS.values():
+        if os.path.isfile(os.path.join(root, sub, "model.safetensors")):
+            return True
+    return False
+
+
+def models_root(explicit: Optional[str] = None) -> str:
+    """Directory that holds one sub-directory per checkpoint."""
+    if explicit:
+        return os.path.abspath(explicit)
+    env = os.environ.get("LAYA_MODELS")
+    if env:
+        return os.path.abspath(env)
+    root = repo_root()
+    cfg = _read_json(os.path.join(root, "laya_src.json"))
+    rel = cfg.get("models_root")
+    if isinstance(rel, str) and rel:
+        candidate = os.path.abspath(rel if os.path.isabs(rel) else os.path.join(root, rel))
+    else:
+        candidate = os.path.join(root, "models")
+    if not _has_checkpoint_data(candidate) and os.path.basename(root).lower() == "python":
+        shared = os.path.abspath(os.path.join(os.path.dirname(root), "models"))
+        if _has_checkpoint_data(shared):
+            return shared
+    return candidate
+
 
 def checkpoint_dirs(root: str) -> dict:
-    """Map checkpoint name -> local directory, keeping only the ones present."""
+    """Map checkpoint name -> local directory, keeping only complete checkpoints."""
     out = {}
     for name, sub in CHECKPOINT_DIRS.items():
         path = os.path.join(root, sub)
-        if os.path.isfile(os.path.join(path, "model.safetensors")):
+        complete = True
+        for rel in REQUIRED_MODEL_FILES:
+            fp = os.path.join(path, rel.replace("/", os.sep))
+            if not os.path.isfile(fp) or os.path.getsize(fp) <= 0:
+                complete = False
+                break
+        if complete:
             out[name] = path
     return out
 

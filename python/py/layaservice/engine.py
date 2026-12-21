@@ -93,16 +93,29 @@ class Engine:
         return self._laya
 
     def _ensure_models(self) -> None:
-        """Fill missing checkpoints from the ModelScope mirror on first start."""
+        """Fill missing or partial checkpoints from the ModelScope mirror."""
         dirs = self.checkpoints()
         if len(dirs) >= len(config.CHECKPOINT_DIRS) or not config.auto_fetch_enabled():
             return
-        missing = [name for name in config.CHECKPOINT_DIRS if name not in dirs]
-        print("[laya.service] missing checkpoints %s; fetching from ModelScope..." % ", ".join(missing), flush=True)
+        incomplete = []
+        for name, sub in config.CHECKPOINT_DIRS.items():
+            base = os.path.join(self.models_root, sub)
+            ok = True
+            for rel in config.REQUIRED_MODEL_FILES:
+                fp = os.path.join(base, rel.replace("/", os.sep))
+                if not os.path.isfile(fp) or os.path.getsize(fp) <= 0:
+                    ok = False
+                    break
+            if not ok:
+                incomplete.append(name)
+        if not incomplete:
+            return
+        print("[laya.service] missing/incomplete checkpoints %s; fetching from ModelScope..."
+              % ", ".join(incomplete), flush=True)
         config.ensure_laya_importable()
         from laya.model_source import ensure_models  # noqa: WPS433
 
-        ensure_models(dest_root=self.models_root, verbose=True)
+        ensure_models(dest_root=self.models_root, names=incomplete, verbose=True)
 
     def _build_router(self):
         laya = self._import_laya()
