@@ -187,6 +187,8 @@ tokenizer\tokenizer_config.json
 调用同一套 ModelScope 下载逻辑补齐 `PassByYou888/laya*`（断点续传，已有完整文件直接跳过）；
 严格离线环境可设 `LAYA_AUTO_FETCH=0` 关闭自动下载。
 
+在 Gitee 仓库里更推荐从仓库根运行 `python download_models.py`：它默认把三套权重写到仓库根共享目录 `models/`，Python 版从 `python/` 启动时会自动回退读取 `..\models`，C++ 版也读取同一个目录，避免同一份权重下两份。单独运行本目录脚本时仍默认写到 `python\models`，可用 `--dest ..\models` 指定共享目录。
+
 ```bat
 cd /d python\scripts
 

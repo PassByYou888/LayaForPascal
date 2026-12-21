@@ -38,3 +38,12 @@
 
 - 逐项归属见 `THIRD_PARTY_NOTICES.md`；许可全文在 `LICENSES/`；`dep/README*.md` 明确依赖闭包不是全部原创。
 - 已采用洁净版 AES/Int128；仍保留的字体、Serpent 与部分历史实现残余风险已在 README 与 notices 中披露。
+
+## 7. Laya Python/C++ 接口修复与双后端实测（2026-12-21）
+
+- Python 源树（`U:\laya`）：补齐缺失 checkpoint 文件检测（7 个必需文件）、共享上级 `models/` 回退、可移植依赖提示；`laya.py --health` 与 `--selftest` 真实推理通过（`rc=0`，输出 `refund p=0.997` 等）。实测硬链接三套权重后删除 `laya-multilingual` 的 `config.json`/`configuration.json`，`Engine._ensure_models()` 自动从 ModelScope 补齐并恢复三套 checkpoint。
+- Python LingoFuse 服务：`selftest_lf.py` 调用 `laya.echo/catalog/route/predict`（冷 7710 ms、热 384 ms）全部 `ok`。
+- C++ 源树（`U:\laya.cpp`）：`lf_service.cpp` 支持扁平/嵌套模型布局并向上 8 层发现 `models/`，`main.cpp` 优先扁平 `laya-<variant>`，`download_model.py` 新增 `--layout nested|flat`。重编 `laya-lf-service.exe` 与 `laya-cli.exe` 后，扁平模型目录服务 `health/predict` 与 CLI 推理均通过；下载器嵌套/扁平 `--check` 三套全 `ready`。
+- 主工程（`D:\Temp\LayaForPascal`）：同步上述接口修改；根 `download_models.py` 默认共享 `<repo>/models`，对共享测试模型 `--check` 返回 0；`README.md`/`README_en.md` 写明 C++（追求效率/GPU，自行编译）与 Python（纯 CPU 最快，需装 Python 附加库见 Laya 文档）选择，并补 Demo 编译/运行支撑说明。
+- 运行支撑：新增 `demos/runtime/`（`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`、`copy_runtime.ps1/.cmd`）与对应许可文本；执行拷贝脚本到两套 `Binary/` 后，示例 `_176_Laya_Triage_LCL.exe -selftest` 与 `_176_Laya_Triage_VCL.exe -selftest` 分别在 Python 服务和 C++ 服务下实测 `exit=0`，日志含 5 条预测并生成运行截图。
+- 全量编译复核：`pmmake` 重新生成 250 工程 `failed=0`；Lazarus Release `tree=125 ok=125 failed=0 elapsed=125.2s`；Delphi 套件 Release `tree=125 ok=125 failed=0 elapsed=390.5s`。合计 250 台 Demo 全通过。

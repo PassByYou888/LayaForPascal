@@ -36,11 +36,11 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 ## 仓库结构
 
 - `src/` — 8 个 `Laya.*.pas` 核心引擎单元。
-- `python/` — Laya Python 运行体系（`laya.py`/`laya.cmd`、`py/layaservice` 桥接、`vendor`、`laya/` 引擎源码副本、`scripts/fetch_models.py` 与 `download_models.py`）；默认模型来源为 ModelScope 镜像 `PassByYou888/laya*`，首次启动缺模型时自动断点续传补齐。
+- `python/` — Laya Python 运行体系（`laya.py`/`laya.cmd`、`py/layaservice` 桥接、`vendor`、`laya/` 引擎源码副本、`scripts/fetch_models.py` 与 `download_models.py`）；默认模型来源为 ModelScope 镜像 `PassByYou888/laya*`，首次启动缺模型或不完整时自动断点续传补齐。
 - `cpp/` — Laya C++ 源码体系（`CMakeLists.txt`、`src/`、`include/`、`LF/`、`scripts/`、`docs/`、`tests/` 与随仓源码 `third_party/`）；模型下载器 `scripts/download_model.py` 默认走 ModelScope 镜像。
-- `download_models.py` — 仓库根统一下载入口，`--target python|cpp|all` 分别调用两套体系的下载脚本。
+- `download_models.py` — 仓库根统一下载入口，`--target python|cpp|all` 分别调用两套体系的下载脚本，默认共用仓库根 `models/`。
 - `dep/` — 编译期真实依赖闭包（220 单元 + 150 片段 + 4 个资源/目标文件，另含 4 个字体资产与 2 个说明页）；第三方来源与许可见 `dep/README.md`。
-- `demos/lazarus/`、`demos/delphi/`、`demos/screenshots/`、`demos/pmmake.pms` — 两套 125 台 demo、617 张截图与统一工程脚本。
+- `demos/lazarus/`、`demos/delphi/`、`demos/screenshots/`、`demos/runtime/`、`demos/pmmake.pms` — 两套 125 台 demo、617 张截图、LingoFuse 运行时 DLL 支撑与统一工程脚本。
 - `docs/` — 构建验证记录、单元地图、截图索引（中英文）。
 - `source-data/` — CodeBuilder 配置、空规则 PascalUnitRewriter 任务单与说明。
 - `LICENSES/`、`LICENSE`、`THIRD_PARTY_NOTICES.md` — 原创许可、第三方归属、许可全文与残余风险披露。
@@ -49,12 +49,14 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 
 ## Laya Python / C++ 体系与模型下载
 
-本仓库除 Pascal 客户端与 250 台 demo 外，还收纳了 U 盘两套完整源码体系，模型权重不进入 Git，统一从本账号 ModelScope 公开仓库获取：
+本仓库除 Pascal 客户端与 250 台 demo 外，还收纳了 Laya 的两套运行体系；模型权重不进入 Git，两套后端共用仓库根目录的 `models/`，统一从本账号 ModelScope 公开仓库获取。
 
-- **Python 体系 `python/`**：`laya.cmd` / `python laya.py` 可直接启动服务；引擎里的默认模型解析已从 HuggingFace 改为 ModelScope 镜像，首次启动发现 `python/models` 缺少 checkpoint 时会自动下载（`LAYA_AUTO_FETCH=0` 可关闭）；也可单独执行 `python download_models.py --target python` 或 `python python/scripts/fetch_models.py --check`。布局为 `python/models/laya`、`laya-multilingual`、`laya-typed-decisions`。
-- **C++ 体系 `cpp/`**：包含 CMake 工程、`src/`、`include/`、`LF/`、`scripts/`、`tests/` 与源码化 `third_party/`；提交树不包含 842 MB 的服务二进制、ICU 静态库与 CUDA 构建目录。`cpp/scripts/download_model.py` 默认 `--source modelscope`，`python download_models.py --target cpp` 等价于按 C++ 布局下载到 `cpp/models/laya`（english 在根，multilingual 与 typed-decisions 在子目录）；构建前按 `cpp/fetch_icu.ps1` 或系统 ICU 准备依赖。
+- **后端怎么选**：追求效率、吞吐、批量或需要 GPU（CUDA）时选 **C++ 版 `cpp/`**，需要自己用 CMake 编译库和 `laya-lf-service.exe`（Windows 构建脚本 `build_cpu.ps1` / `build_cuda.ps1`，依赖 VS2022 C++、CMake、ICU，CUDA 另需 NVIDIA 驱动与 Toolkit）；纯 CPU 运行、想最快落地或不想编译时选 **Python 版 `python/`**，纯 CPU 下 Python 路径开箱即用，但需要先安装 Python 附加库（见下）。两套后端暴露同样的九个 `laya.*` API，同一个 `ipc:laya_service` 端点二选一启动，Pascal demo 和客户端库无需改代码。
+- **Python 版 `python/` 与附加库**：需要 Windows x64 + Python 3.10+（实测 3.14），并安装运行依赖 `torch`、`transformers`、`safetensors`、`huggingface_hub`、`numpy`、`vegaml`、`cryptography`（`transformers` 会带入 `tokenizers` 等）。CPU 版 torch 建议走官方 CPU 源：`python -m pip install -U torch --index-url https://download.pytorch.org/whl/cpu`，再执行 `python -m pip install -U "transformers>=4.48" safetensors huggingface_hub numpy vegaml cryptography`。然后用 `python\laya.cmd` 或 `python laya.py` 启动；引擎默认从 ModelScope 镜像解析 checkpoint，首次启动发现 `models/`（或 `python/models/`）缺文件或不完整时自动补齐，`LAYA_AUTO_FETCH=0` 可关闭自动下载。详细版本与排障见 [`python/INSTALL.md`](python/INSTALL.md) 和 [`python/README.md`](python/README.md)。
+- **C++ 版 `cpp/`**：包含 CMake 工程、`src/`、`include/`、`LF/`、`scripts/`、`tests/` 与源码化 `third_party/`；提交树不包含服务二进制、ICU 静态库与 CUDA 构建目录。构建与运行说明见 [`cpp/BUILD_LF.md`](cpp/BUILD_LF.md)；`cpp/scripts/download_model.py` 默认 `--source modelscope`，服务启动时从 exe 所在目录向上查找最近的 `models/`（兼容共享扁平布局 `models/laya`、`models/laya-multilingual`、`models/laya-typed-decisions` 与旧嵌套布局 `models/laya/{multilingual,typed-decisions}`），也可显式传 `--models DIR`。GPU 运行优先 `laya-lf-service.exe --auto --variant multilingual`（有 CUDA 设备即用 GPU，无设备时日志明确说明并回落 CPU；`--cuda` 无设备则退出码 7）。
 - **ModelScope 镜像仓库**：[PassByYou888/laya](https://www.modelscope.cn/models/PassByYou888/laya)、[PassByYou888/laya-multilingual](https://www.modelscope.cn/models/PassByYou888/laya-multilingual)、[PassByYou888/laya-typed-decisions](https://www.modelscope.cn/models/PassByYou888/laya-typed-decisions)。公开仓库下载不需要在仓库里写入任何账号密码或 Token。
-- **统一入口**：`python download_models.py`（默认 `--target all`）、`python download_models.py --target python --check`、`python download_models.py --target cpp --check`。
+- **统一下载入口**：`python download_models.py`（默认 `--target all`，写入 `<repo>/models`），`python download_models.py --check` 校验，`--target python|cpp` 只调用对应后端脚本，`--only laya-multilingual` / `--variant` 可筛选，`--dest DIR` 可改共享模型根。单独使用时 Python 为 `python python/scripts/fetch_models.py [--check]`，C++ 为 `python cpp/scripts/download_model.py --variant all [--check]`（默认嵌套布局；加 `--layout flat` 写共享扁平布局）。
+- **Demo 编译与运行支撑**：250 台工程由 `pmmake demos\pmmake.pms` 统一生成，编译期依赖闭包（`Z.MemoryRaster.*`、`Z.DrawEngine`、`Z.Agg.*`、`Z.JLS.*`、JPEG/WebP、`Z.Learn.*`、LingoFuse 桥接单元与字体资源）已在 `dep/` 中随仓提供；运行时需要把 `demos/runtime/` 里的 `LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll` 放到 demo 可执行文件同目录（`demos\runtime\copy_runtime.cmd` 会复制到 `demos\lazarus\Binary` 与 `demos\delphi\Binary`）。demo 只连接服务、不自行拉起服务：先启动 Python 或 C++ 服务监听 `ipc:laya_service`，再运行 demo；`-selftest` 用于自动附着、预测与截图验证。
 
 ## 快速开始
 
@@ -65,7 +67,7 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 3. 全量编译（可选，仓库已带 250 个工程文件）：
    - Lazarus：`pmmake demos\pmmake.pms --build-tree=demos\lazarus --jobs=8 --mode=Release --target=lpi`
    - Delphi：先 `call "<Studio>\bin\rsvars.bat"`，再 `pmmake demos\pmmake.pms --build-tree=demos\delphi --jobs=6 --mode=Release --target=dproj`
-4. 运行：`demos/lazarus/Binary/*.exe` 或 `demos/delphi/Binary/*.exe`；离线自测可加 `-selftest`（需要在线判定的按钮另起 `laya-lf-service` 并配置对应端点）。
+4. 运行前先执行 `demos\runtime\copy_runtime.cmd` 把四个 LingoFuse DLL 复制到 `Binary` 目录；再运行 `demos/lazarus/Binary/*.exe` 或 `demos/delphi/Binary/*.exe`。离线自测可加 `-selftest`；在线预测前需先启动 Python 或 C++ 的 `laya-lf-service` 并监听 `ipc:laya_service`。
 
 ## 单元地图
 

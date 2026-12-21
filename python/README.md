@@ -48,7 +48,7 @@ python\laya.cmd --preload --device cpu --verbose
 
 ```
 宿主 .exe (Delphi/Lazarus)
-   │  Laya.Client  ── lingofuse_import.pas / lingofuse_helper.pas  (X:\lingofuse\pascal)
+   │  Laya.Client  ── lingofuse_import.pas / lingofuse_helper.pas  (dep/（随仓桥接单元）)
    ▼
 LingoFuse 端点 ipc:laya_service
    ▼
@@ -178,8 +178,8 @@ end;
 ## 4. 编译
 
 * **Delphi**：`demos\Build\build_delphi.ps1 <proj>.dproj`，脚本会 `rsvars.bat`
-  之后调 msbuild，并把 `X:\;X:\render;X:\ObjectData;X:\h264;python\pascal;X:\lingofuse\pascal`
-  拼成 `DCC_UnitSearchPath`。工程文件里不写路径，路径全在 IDE 全局参数/脚本里。
+  之后调 msbuild；本仓库已把 `src/`、`dep/` 作为相对单元路径写入 `demos/pmmake.pms`，
+  工程文件里不写机器相关绝对路径。
 * **Lazarus / FPC 3.2.2**：`build_lazarus.ps1 <proj>.lpi`。
 
 FPC 有两个必须知道的坑：
@@ -406,7 +406,7 @@ demo 的第二次连接正好撞上退出，窗口看起来"打开就退了"。
 | 后端 | 起法 | attach | predict 往返 |
 |---|---|---|---|
 | Python（本目录） | `laya.cmd` 或 `python laya.py` | 2781 ms | 14875 ms（含 torch 冷启动） |
-| C++（`U:\laya.cpp`） | `laya-lf-service.exe --models U:\laya.cpp\models --variant multilingual` | 2782 ms | 4531 ms |
+| C++（`cpp`） | `laya-lf-service.exe --models models/ --variant multilingual` | 2782 ms | 4531 ms |
 
 两版返回的逐题结果一致（intent=refund 0.998 / is_urgent noul 0.019 / frustration 2.08 /
 refund_requested 0.474 / churn_risk 0.020）。所以 `ipc:laya_service` 上挂谁，对
@@ -418,11 +418,12 @@ demo 和 Pascal 库都是透明的：协议、九个 API、信封、`meta` 字�
 
 换后端的顺序：先停掉上一个（同一 endpoint 只能有一个服务端），再起下一个，
 然后 demo 里点【连接服务】或重开。C++ 版的构建、部署、踩坑见
-`U:\laya.cpp\BUILD_LF.md`。
+`cpp/BUILD_LF.md`。
 
-注意：C++ 版的 `--models` 要指向含 `laya\` 子目录的根（`U:\laya.cpp\models`），
-不能直接指本目录的 `models`——两边的模型目录命名不同（`laya\multilingual` vs `laya-multilingual`）。
-如果以后要让 C++ 版直接吃本目录的模型布局，需要给 `lf_service.cpp` 加一层变体名映射。
+模型布局已统一：仓库根共享目录 `models/` 采用扁平布局（`laya`、`laya-multilingual`、
+`laya-typed-decisions`）。Python 版启动时会自动回退读取上一级 `models/`；C++ 服务会从
+exe 所在目录向上查找最近的 `models/`，同时支持扁平布局和旧嵌套布局
+（`laya/multilingual`、`laya/typed-decisions`），不需要再手工转换目录。
 ### 14.1 C++ 版现在是单文件 exe（2026-12-07 静态化）
 
 `demos\Binary\laya-lf-service.exe` 已改为静态链接：33.8 MB，
@@ -433,10 +434,11 @@ demo 和 Pascal 库都是透明的：协议、九个 API、信封、`meta` 字�
 起法与以前一模一样，demo 侧零改动：
 
 ```
-cd /d demos\Binary
-laya-lf-service.exe --models U:\laya.cpp\models --variant multilingual --no-idle-exit
+cd /d demos\lazarus\Binary
+..\..\runtime\copy_runtime.cmd
+laya-lf-service.exe --variant multilingual --no-idle-exit
 ```
 
 静态化前后同一批 demo 的数值逐位不变（`_176` intent 0.998/0.989、is_urgent 0.019/0.981、
 frustration 2.08、refund_requested 0.474、churn_risk 0.020；`_178` 6/6 全中）。
-重建命令：`build_static.ps1`，细节见 `U:\laya.cpp\BUILD_LF.md` 第 13 节。
+重建命令：`build_static.ps1`，细节见 `cpp/BUILD_LF.md` 第 13 节。

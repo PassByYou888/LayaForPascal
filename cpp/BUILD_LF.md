@@ -1,6 +1,6 @@
 # laya.cpp native build (CPU / CUDA) + LingoFuse service
 
-本目录是 laya 的 **C++ 实现**（lkarlslund/laya.cpp 原生树 + ggml 后端），和 `U:\laya`
+本目录是 laya 的 **C++ 实现**（lkarlslund/laya.cpp 原生树 + ggml 后端），和 `python/`
 的 Python 实现并列：两者读同一份 safetensors、在同一 endpoint 上回答同一套 `laya.*`
 API，Pascal demo 不需要改代码就能在两者之间切换。
 
@@ -24,14 +24,22 @@ pwsh -File build_cpu.ps1
 pwsh -File build_cpu.ps1 -IcuRoot C:\icu -SkipTests    # 指定外部 ICU 时
 ```
 
-### 2.1 拷走即编译（当前默认行为）
+### 2.1 准备 ICU 与可迁移构建
 
-整棵树里已经带了 `icu\static`（ICU 77.1 静态库 + `icudt77l.dat`），所以：
+Gitee 仓库按 `.gitignore` 不提交 `icu/`、`build*/` 与已编译二进制，所以全新克隆后先准备 ICU（任选一条）：
 
 ```powershell
-copy U:\laya.cpp D:\somewhere\laya.cpp     # 连同 icu 一起拷，models 不必拷
-cd D:\somewhere\laya.cpp
-pwsh -File build_cpu.ps1                   # 零参数，直接出 exe
+pwsh -File fetch_icu.ps1
+Expand-Archive C:\icu\icu4c-77_1-Win64-MSVC2022.zip -DestinationPath C:\icu -Force
+cd cpp
+pwsh -File build_cpu.ps1 -IcuRoot C:\icu
+```
+
+如果本机目录里已有 `icu\static`（ICU 77.1 静态库 + `icudt77l.dat`），可直接 `pwsh -File build_cpu.ps1` 零参数构建：
+
+```powershell
+cd cpp
+pwsh -File build_cpu.ps1                   # 带 icu\static 时自动发现并产出单文件
 ```
 
 脚本自己解决四件事，不需要记住任何绝对路径：
@@ -75,7 +83,7 @@ pwsh -File build_cuda.ps1
 pwsh -File build_cuda.ps1 -CudaArch 61 -CudaPath "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA"
 ```
 
-- **零参数就能跑**：ICU 从树内 `icu\static` 自动发现，生成器按机器能力自动选择。
+- **先准备 ICU**：同第 2 节 `fetch_icu.ps1` + `-IcuRoot`；若树内有 `icu\static` 会自动发现。生成器按机器能力自动选择。
 - `-CudaArch` 默认是**肥二进制** `52;60;61;75;86;89;52-virtual`：Maxwell（GTX 9xx /
   TITAN X）、Pascal（GTX 10 系 / P40）、Turing（RTX 20xx）、Ampere（RTX 30xx / A 系）、
   Ada（RTX 40xx）都有 SASS，外加 `compute_52` PTX 让更新的卡还能 JIT。
@@ -144,8 +152,8 @@ nvcc fatal : A single input file is required for a non-link phase when an output
   服务这个编译单元没继承到宏。已修正（CMakeLists 给 `laya-lf-service` 补了同一宏）。
 - 第三行不是 `backend=CUDA` 时，`--auto` 会**明确**在 stdout/stderr 各打一条告警并说明
   回落原因；`--cuda` 则不会回落到 CPU（无卡直接退出码 7）。
-- 还有一处容易漏：`S:\LayaPascal_Demo` 的 demo 只"连接"服务、从不自己拉起进程，
-  而操作员默认启动的是 `X:\laya` 里的 **Python** 服务（纯 CPU）。要让 demo 吃到 GPU，
+- 还有一处容易漏：`demos\lazarus` / `demos\delphi` 的 demo 只"连接"服务、从不自己拉起进程，
+  而操作员默认启动的是 `python` 里的 **Python** 服务（纯 CPU）。要让 demo 吃到 GPU，
   就得改起 `laya-lf-service.exe --auto`（同一个 `ipc:laya_service` 端点，九个 API 同名）。
 
 
@@ -162,40 +170,43 @@ pwsh -File generate_vs_cuda.ps1 -CudaArch 89 -IcuRoot C:\icu
 
 ## 5. 模型
 
-C++ 实现直接读 **safetensors**，不需要 ONNX/GGUF 转换：
+C++ 实现直接读 **safetensors**，不需要 ONNX/GGUF 转换。仓库根 `download_models.py` 默认把三套权重写到共享扁平布局：
 
 ```
-U:\laya.cpp\models\laya\                 english
-U:\laya.cpp\models\laya\multilingual\    multilingual
-U:\laya.cpp\models\laya\typed-decisions\ typed-decisions
+models/laya/                 english
+models/laya-multilingual/    multilingual
+models/laya-typed-decisions/ typed-decisions
 ```
 
-和 `U:\laya\models\` 的内容一致，用 `--models` 指过去也行（见下）。
+`cpp/scripts/download_model.py` 单独运行时默认写旧嵌套布局 `models/laya/{english,multilingual,typed-decisions}`；加 `--layout flat` 写共享扁平布局。两种布局 C++ 服务都能直接读取，用 `--models` 可显式指定模型根。exe 启动时默认从所在目录向上查找最近的 `models/`（最多 8 层），有 `--models` 时优先用它。
 
-下载 / 换机器时二选一（都是从 ModelScope 下，镜像仓库由本机上传、与上游权重一致）：
+下载 / 换机器时从 ModelScope 下，镜像仓库由作者上传、与上游权重一致：
 
 ```powershell
-# 1) Python 服务库自带的脚本（三个 checkpoint 全下到 U:\laya\models）
-C:\Python314\python.exe U:\laya\scripts\fetch_models.py
+# 仓库根统一入口：两套后端共用仓库根 models/（默认扁平布局）
+python download_models.py
+python download_models.py --check
 
-# 2) laya.cpp 自带的脚本（直接下成 models\laya 布局；--source modelscope 走镜像）
-C:\Python314\python.exe U:\laya.cpp\scripts\download_model.py --source modelscope --variant all
+# 只走 C++ 下载脚本（默认嵌套布局；--layout flat 写共享扁平布局）
+python cpp/scripts/download_model.py --source modelscope --variant all
+python cpp/scripts/download_model.py --source modelscope --variant all --layout flat --dest ..\models
 ```
 
 镜像仓库：[PassByYou888/laya](https://www.modelscope.cn/models/PassByYou888/laya) /
 [laya-multilingual](https://www.modelscope.cn/models/PassByYou888/laya-multilingual) /
 [laya-typed-decisions](https://www.modelscope.cn/models/PassByYou888/laya-typed-decisions)。
+Python 版首次启动若发现 `models/` 中 checkpoint 缺失或不完整，会自动从同一组 ModelScope 仓库补齐；C++ 服务不自动下载，启动前先运行下载脚本。
 
 ## 6. 运行 service
 
 ```powershell
-U:\laya.cpp\build-cpu\bin\Release\laya-lf-service.exe --variant multilingual --endpoint ipc:laya_service
-U:\laya.cpp\build-cuda\bin\Release\laya-lf-service.exe --cuda --variant multilingual
+cpp\build-cpu\bin\Release\laya-lf-service.exe --variant multilingual --endpoint ipc:laya_service
+cpp\build-cuda\bin\Release\laya-lf-service.exe --cuda --variant multilingual
 ```
 
 | 参数 | 说明 |
 |---|---|
-| `--models DIR` | checkpoint 根（下面应含 `laya\`），默认 exe 同级 `models` 或 `..\models` |
+| `--models DIR` | checkpoint 根（扁平或嵌套布局均可；含 `laya\` 或 `laya-multilingual\`），默认从 exe 向上查找最近的 `models` |
 | `--variant NAME` | `english` / `multilingual` / `typed-decisions`，默认 `multilingual` |
 | `--endpoint ADDR` | 默认 `ipc:laya_service`，**与 Python 版相同**，二选一启动 |
 | `--cpu` / `--cuda` / `--auto` | 后端选择，默认 **`--auto`**：有可见 CUDA 设备就上 GPU，没有就走 CPU（并在日志里说明）。`--cuda` 不会静默回落，无设备直接退出码 7 |
@@ -214,7 +225,7 @@ laya.echo    laya.ping     laya.bye      laya.shutdown
 
 ## 7. 部署到 demo 目录
 
-`S:\LayaPascal_Demo\Binary\` 里已经放了一份 CPU 预编译产物：
+编译产出（或本机部署目录）通常包含：
 
 ```
 laya-lf-service.exe  laya-cli.exe  laya.dll  ggml.dll  ggml-base.dll  ggml-cpu.dll
@@ -224,7 +235,7 @@ icuuc77.dll  icuin77.dll  icudt77.dll
 ICU 的 DLL 直接拷在 exe 旁边，**不依赖 PATH**（实测过）。启动示例：
 
 ```powershell
-S:\LayaPascal_Demo\Binary\laya-lf-service.exe --models U:\laya.cpp\models --variant multilingual
+demos\lazarus\Binary\laya-lf-service.exe --models cpp\models --variant multilingual
 ```
 
 `--models` 必须显式给：那个目录下没有 `models\`，默认探测会落空。
@@ -236,7 +247,7 @@ S:\LayaPascal_Demo\Binary\laya-lf-service.exe --models U:\laya.cpp\models --vari
 
 ### 7.1 CUDA 便携包
 
-`U:\laya.cpp\deploy-cuda\` 是"拷走就能跑"的 GPU 运行集，内容与用法见同目录
+`cpp\deploy-cuda\` 是"拷走就能跑"的 GPU 运行集，内容与用法见同目录
 `README-cuda.txt`：
 
 ```
@@ -245,11 +256,11 @@ LingoFuse64.dll       z_ipc_64.dll      mimalloc64.dll   mimalloc-redirect.dll
 start-cuda.cmd        README-cuda.txt
 ```
 
-模型走 `.\models` 或 `..\models` 探测（在 `U:\laya.cpp\deploy-cuda` 里正好命中上级的
-`U:\laya.cpp\models`）。`start-cuda.cmd` 用 `--cuda` 启动：宁可退出码 7 也不静默用 CPU。
+模型走 `.\models` 或 `..\models` 探测（在 `cpp\deploy-cuda` 里正好命中上级的
+`cpp\models`）。`start-cuda.cmd` 用 `--cuda` 启动：宁可退出码 7 也不静默用 CPU。
 
 换 Python 版时，先停掉 C++ 服务（同一 endpoint 只能有一个），再
-`python U:\laya\laya.py`；demo 只管连 `ipc:laya_service`，看不出后端换了语言。
+`python python\laya.py`；demo 只管连 `ipc:laya_service`，看不出后端换了语言。
 注意：**默认 Python 服务是纯 CPU**，想要 GPU 就必须起 C++ CUDA 版那份。
 
 ## 8. 实测记录（本机，2026-12-07）
@@ -262,7 +273,7 @@ start-cuda.cmd        README-cuda.txt
 | `laya.echo`（中文载荷） | 100 ms 往返，字节原样返回 |
 | `laya.predict`（2 个问题，中文 state） | 803 ms 往返，服务端推理 669~720 ms |
 | `laya.cli` 单条推理 | 366 ms（模型已热） |
-| 从 `S:\LayaPascal_Demo\Binary` 启动 | 正常，ICU 从同目录加载 |
+| 从 `demos\lazarus\Binary` 启动 | 正常，ICU 从同目录加载 |
 | CUDA 构建 | 未实测（本机无 CUDA toolkit） |
 
 ## 9. 构建时踩到的三个坑（已修在源码/CMake 里）
@@ -289,13 +300,13 @@ pwsh -File clean.ps1 -Force
 
 ## 11. 双后端验收：同一个 Pascal demo 挂两版服务（2026-12-07 实测）
 
-验收口径：`S:\LayaPascal_Demo\Binary\_176_Laya_Triage_VCL.exe -selftest`
+验收口径：`demos\lazarus\Binary\_176_Laya_Triage_VCL.exe -selftest`
 是同一个可执行文件，只在外面换服务端进程，demo 不重编译、不改参数、不改 endpoint。
 
 | 后端 | 启动方式 | attach | predict 往返 | 返回 |
 |---|---|---|---|---|
-| Python | `python U:\laya\laya.py`（需 `C:\LF` 在 PATH） | 2781 ms | 14875 ms（含 torch 首次预热） | 5 answers，model=`laya-rl-agent` |
-| C++ | `laya-lf-service.exe --models U:\laya.cpp\models --variant multilingual` | 2782 ms | 4531 ms | 5 answers，model=`laya-rl-agent` |
+| Python | `python python\laya.py`（需 `demos\runtime` 在 PATH） | 2781 ms | 14875 ms（含 torch 首次预热） | 5 answers，model=`laya-rl-agent` |
+| C++ | `laya-lf-service.exe --models cpp\models --variant multilingual` | 2782 ms | 4531 ms | 5 answers，model=`laya-rl-agent` |
 | C++（Delphi 全量重编后再测） | 同上 | 2765 ms | 4218 ms | 同上，逐题分数完全一致 |
 
 两版逐题结果一致：intent=refund p=0.998 conf=0.989、is_urgent noul=0.019 conf=0.981、
@@ -338,8 +349,8 @@ demo 不启动服务，只连 `ipc:laya_service`。
 
 | 面 | 命令 | 结果 |
 |---|---|---|
-| Delphi Win64 | `pwsh -File S:\LayaPascal_Demo\Build\build_delphi.ps1 <proj> -Config Release` | `_176/_177/_178/_180/_181` 全部 exit 0（0 error，只有既有 warning） |
-| FPC / Lazarus | `pwsh -File S:\LayaPascal_Demo\Build\build_lazarus.ps1 _179_Laya_Health_LCL\_179_Laya_Health_LCL.lpi` | `[build_lazarus] ok`，出 `Binary\_179_Laya_Health_LCL.exe`，17 warning / 21 hint |
+| Delphi Win64 | `pwsh -File demos\build\build_delphi.ps1 <proj> -Config Release` | `_176/_177/_178/_180/_181` 全部 exit 0（0 error，只有既有 warning） |
+| FPC / Lazarus | `pwsh -File demos\build\build_lazarus.ps1 _179_Laya_Health_LCL\_179_Laya_Health_LCL.lpi` | `[build_lazarus] ok`，出 `Binary\_179_Laya_Health_LCL.exe`，17 warning / 21 hint |
 | Linux x86-64 | 见下 | 全部目标编译通过，含 `laya-lf-service` |
 
 Linux 一条用的就是本目录这棵树（同一份 `CMakeLists.txt`、`src/lf_service.cpp`、`LF\`），
@@ -363,7 +374,7 @@ ggml 的 `libggml*.so`。`LingoFuse.c` 与 `lf_service.cpp` 的平台分支
 
 ## 13. 单文件静态构建：laya-lf-service.exe 不再需要一堆 DLL
 
-`S:\LayaPascal_Demo\Binary\laya-lf-service.exe` 现在是**单文件**：33.8 MB，
+`demos\lazarus\Binary\laya-lf-service.exe` 现在是**单文件**：33.8 MB，
 导入表里只剩 `KERNEL32.dll` 和 `ADVAPI32.dll`，没有 `laya.dll`、没有
 `ggml*.dll`、没有 `icu*.dll`，也不依赖 VC 运行库（/MT）。目录里只保留
 LingoFuse 运行时那三个 DLL（`LingoFuse64.dll`、`z_ipc_64.dll`、
@@ -374,13 +385,13 @@ LingoFuse 运行时那三个 DLL（`LingoFuse64.dll`、`z_ipc_64.dll`、
 
 ```powershell
 # 静态 ICU 根目录（见 13.2）：include\unicode\*.h + lib64\icuuc.lib、icuin.lib、icudt.lib
-pwsh -File U:\laya.cpp\build_static.ps1
+pwsh -File cpp\build_static.ps1
 ```
 
 脚本等价于：
 
 ```powershell
-cmake -S U:\laya.cpp -B C:\build\laya-static -G "Visual Studio 17 2022" -A x64 `
+cmake -S cpp -B C:\build\laya-static -G "Visual Studio 17 2022" -A x64 `
   -DLAYA_PORTABLE=ON -DLAYA_CUDA=OFF -DBUILD_TESTING=OFF `
   -DICU_ROOT=C:\build\icu\static `
   -DLAYA_ICU_DATA_FILE=C:\build\icu\static\icudt77l.dat
@@ -420,7 +431,7 @@ cmake --build C:\build\laya-static --config Release --target laya-lf-service -- 
 | 项目 | 结果 |
 |---|---|
 | 导入表 | `KERNEL32.dll`、`ADVAPI32.dll`，无 ICU / ggml / laya / VC 运行库 |
-| 干净目录启动 | 只放 exe + LF 三个 DLL，`--models U:\laya.cpp\models --variant multilingual` 正常 |
+| 干净目录启动 | 只放 exe + LF 三个 DLL，`--models cpp\models --variant multilingual` 正常 |
 | `_176` 分诊 | attach 2828 ms、predict 5437 ms，5 题答案与动态 C++ 版**逐字段相同** |
 | `_178` 批量 | 6/6 成功 23125 ms，6 条意图/概率/置信度与旧 C++ 版、Python 版逐位相同 |
 | `_177 / _179 / _180 / _181` | 全部跑通（FMX 4531 ms、LCL done 10531 ms、政务 6/7 归口、行业 67 行） |
@@ -432,13 +443,13 @@ is_urgent 0.019/0.981、frustration 2.08、refund_requested 0.474、churn_risk 0
 
 ### 13.4 部署目录自包含（2026-12-07，AIBASE1）
 
-`S:\LayaPascal_Demo\Binary\` 现在是自包含部署目录：
+`demos\lazarus\Binary\` 现在是自包含部署目录：
 
 ```
 Binary\
   laya-lf-service.exe        # 静态单文件（35,476,480 B）
   LingoFuse64.dll / z_ipc_64.dll / mimalloc64.dll / mimalloc-redirect.dll
-  models\                    # 从 U:\laya.cpp\models 整体拷贝（36 文件，2.208 GB）
+  models\                    # 从 cpp\models 整体拷贝（36 文件，2.208 GB）
     laya\model.safetensors            # english 803.6 MB
     laya\multilingual\model.safetensors  # 614.0 MB（默认变体）
     laya\typed-decisions\model.safetensors # 803.6 MB
@@ -451,11 +462,11 @@ Binary\
 `--variant` 缺省 `multilingual`。因此在 Binary 目录内直接启动即可，无需任何参数：
 
 ```
-cd /d S:\LayaPascal_Demo\Binary
+cd /d demos\lazarus\Binary
 laya-lf-service.exe --no-idle-exit
 ```
 
-启动横幅应显示 `models=S:\LayaPascal_Demo\Binary\models`。
+启动横幅应显示 `models=demos\lazarus\Binary\models`。
 实测（AIBASE1，CPU）：无参数启动 → 预载 multilingual 6085 ms；
 `_176 -selftest` attach 2688 ms、predict 4344/4453 ms，
 intent=refund p=0.998 conf=0.989，其余四题与历史静态 C++ / Python 数值一致。
@@ -495,7 +506,7 @@ intent=refund p=0.998 conf=0.989，其余四题与历史静态 C++ / Python 数�
 4. `src/cpu_gemm.cpp`：自研 12×16 分块 FP32 GEMM（AVX-512/AVX2/标量三路）替换
    `ggml_mul_mat`；`cpu_qkv_pack` 用「component/row/head/token」自然顺序的嵌套循环消掉
    每元素 4 次整数除法，rope 用 4 组 zmm 一次转完一个 head（196.8 → 5.4 ms，36 倍）。
-5. 静态 OpenBLAS（可选，推荐）：`-OpenBlas U:\openblas\static` 后线性层走
+5. 静态 OpenBLAS（可选，推荐）：`-OpenBlas <openblas-static>` 后线性层走
    `cblas_sgemm`，每个 ggml 工作线程负责一段 16 对齐的行切片。
 
 ### 14.3 运行时开关
@@ -539,10 +550,10 @@ mingw32-make -j8      # 产物 lib/libopenblas.a ≈ 8.3 MB
 ### 14.5 复现与验收
 
 ```
-pwsh -NoProfile -File U:\laya.cpp\build_static.ps1 -WithCli -CpuIsa avx512 -OpenBlas U:\openblas\static
+pwsh -NoProfile -File cpp\build_static.ps1 -WithCli -CpuIsa avx512 -OpenBlas <openblas-static>
 ```
 
-* 语法面：`laya-cli.exe --cpu --fp32 --model U:\laya.cpp\models\laya --variant multilingual`
+* 语法面：`laya-cli.exe --cpu --fp32 --model cpp\models\laya --variant multilingual`
   读 JSONL，`LAYA_LOG_COMPUTE=1` 看 compute 耗时。
 * 一致性：1 / 12 / 14 线程三次运行逐字段相同；与不带 OpenBLAS 的内置 GEMM 版本
   （`-OpenBlas` 省略）答案逐字段相同。

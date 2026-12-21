@@ -14,6 +14,20 @@ checkpoints. The default source is the ModelScope mirror
 `PassByYou888/laya-typed-decisions`; stdlib only, no `huggingface_hub` needed).
 Pass `--source hf` to fall back to HuggingFace via hf-mirror, or `--check` to
 verify the local files without downloading.
+
+By default the C++ script writes the nested layout `models/laya/{english,multilingual,typed-decisions}`.
+Pass `--layout flat` to use the flat layout shared with the Python runtime
+(`models/laya`, `models/laya-multilingual`, `models/laya-typed-decisions`).
+The repository-root wrappers `python download_models.py` and `python cpp/download_models.py`
+default to that shared flat layout under `<repo>/models`. The service searches upward
+from the executable for the nearest `models/` directory and accepts either layout,
+or use `--models DIR` explicitly. Example:
+
+```sh
+python download_models.py --check
+python cpp/scripts/download_model.py --variant all --layout flat --dest ../models --check
+laya-lf-service.exe --variant multilingual --endpoint ipc:laya_service
+```
 Select a variant explicitly when starting the process:
 
 ```sh
