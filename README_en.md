@@ -8,6 +8,8 @@
 - English documentation is this page; Chinese original: [`README.md`](README.md); machine-readable summary: [`llms.txt`](llms.txt)
 - License: MIT for original code; third-party components keep their own licenses (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/`](LICENSES/))
 
+---
+
 ## What this is
 
 LayaForPascal is the Pascal-side release of the Laya decision engine. It combines request/response types, JSON and protocol codecs, a client facade, diagnostics, raster drawing helpers, presets and service management into a client stack that drops into Delphi and Lazarus projects, plus 250 realistic demos spanning statistics, operations research, scheduling, engineering and public-service scenarios.
@@ -17,6 +19,8 @@ LayaForPascal is the Pascal-side release of the Laya decision engine. It combine
 - **Complete dependency closure**: `dep/` contains 369 source and resource files — Z base units, MemoryRaster/AGG/JPEG/JPEG-LS/WebP, statistics and NLOPT subsets, font assets — with no global compiler search path required.
 - **Two 125-demo suites**: Lazarus LCL (176–300, no gaps) and Delphi suite (123 VCL, 1 FMX, 1 Lazarus LCL shipped in place). One `demos/pmmake.pms` generates 250 relocatable project files.
 - **617 real screenshots**: converted from the 617 `.png`-named source captures (117 have a BMP header) at quality 50 with the MemoryRaster-based `png2jpg` tool, each with a one-line caption and embedded at the end of this page.
+
+---
 
 ## Upstream origin and packaging effort
 
@@ -28,12 +32,16 @@ The release tree was exported from the mother library and assembled as an audita
 - **Projects and builds**: `demos/pmmake.pms` regenerates 125 Lazarus `.lpi` files, 124 Delphi `.dproj` files and one Delphi-suite LCL `.lpi`, then drives full Release builds for both suites.
 - **Size**: the release tree (without build outputs) has about 2,167 files and 150.3 MB: `src/` has 8 files (109,497 B), `dep/` has 369 source files plus 2 notes (about 69.4 MB), demo sources have 1,144 files (about 30.4 MB), and the 617 JPG screenshots take about 50.1 MB; the rest is docs, licenses and scripts.
 
+---
+
 ## Ready to use
 
 - **Compile demos directly**: clone and open any project under `demos/lazarus/` or `demos/delphi/`, or run `pmmake demos\pmmake.pms` to regenerate all project files; every dependency lives in `src/` and `dep/`.
 - **Use in your own project**: add `src/` and `dep/` to the compiler search path (Delphi `DCC_UnitSearchPath`, Lazarus Other Unit Files) and `uses Laya.Client, Laya.Types, Laya.Protocol;`. `Z.Define.inc` lives in `dep/`.
 - **Local service**: interactive judgement buttons expect an external `laya-lf-service` process (the service binary and models are not shipped); the offline `-selftest` path of each demo does not need the service.
 - **Statistics and operations demos**: from triage/moderation to calibration, confusion matrices, survival analysis, SPC, nesting, cold-dock scheduling, rotor balancing and PV mismatch, the 250 demos show protocol calls, drawing and result verification.
+
+---
 
 ## Repository layout
 
@@ -48,6 +56,8 @@ The release tree was exported from the mother library and assembled as an audita
 - `LICENSES/`, `LICENSE`, `THIRD_PARTY_NOTICES.md` — original license, third-party attribution, full texts and residual risks.
 - `.scb_manifest`, `.gitignore`, `.gitattributes` — export manifest, build-output ignores and line-ending/binary attributes.
 
+---
+
 ## Laya Python / C++ systems and model downloads
 
 Alongside the Pascal client and 250 demos, this repository includes both Laya runtimes. Model weights stay outside Git and are shared under the repository-root `models/` directory; they are fetched from the author's public ModelScope repositories.
@@ -58,6 +68,8 @@ Alongside the Pascal client and 250 demos, this repository includes both Laya ru
 - **ModelScope mirrors** — [PassByYou888/laya](https://www.modelscope.cn/models/PassByYou888/laya), [PassByYou888/laya-multilingual](https://www.modelscope.cn/models/PassByYou888/laya-multilingual), [PassByYou888/laya-typed-decisions](https://www.modelscope.cn/models/PassByYou888/laya-typed-decisions). These public repositories need no credentials stored in this repository.
 - **Unified downloader** — `python download_models.py` (default `--target all`, writes `<repo>/models`), `python download_models.py --check` to verify, `--target python|cpp` for one backend, `--only` / `--variant` to filter, and `--dest DIR` to change the shared model root. Standalone scripts: `python python/scripts/fetch_models.py [--check]` and `python cpp/scripts/download_model.py --variant all [--check]` (nested layout by default; `--layout flat` writes the shared flat layout).
 - **Demo build and runtime support** — All 250 project files are generated with `pmmake demos\pmmake.pms`. The compile-time closure (`Z.MemoryRaster.*`, `Z.DrawEngine`, `Z.Agg.*`, `Z.JLS.*`, JPEG/WebP, `Z.Learn.*`, LingoFuse bridge units and font assets) is already in `dep/`. Runtime needs the four DLLs in `demos/runtime/` (`LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll`, `mimalloc-redirect.dll`) next to the demo executable; run `demos\runtime\copy_runtime.cmd` to copy them into `demos\lazarus\Binary` and `demos\delphi\Binary`. Demos attach to a service and never launch one themselves: start the Python or C++ service on `ipc:laya_service` first, then run a demo; `-selftest` automates attach, prediction and screenshot checks.
+
+---
 
 ## Quick start
 
@@ -70,11 +82,15 @@ Requirements: Windows x64; Delphi Studio 37.0 or Lazarus 4.8 / FPC 3.2.2; pmmake
    - Delphi: `call "<Studio>\bin\rsvars.bat"`, then `pmmake demos\pmmake.pms --build-tree=demos\delphi --jobs=6 --mode=Release --target=dproj`
 4. Run `demos\runtime\copy_runtime.cmd` first to copy the four LingoFuse DLLs into the `Binary` directories, then run `demos/lazarus/Binary/*.exe` or `demos/delphi/Binary/*.exe`. Use `-selftest` for automated checks; live prediction needs a running Python or C++ service on `ipc:laya_service`.
 
+---
+
 ## Unit map
 
 - Engine core: `Laya.Types`, `Laya.Json`, `Laya.Protocol`, `Laya.Client`, `Laya.Diagnostics`, `Laya.Draw`, `Laya.Presets`, `Laya.Service.Manager`.
 - Demo helpers: Lazarus `Common` (7 units: async, canvas/chart/visual, LCL bridge, busy overlay, statistics); Delphi `Common` (8 units: adds FMX and VCL bridges).
 - Dependency closure: Z base root, `Z.MemoryRaster.*` / `Z.DrawEngine` / `Z.Agg.*` / `Z.JLS.*`, `Z.Learn.*` / `Z.Industry.CutNest`, 4 LingoFuse units and clean-room `Z.AES` / `Z.Int128`. Full map: [`docs/module-map_en.md`](docs/module-map_en.md).
+
+---
 
 ## Demo index
 
@@ -86,6 +102,8 @@ Requirements: Windows x64; Delphi Studio 37.0 or Lazarus 4.8 / FPC 3.2.2; pmmake
 - 229–250 grid fault, wafer dispatch, leak location, coupon design, BESS arbitrage, elevator grouping, fresh ordering, wind bidding, cell packing, water hammer, cold chain, ventilation balance, AGV deadlock, shift handover, order matching, colour matching, illuminance, tolerance stack, SPC drift, rigging and the remaining visual demos.
 - 251–300 box/funnel/heatmap/scatter-matrix, distributions, ROC/PR, calibration/confusion/threshold, survival/waterfall/calendar/treemap/radar/gauge/map/Gantt and other statistical/operations dashboards; see the gallery and [`docs/screenshots_en.md`](docs/screenshots_en.md).
 
+---
+
 ## Build verification
 
 - Project generation: `projects=250 dproj=124 lpi=126 failed=0 warnings=0`.
@@ -94,12 +112,16 @@ Requirements: Windows x64; Delphi Studio 37.0 or Lazarus 4.8 / FPC 3.2.2; pmmake
 
 Evidence and commands: [`docs/build-and-verify.md`](docs/build-and-verify.md). All 617 `.png`-named source screenshots (500 true PNG files and 117 files named `.png` with a BMP header) were converted to quality-50 JPG with original names preserved; JPG headers and dimensions were checked, and every image is embedded once with a caption in both root READMEs.
 
+---
+
 ## Naming and migration notes
 
 - **No renaming or namespace migration**: the core units already use `Laya.*`; `dep/` keeps original `Z.*` and LingoFuse names. No new prefix was requested, so naming remains with the human owner per the Z release rules.
 - `source-data/pascal-unit-rewriter/job.json` is a `pascal-unit-rewrite/v1` task with empty `units`, `symbols` and `custom`, documenting that this release keeps the original names. `PascalRewriteModelCli` validated the empty task and built the empty model (`VALIDATION_OK` / `BUILD_OK`); project files were regenerated and verified twice, and no mutating PRP rewrite was run because the rule set is empty.
 - `dep/Z.AES.pas` and `dep/Z.Int128.pas` are clean-room Z-H265 implementations, not the old mother files; see `THIRD_PARTY_NOTICES.md`.
 - Public docs contain no drive-letter paths; `source-data/` keeps absolute mother paths only in the audit/configuration notes required by the SOP.
+
+---
 
 ## Licensing and legal risk checklist (read before use)
 
@@ -113,12 +135,16 @@ Evidence and commands: [`docs/build-and-verify.md`](docs/build-and-verify.md). A
 - **Quick self-check**: ① distributing binaries (including static links)? → ship `THIRD_PARTY_NOTICES.md`, applicable `LICENSES/` texts and source, keep copyright headers; ② modifying third-party files? → keep attribution and state changes; ③ commercial/app-store/hardware distribution? → evaluate algorithm patents and font/Serpent residuals; ④ do not accept a risk? → replace/clear it or do not use/distribute.
 - **Disclaimer**: this checklist is not legal advice, gives no patent FTO analysis and no warranty of clean title; the software is provided “as is” — see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 
+---
+
 ## Algorithms, copyright, patents and licenses
 
 - **Copyright**: Laya engine, demos, docs and screenshots belong to 老张 (PassByYou888); third-party/derived files carry upstream attribution in headers or `THIRD_PARTY_NOTICES.md`.
 - **Trademarks/endorsement**: libwebp-derived parts must not use Google's name as endorsement; AGG, pascal_jls, CharLS, IJG, JsonDataObjects, mbed TLS and NLopt do not endorse this project.
 - **Patents**: no video/audio codecs are included; graphics, compression, cipher and statistics algorithms are provided as implemented without express or implied patent grants. Evaluate your target jurisdiction before commercial distribution.
 - **Compatibility**: MIT / BSD-3-Clause / Apache-2.0 / IJG / AGG 2.4 and the LGPL-3.0-or-later MD5 component coexist with preserved notices; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+---
 
 ## Related Z-family projects
 
@@ -128,6 +154,8 @@ Evidence and commands: [`docs/build-and-verify.md`](docs/build-and-verify.md). A
 - **Z-Raster** — raster/rendering release sharing the `Z.MemoryRaster.*` lineage.
 - These repositories have no mandatory code dependency on each other and can be used independently; they belong to the same Z-family Pascal stack at the client, graphics, raster and tool layers.
 
+---
+
 ## Known limitations
 
 - Verified only on **Windows x64** with Delphi 37 and Lazarus 4.8 / FPC 3.2.2; Linux/macOS are untested.
@@ -136,9 +164,46 @@ Evidence and commands: [`docs/build-and-verify.md`](docs/build-and-verify.md). A
 - `dep/` is the compile closure, not the full Z platform; no video/audio codecs, FFmpeg, MiniAudio, BASS or database-server stack are included.
 - No prebuilt binary attachments are published; the Release corresponds to source and project files.
 
-## Author
+---
 
-老张 (PassByYou888) — 2026. Repository and feedback: <https://github.com/PassByYou888/LayaForPascal>.
+## Dependencies
+
+- This repository is a standalone project and declares no mandatory dependency on other repositories in the family; toolchains, third-party components, models and other build/runtime requirements are described in the corresponding sections above.
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Cross-Language RPC & Distributed Systems (S07)
+- Game World & Runtime (S19)
+- Core Library (S01)
+- Rendering & Graphics (S09)
+
+---
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 1,258,497
+- Physical lines: 1,592,501
+- Code files: 3,078
+- Language breakdown: Pascal 532,531 (42.3%); C/C++ 472,965 (37.6%); Python 142,701 (11.3%); Go 32,051 (2.5%); Java 21,287 (1.7%); Other languages 56,962 (4.5%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+
+---
+
+## Hypothetical AI Regeneration Cost Estimate
+
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
+
+- Source size: about 19,215,566 tokens (estimated at 3.34 characters/token)
+- Estimated token consumption: about 384,311,320 input tokens, about 153,724,528 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥7,609 ($1,072)
+- Claude (Claude Sonnet 5.5/5.6): about ¥16,372 ($2,306)
+- GPT (GPT-6.2 Sol): about ¥16,372 ($2,306)
 
 ---
 
@@ -2003,33 +2068,6 @@ Laya Survival (LCL) — _300_Laya_Survival_LCL, wide layout
 
 ---
 
-## Technology Systems
+## Author
 
-Classified by source files:
-
-- Cross-Language RPC & Distributed Systems (S07)
-- Game World & Runtime (S19)
-- Core Library (S01)
-- Rendering & Graphics (S09)
-
-## Code Statistics
-
-- Code lines (non-empty, non-comment): 1,258,497
-- Physical lines: 1,592,501
-- Code files: 3,078
-- Language breakdown: Pascal 532,531 (42.3%); C/C++ 472,965 (37.6%); Python 142,701 (11.3%); Go 32,051 (2.5%); Java 21,287 (1.7%); Other languages 56,962 (4.5%)
-- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
-
----
-
-## Hypothetical AI Regeneration Cost Estimate
-
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
->
-> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
-
-- Source size: about 19,215,566 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 384,311,320 input tokens, about 153,724,528 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥7,609 ($1,072)
-- Claude (Claude Sonnet 5.5/5.6): about ¥16,372 ($2,306)
-- GPT (GPT-6.2 Sol): about ¥16,372 ($2,306)
+老张 (PassByYou888) — 2026. Repository and feedback: <https://github.com/PassByYou888/LayaForPascal>.

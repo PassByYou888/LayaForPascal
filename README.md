@@ -8,6 +8,8 @@
 - 中文文档即本页；英文对应 [`README_en.md`](README_en.md)；机器可读摘要 [`llms.txt`](llms.txt)
 - 许可：原创部分 MIT（第三方组件保留各自许可，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`LICENSES/`](LICENSES/)）
 
+---
+
 ## 这是什么
 
 LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一个 HTTP 包装，而是把业务请求/响应类型、协议编解码、客户端门面、诊断、绘图辅助、预设与服务生命周期管理组合成一套可直接接入 Delphi 与 Lazarus 工程的客户端栈，并提供 250 台覆盖统计、运筹、排程、工程与政务服务场景的真实演示。
@@ -17,6 +19,8 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 - **完整依赖闭包**：`dep/` 369 个源文件与资源，含 Z 基础库、MemoryRaster 光栅/AGG/JPEG/JPEG-LS/WebP、统计与 NLOPT 子集、字体资源；两套编译器都不依赖全局单元路径。
 - **两套 125 台示例**：Lazarus LCL 125 台（`_176`–`_300` 无缺号）与 Delphi 套件 125 台（123 VCL + 1 FMX + 1 随套件交付的 LCL），由统一 `demos/pmmake.pms` 生成 250 个相对路径工程。
 - **617 张实拍截图**：全部由原 PNG 经 MemoryRaster 自编 `png2jpg` 以质量 50 转成 JPG，逐张附说明并直接嵌入本页文末图库。
+
+---
 
 ## 上游来源与整理工作量
 
@@ -28,12 +32,16 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 - **工程与编译**：`demos/pmmake.pms` 用相对路径重新生成 125 个 Lazarus `.lpi`、124 个 Delphi `.dproj` 与 1 个 Delphi 套件内 LCL `.lpi`，并执行两套件全量 Release 编译。
 - **统计口径**：发布树（不含构建产物）合计约 2,167 个文件、150.3 MB；其中 `src/` 8 个文件 109,497 B，`dep/` 369 个来源文件加 2 个说明文件约 69.4 MB，两套 demo 源码 1,144 个文件约 30.4 MB，截图 617 张约 50.1 MB，其余为文档、许可与构建脚本。
 
+---
+
 ## 拿来就能用
 
 - **直接编译演示**：克隆后打开 `demos/lazarus/` 或 `demos/delphi/` 下任一工程，或执行 `pmmake demos\pmmake.pms` 统一重生成工程；所有依赖都在 `src/` 与 `dep/`。
 - **接入自己的工程**：把仓库的 `src/` 与 `dep/` 加入编译器搜索路径（Delphi 用 `DCC_UnitSearchPath`，Lazarus 用 Other Unit Files），`uses Laya.Client, Laya.Types, Laya.Protocol;` 即可开始；`Z.Define.inc` 由 `dep/` 提供。
 - **本地服务对接**：交互式判定按钮需要先启动外部 `laya-lf-service` 推理服务（服务二进制与模型不随本仓库分发）；每台 demo 的离线 `-selftest` 自测路径不需要服务。
 - **统计与运筹演示**：从工单分诊、内容审核到校准、混淆矩阵、生存分析、SPC、排程套裁、冷库月台、动平衡与光伏失配，250 台 demo 直观展示协议调用、绘图与结果核对方法。
+
+---
 
 ## 仓库结构
 
@@ -49,6 +57,8 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 - `.scb_manifest` — SourceCodeBuilderTool 导出的逐文件清单（供核对导出树）。
 - `.gitignore`、`.gitattributes` — 排除构建产物并固定文本/二进制换行与属性。
 
+---
+
 ## Laya Python / C++ 体系与模型下载
 
 本仓库除 Pascal 客户端与 250 台 demo 外，还收纳了 Laya 的两套运行体系；模型权重不进入 Git，两套后端共用仓库根目录的 `models/`，统一从本账号 ModelScope 公开仓库获取。
@@ -59,6 +69,8 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 - **ModelScope 镜像仓库**：[PassByYou888/laya](https://www.modelscope.cn/models/PassByYou888/laya)、[PassByYou888/laya-multilingual](https://www.modelscope.cn/models/PassByYou888/laya-multilingual)、[PassByYou888/laya-typed-decisions](https://www.modelscope.cn/models/PassByYou888/laya-typed-decisions)。公开仓库下载不需要在仓库里写入任何账号密码或 Token。
 - **统一下载入口**：`python download_models.py`（默认 `--target all`，写入 `<repo>/models`），`python download_models.py --check` 校验，`--target python|cpp` 只调用对应后端脚本，`--only laya-multilingual` / `--variant` 可筛选，`--dest DIR` 可改共享模型根。单独使用时 Python 为 `python python/scripts/fetch_models.py [--check]`，C++ 为 `python cpp/scripts/download_model.py --variant all [--check]`（默认嵌套布局；加 `--layout flat` 写共享扁平布局）。
 - **Demo 编译与运行支撑**：250 台工程由 `pmmake demos\pmmake.pms` 统一生成，编译期依赖闭包（`Z.MemoryRaster.*`、`Z.DrawEngine`、`Z.Agg.*`、`Z.JLS.*`、JPEG/WebP、`Z.Learn.*`、LingoFuse 桥接单元与字体资源）已在 `dep/` 中随仓提供；运行时需要把 `demos/runtime/` 里的 `LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll` 放到 demo 可执行文件同目录（`demos\runtime\copy_runtime.cmd` 会复制到 `demos\lazarus\Binary` 与 `demos\delphi\Binary`）。demo 只连接服务、不自行拉起服务：先启动 Python 或 C++ 服务监听 `ipc:laya_service`，再运行 demo；`-selftest` 用于自动附着、预测与截图验证。
+
+---
 
 ## 快速开始
 
@@ -71,11 +83,15 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
    - Delphi：先 `call "<Studio>\bin\rsvars.bat"`，再 `pmmake demos\pmmake.pms --build-tree=demos\delphi --jobs=6 --mode=Release --target=dproj`
 4. 运行前先执行 `demos\runtime\copy_runtime.cmd` 把四个 LingoFuse DLL 复制到 `Binary` 目录；再运行 `demos/lazarus/Binary/*.exe` 或 `demos/delphi/Binary/*.exe`。离线自测可加 `-selftest`；在线预测前需先启动 Python 或 C++ 的 `laya-lf-service` 并监听 `ipc:laya_service`。
 
+---
+
 ## 单元地图
 
 - 引擎核心：`Laya.Types`（类型）、`Laya.Json`（JSON）、`Laya.Protocol`（协议）、`Laya.Client`（客户端）、`Laya.Diagnostics`（诊断）、`Laya.Draw`（绘图）、`Laya.Presets`（预设）、`Laya.Service.Manager`（服务管理）。
 - 演示公共单元：Lazarus `Common` 7 单元（异步、画布/图表/可视化、LCL 桥接、忙提示、统计）；Delphi `Common` 8 单元（在 LCL 侧基础上含 FMX 与 VCL 桥接）。
 - 依赖闭包：Z 基础根、`Z.MemoryRaster.*` / `Z.DrawEngine` / `Z.Agg.*` / `Z.JLS.*`、`Z.Learn.*` 与 `Z.Industry.CutNest`、LingoFuse 4 单元、洁净版 `Z.AES` / `Z.Int128`。完整逐族说明见 [`docs/module-map.md`](docs/module-map.md)。
+
+---
 
 ## Demo 清单
 
@@ -87,6 +103,8 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 - 229–250 电网故障、硅片派工、漏点定位、优惠券设计、储能套利、电梯群控、生鲜订货、风电报价、电芯配组、水锤、冷链、风网平衡、AGV 死锁、交接、撮合、配色、照度、尺寸链、SPC 漂移、吊装与其余扩展型视觉演示。
 - 251–300 箱线/漏斗/热力/散点矩阵、统计分布、ROC/PR、校准/混淆/阈值、生存/瀑布/日历/树图/雷达/仪表/地图/甘特等统计与运营看板；逐台见根目录文末图库与 [`docs/screenshots.md`](docs/screenshots.md)。
 
+---
+
 ## 构建验证记录
 
 - 工程生成：`projects=250 dproj=124 lpi=126 failed=0 warnings=0`。
@@ -95,12 +113,16 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 
 证据与复现命令见 [`docs/build-and-verify.md`](docs/build-and-verify.md)。截图 617 个 `.png` 命名文件（500 个真实 PNG、117 个扩展名为 `.png` 但文件头为 BMP）全部转成质量 50 JPG，保留原文件名并核对 JPG 文件头与尺寸；根 README 与 README_en 逐张嵌入且不重复引用。
 
+---
+
 ## 命名与迁移说明
 
 - 本轮发布**未改名、未迁移命名空间**：Laya 核心单元已经统一为 `Laya.*`；`dep/` 保留母体 `Z.*` / `LingoFuse` 原名；用户未指定新前缀，按 Z 系发布规则命名权归人类。
 - `source-data/pascal-unit-rewriter/job.json` 是 `pascal-unit-rewrite/v1` 空规则任务单（`units` / `symbols` / `custom` 均为空），记录本轮不发生改名。已用 `PascalRewriteModelCli` 校验空规则任务单并生成空模型（`VALIDATION_OK` / `BUILD_OK`），工程文件由 `pmmake` 重新生成并二次验证；因规则为空，未对源码树运行有变更的 PRP 改写。
 - `dep/Z.AES.pas` 与 `dep/Z.Int128.pas` 不是母体旧版：来自 Z-H265 的 clean-room 实现，详见 `THIRD_PARTY_NOTICES.md`。
 - 公开文档不包含盘符路径；`source-data/` 的构建配置按 SOP 保留原始绝对路径仅作审计复现说明。
+
+---
 
 ## 授权与法律风险自评清单
 
@@ -114,6 +136,8 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 - **使用前快速自评**：① 是否分发二进制（含静态链接）？→ 随附 `THIRD_PARTY_NOTICES.md`、`LICENSES/` 对应许可和源码，保留第三方版权头；② 是否修改第三方文件？→ 保留原归属并注明修改；③ 是否商业/应用商店/硬件发布？→ 评估密码、压缩、图形算法专利与字体/Serpent 残余风险；④ 不接受任一风险？→ 先替换或取得授权，或不要使用/分发。
 - **免责声明**：本清单不是法律意见，不提供专利 FTO 分析，也不构成权利无瑕疵担保；交付物按“现状”提供，细节见 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`。
 
+---
+
 ## 算法、著作权、专利与许可
 
 - **著作权**：Laya 引擎、demos、docs 与截图归老张（PassByYou888）；第三方/派生文件在文件头或 `THIRD_PARTY_NOTICES.md` 标明上游作者与许可。
@@ -121,13 +145,7 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 - **专利**：本仓库不包含视频/音频编解码器；图像/压缩/密码/统计算法按现有实现提供，不附带任何明示或暗示的专利授权；商业分发前请自行评估目标法域。
 - **许可兼容性**：MIT / BSD-3-Clause / Apache-2.0 / IJG / AGG 2.4 与 LGPL-3.0-or-later 的 MD5 组件可并存；第三方部分保留原许可，逐项见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
-## 相关 Z 系项目
-
-- **LingoFuse** — Laya 服务桥接与本地推理通信的同体系上游；本仓库 `dep/` 含其 4 个 Pascal 桥接单元。
-- **Z-Chart** — 图表/脚本图表与渲染发行；本仓库的发布结构、`pmmake` 约定与合规模板参考了它，光栅与 AGG/JLS 依赖同源。
-- **Z-H265** — 本仓库洁净版 `Z.AES.pas` / `Z.Int128.pas` 的来源。
-- **Z-Raster** — Z 系光栅与渲染发行，和 `Z.MemoryRaster.*` 共享同源闭包。
-- 这些仓库没有强制代码依赖，可单独使用；技术体系上同属 Z 系 Pascal 栈的客户端、图形、光栅与工具层。
+---
 
 ## 已知限制
 
@@ -137,9 +155,50 @@ LayaForPascal 是 Laya 决策引擎的 Pascal 侧发行树。它不是只有一�
 - `dep/` 是编译依赖闭包，不代表完整 Z 平台发行；未纳入视频/音频编解码器、FFmpeg、MiniAudio、BASS、数据库服务器体系。
 - 未发布预编译二进制附件；Release 仅对应源码与工程。
 
-## 作者
+---
 
-老张（PassByYou888）— 2026。仓库与反馈：<https://github.com/PassByYou888/LayaForPascal>。
+## 相关 Z 系项目
+
+- **LingoFuse** — Laya 服务桥接与本地推理通信的同体系上游；本仓库 `dep/` 含其 4 个 Pascal 桥接单元。
+- **Z-Chart** — 图表/脚本图表与渲染发行；本仓库的发布结构、`pmmake` 约定与合规模板参考了它，光栅与 AGG/JLS 依赖同源。
+- **Z-H265** — 本仓库洁净版 `Z.AES.pas` / `Z.Int128.pas` 的来源。
+- **Z-Raster** — Z 系光栅与渲染发行，和 `Z.MemoryRaster.*` 共享同源闭包。
+- 这些仓库没有强制代码依赖，可单独使用；技术体系上同属 Z 系 Pascal 栈的客户端、图形、光栅与工具层。
+
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- 跨语言 RPC 与分布式体系（S07）
+- 游戏世界与运行时体系（S19）
+- 基础库体系（S01）
+- 渲染与图形体系（S09）
+
+---
+
+## 代码量统计
+
+- 代码行（非空、非注释）：1,258,497 行
+- 物理行：1,592,501 行
+- 代码文件：3,078 个
+- 语言构成：Pascal 532,531 行（42.3%）；C/C++ 472,965 行（37.6%）；Python 142,701 行（11.3%）；Go 32,051 行（2.5%）；Java 21,287 行（1.7%）；其余语言合计 56,962 行（4.5%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
+
+---
+
+## AI 重生成成本假设估算
+
+> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
+>
+> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
+
+- 源码规模：约 19,215,566 tokens（按 3.34 字符/token 抽样换算）
+- 假设 token 消耗：输入约 384,311,320 tokens、输出约 153,724,528 tokens
+- DeepSeek（deepseek-v4-pro 白天价）：约 ¥7,609（$1,072）
+- Claude（Claude Sonnet 5.5/5.6）：约 ¥16,372（$2,306）
+- GPT（GPT-6.2 Sol）：约 ¥16,372（$2,306）
 
 ---
 
@@ -2004,33 +2063,6 @@ Laya Survival (LCL) —— _300_Laya_Survival_LCL · 宽屏布局
 
 ---
 
-## 技术体系构成
+## 作者
 
-按项目源码文件归类：
-
-- 跨语言 RPC 与分布式体系（S07）
-- 游戏世界与运行时体系（S19）
-- 基础库体系（S01）
-- 渲染与图形体系（S09）
-
-## 代码量统计
-
-- 代码行（非空、非注释）：1,258,497 行
-- 物理行：1,592,501 行
-- 代码文件：3,078 个
-- 语言构成：Pascal 532,531 行（42.3%）；C/C++ 472,965 行（37.6%）；Python 142,701 行（11.3%）；Go 32,051 行（2.5%）；Java 21,287 行（1.7%）；其余语言合计 56,962 行（4.5%）
-- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
-
----
-
-## AI 重生成成本假设估算
-
-> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
->
-> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
-
-- 源码规模：约 19,215,566 tokens（按 3.34 字符/token 抽样换算）
-- 假设 token 消耗：输入约 384,311,320 tokens、输出约 153,724,528 tokens
-- DeepSeek（deepseek-v4-pro 白天价）：约 ¥7,609（$1,072）
-- Claude（Claude Sonnet 5.5/5.6）：约 ¥16,372（$2,306）
-- GPT（GPT-6.2 Sol）：约 ¥16,372（$2,306）
+老张（PassByYou888）— 2026。仓库与反馈：<https://github.com/PassByYou888/LayaForPascal>。
