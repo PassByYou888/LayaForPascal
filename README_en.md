@@ -1998,3 +1998,22 @@ Laya Survival (LCL) — _300_Laya_Survival_LCL, primary screen
 
 Laya Survival (LCL) — _300_Laya_Survival_LCL, wide layout
 ![_300_Laya_Survival_LCL wide](demos/screenshots/lazarus/_300_Laya_Survival_LCL_wide.jpg)
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Cross-Language RPC & Distributed Systems (S07)
+- Game World & Runtime (S19)
+- Core Library (S01)
+- Rendering & Graphics (S09)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 1,258,497
+- Physical lines: 1,592,501
+- Code files: 3,078
+- Language breakdown: Pascal 532,531 (42.3%); C/C++ 472,965 (37.6%); Python 142,701 (11.3%); Go 32,051 (2.5%); Java 21,287 (1.7%); Other languages 56,962 (4.5%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
