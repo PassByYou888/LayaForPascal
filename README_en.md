@@ -125,7 +125,7 @@ Evidence and commands: [`docs/build-and-verify.md`](docs/build-and-verify.md). A
 
 ## Licensing and legal risk checklist (read before use)
 
-**Overall**: original engine, demos and docs are MIT-licensed (Copyright (c) 2026 老张). Third-party/derived parts in `dep/` retain their own licenses; do not describe the whole tree as all-original MIT code.
+**Overall**: original engine, demos and docs are MIT-licensed (Copyright (c) 2026 Lao Zhang). Third-party/derived parts in `dep/` retain their own licenses; do not describe the whole tree as all-original MIT code.
 
 - **Third-party notices and full texts**: AGG 2.4, pascal_jls (MIT), CharLS reference (BSD-3-Clause), IJG JPEG, libwebp derivation (BSD-3-Clause), JsonDataObjects (MIT), mbed TLS Blowfish (Apache-2.0), FastMD5/MD5_Transform-x64 (MPL-2.0 or LGPL-3.0-or-later, used here under LGPL-3.0-or-later), NLopt 2.8.0 ports (MIT-style) and LingoFuse (MIT). Full texts are in `LICENSES/`.
 - **Already remediated**: `Z.AES.pas` and `Z.Int128.pas` use clean-room implementations instead of the old unclear mother sources.
@@ -139,7 +139,7 @@ Evidence and commands: [`docs/build-and-verify.md`](docs/build-and-verify.md). A
 
 ## Algorithms, copyright, patents and licenses
 
-- **Copyright**: Laya engine, demos, docs and screenshots belong to 老张 (PassByYou888); third-party/derived files carry upstream attribution in headers or `THIRD_PARTY_NOTICES.md`.
+- **Copyright**: Laya engine, demos, docs and screenshots belong to Lao Zhang (PassByYou888); third-party/derived files carry upstream attribution in headers or `THIRD_PARTY_NOTICES.md`.
 - **Trademarks/endorsement**: libwebp-derived parts must not use Google's name as endorsement; AGG, pascal_jls, CharLS, IJG, JsonDataObjects, mbed TLS and NLopt do not endorse this project.
 - **Patents**: no video/audio codecs are included; graphics, compression, cipher and statistics algorithms are provided as implemented without express or implied patent grants. Evaluate your target jurisdiction before commercial distribution.
 - **Compatibility**: MIT / BSD-3-Clause / Apache-2.0 / IJG / AGG 2.4 and the LGPL-3.0-or-later MD5 component coexist with preserved notices; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
@@ -2070,4 +2070,4 @@ Laya Survival (LCL) — _300_Laya_Survival_LCL, wide layout
 
 ## Author
 
-老张 (PassByYou888) — 2026. Repository and feedback: <https://github.com/PassByYou888/LayaForPascal>.
+Lao Zhang (PassByYou888) — 2026. Repository and feedback: <https://github.com/PassByYou888/LayaForPascal>.
