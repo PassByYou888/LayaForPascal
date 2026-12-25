@@ -1,5 +1,9 @@
 # LayaForPascal
 
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/capability/laya-earnedvalue.html](https://zpascal.net/capability/laya-earnedvalue.html) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/LayaForPascal/issues)
+
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
 > **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
 
 **A pure-Pascal Laya decision-engine client with 250 demo projects in two suites.** This repository packages the 8 engine units, the LingoFuse bridge, the compiler-referenced Z dependency closure and 125 Lazarus LCL / 125 Delphi-suite demos into a standalone, reproducible source tree for **Delphi 37** and **Free Pascal 3.2.2 / Lazarus 4.8** on Windows x64.
